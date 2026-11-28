@@ -767,6 +767,34 @@
         "That Clemmons was chief technology officer of HigherEducation.com in 2015 comes from the CV on Clemmons's own site, written later. The post on intercooler's blog is signed \"Carson\" with the handle @carson_gross, and the surname is read from the handle."
       ],
       "published": "2026-11-27T22:06:41Z"
+    },
+    {
+      "slug": "rss",
+      "title": "RSS: three names for a format nobody owned",
+      "description": "Netscape renamed RSS in a check-in comment in 1999 and then published no further version; two groups each issued a successor under the same letters, and the fight wound down in 2003 when UserLand gave the copyright on a specification to Harvard.",
+      "topic": "browsers",
+      "era": [
+        1999,
+        2005
+      ],
+      "related": [
+        "feed-reader",
+        "whatwg"
+      ],
+      "unverified": [
+        "I read Netscape's two 1999 specifications in the copies the RSS Advisory Board republished after Netscape handed them over in 2008, because the Internet Archive's copies of Netscape's own pages would not open. The Board dates them March 15 and July 10, 1999; Dave Winer's history gives the same two dates and Joseph Reagle's timeline the same months. That \"danda\" in the revision log is Dan Libby rests on the address danda@netscape.com printed beside Libby's name in the same page.",
+        "That Libby's first design was a richer RDF format cut down by Netscape's marketing people comes from Joseph Reagle's timeline alone, and I did not open the \"Futures Document\" it points to. The Board's history credits RSS 0.90 to Ramanathan Guha, where Reagle calls Libby its author; the essay follows Reagle.",
+        "When and why Netscape stopped is thin. The revision log shows other Netscape staff editing the specification page as late as November 2001, so \"the owner left\" means that no version followed 0.91, which rests on the Board's and Winer's lists of versions and on the RSS 1.0 specification's remark that Netscape had discontinued its RSS efforts. Wikipedia says an April 2001 redesign of My Netscape removed RSS support, but I found no statement from the time and left the date out.",
+        "Sources disagree on three dates. UserLand's 0.91 is June 4, 2000 in Winer's history and June 9 on the Board's copy, so I say June. RSS 1.0 is August 14, 2000 in Winer's history, which is the proposal, and December 9, 2000 on the specification. RSS 2.0 is August 19, 2002 in the Board's history and September 18, 2002 in Winer's; I take those to be the draft and the day its warning came off, and I did not see the August draft itself.",
+        "The account of the September 2000 argument is Winer's side only, from Scripting News. I could not open the RSS-DEV mailing list or O'Reilly's pages from that month, and that the proposal came from a group led by Rael Dornfest is Winer's description; the specification's example names Dornfest as the creator of its sample channel. Nothing I opened is in the RSS-DEV group's own voice apart from the 1.0 specification, so what became of RSS 1.0 is reported only through the Board's history page.",
+        "I could not open Sam Ruby's post of June 16, 2003. The date and the question come from Rogers Cadenhead's 2023 piece and from Joe Gregorio's reply of the same day, and no source told me why Ruby asked that week. I read the Atom wiki's road map in a later state, after the name was settled, and the wiki's size and the four months of voting are Cadenhead's figures. \"My namespace rabbis\" is Winer's phrase in Scripting News for September 18, 2002, for Tim Bray, Sam Ruby and Sjoerd Visscher.",
+        "Tim Bray's email of June 23, 2003 is known only from Bray's own post six weeks later, and I have not seen Winer's reply. I cannot show that the suggestion led to the transfer, and Bray's post says others had probably made it first. I did not open the CNET article of August 4, 2003.",
+        "The roadmap wording that freezes the specification at 2.0.1 is quoted from the Board's archive of the UserLand-era text, which carries UserLand's 1997-2002 copyright and describes itself as the state of RSS in the autumn of 2002. The Board labels that page August 19, 2002, though the text is evidently from after October 1, when the change notes say the roadmap was revised for 2.0.1. I have not seen the roadmap as it stood on September 18, 2002; for that day I have only the change note \"New roadmap section of specification\" and Winer's entry.",
+        "I read the Atom 0.3 pre-draft in a copy posted to a Google Group in 2005, not on an IETF or Atom project page, and the match between its example and RFC 4287's is my own comparison. The date the IETF formed its working group comes from Cover Pages alone. That feedparser descends from the parser in Pilgrim's 2003 article rests on its copyright lines and on Simon Willison's link to that parser, because Pilgrim's own site no longer serves those pages. The \"Rich Site Summary\" expansions are in the source text of feedparser's documentation, which is where I read it.",
+        "That the advisory board set up at the Berkman Center in July 2003 is the same body as the RSS Advisory Board at rssboard.org rests on the Board's own history page, which lists every revision from 2.0.2 on July 15, 2003 as its work, and on Rogers Cadenhead appearing as a member on both sites. I found no account of when or how the specification moved from Harvard's server to the Board's.",
+        "Pilgrim's figure of about 10 percent of feeds not being well-formed is Pilgrim's own estimate; Willison repeats it and I found no independent count. That the RSS-DEV authors saw 1.0 as a restoration of Libby's design is my inference from Pilgrim's and Reagle's descriptions, and that Winer's rename held only for Winer's format is my reading."
+      ],
+      "published": "2026-11-28T22:16:02Z"
     }
   ]
 }

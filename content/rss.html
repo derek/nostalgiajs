@@ -1,0 +1,166 @@
+<p class="lede">Two groups spent three years publishing rival file formats called RSS, each under a copyright notice saying the format itself was not theirs.</p>
+
+<pre tabindex="0"><code>Revision 1.2  1999/07/22 07:09:41
+  danda
+fixing examples, RDF Site Summary
+  -&gt; Rich Site Summary</code></pre>
+
+<p>A year before the trouble started, renaming RSS took one line. Netscape had launched RSS on March 15, 1999, as RDF Site Summary. That July Dan Libby, the primary author of <a href="https://www.rssboard.org/rss-0-9-1-netscape">Netscape's RSS 0.91 specification</a> and <code>danda</code> in its revision log, took the RDF out and then fixed the name to match. The entry is wrapped here to fit.</p>
+
+<h2>A channel for My Netscape</h2>
+
+<p>The format was built for one customer. My Netscape Network let a website publish a "channel", a box of headlines that users of Netscape's portal could add to their own page, and <a href="https://www.rssboard.org/rss-0-9-0">the 0.90 specification</a> reads as instructions for getting into the box: a file of 8 kilobytes or less, no more than 15 headlines, an image of 88 by 31 pixels. Its sample is the channel for mozilla.org, which begins:</p>
+
+<pre tabindex="0"><code>&lt;?xml version="1.0"?&gt;
+&lt;rdf:RDF
+xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+xmlns="http://channel.netscape.com/rdf/simple/0.9/"&gt;
+
+  &lt;channel&gt;
+    &lt;title&gt;Mozilla Dot Org&lt;/title&gt;
+    &lt;link&gt;http://www.mozilla.org&lt;/link&gt;
+    &lt;description&gt;the Mozilla Organization
+      web site&lt;/description&gt;
+  &lt;/channel&gt;</code></pre>
+
+<p>An image and five items follow, each item a title and a link. The <code>rdf:RDF</code> wrapper is nearly all the RDF there is, and <a href="https://reagle.org/joseph/2003/rss-history.html">a timeline Joseph Reagle compiled in 2003 and 2004</a> says why: Libby's original design was a "semantically richer" RDF format, and the marketing people at Netscape's Netcenter had it stripped down before launch.</p>
+
+<p>Version 0.91, dated July 10, 1999, finished the stripping. In a note on the removal, Libby's specification says that RSS was conceived as metadata about a website, that providers had turned out to want "more of a syndication format than a metadata format", and that few tools could generate or check RDF. The root element became <code>&lt;rss&gt;</code>, every file had to validate against a DTD, and several new tags were borrowed, with credit, from a format called scriptingNews.</p>
+
+<p>That format belonged to Dave Winer of UserLand Software, whose weblog, Scripting News, had been published in it since December 1997. Two of the three examples in Netscape's specification are Winer's feed, and the fuller one carries the line <code>&lt;copyright&gt;Copyright 1997-1999 UserLand Software, Inc.&lt;/copyright&gt;</code>. By <a href="https://cyber.harvard.edu/rss/rssVersionHistory.html">Winer's own history of the versions</a>, UserLand adopted 0.91 at the end of that July and deprecated its own format. For about a year there was one RSS.</p>
+
+<p>Then the owner left. The last entries in the revision log under Libby's name are from August 7, 1999, with the comment "'cleaning' (removing useful info) for public release", and the later ones, which run into 2001, carry other people's logins. Netscape published no further version.</p>
+
+<h2>UserLand and RSS-DEV, one name</h2>
+
+<p>UserLand went first, in June 2000, with <a href="https://www.rssboard.org/rss-0-9-1">its own specification of RSS 0.91</a>, written because the only one in existence was on Netscape's site and, as far as UserLand knew, was no longer maintained. It describes the format as people were using it, and its copyright notice covers the text while stating that UserLand makes no claim of ownership to the format.</p>
+
+<p>On August 14, 2000, Scripting News <a href="http://scripting.com/2000/08/14.html">linked without comment</a> to a proposal to add namespaces and RDF to RSS. By Winer's account it came from a group led by Rael Dornfest at O'Reilly, and <a href="https://web.resource.org/rss/1.0/spec">the specification that came of it</a> lists twelve authors as the RSS-DEV Working Group.</p>
+
+<p>They called the format RDF Site Summary 1.0, and it reversed Libby's July decision. RDF came back, XML namespaces came in, and most of what a feed might want to say moved out of the core into modules. To its authors that was a restoration: Reagle's timeline calls 1.0 closer to Libby's original conception, and Mark Pilgrim, writing for XML.com in 2002, described it as built on what the group took to be the guiding principles of 0.90.</p>
+
+<p>The specification argues from what publishers were already doing, which was cramming HTML into titles and descriptions and making up elements such as <code>&lt;category&gt;</code>, <code>&lt;date&gt;</code> and <code>&lt;author&gt;</code> "in an attempt to augment the sparse metadata facilities of RSS". Adding a few approved elements to the core every so often would never keep up, and modules in namespaces would let anyone extend a feed. From the channel in its example, which names Dornfest as creator:</p>
+
+<pre tabindex="0"><code>&lt;dc:creator&gt;Rael Dornfest (mailto:rael@oreilly.com)&lt;/dc:creator&gt;
+&lt;dc:rights&gt;Copyright &amp;#169; 2000 O'Reilly &amp;amp; Associates, Inc.&lt;/dc:rights&gt;
+&lt;dc:date&gt;2000-01-01T12:00+00:00&lt;/dc:date&gt;
+&lt;sy:updatePeriod&gt;hourly&lt;/sy:updatePeriod&gt;
+&lt;sy:updateFrequency&gt;2&lt;/sy:updateFrequency&gt;
+&lt;sy:updateBase&gt;2000-01-01T12:00+00:00&lt;/sy:updateBase&gt;
+
+&lt;image rdf:resource="http://meerkat.oreillynet.com/icons/meerkat-powered.jpg" /&gt;
+
+&lt;items&gt;
+  &lt;rdf:Seq&gt;
+    &lt;rdf:li resource="http://c.moreover.com/click/here.pl?r123" /&gt;
+  &lt;/rdf:Seq&gt;
+&lt;/items&gt;</code></pre>
+
+<p>The <code>dc:</code> and <code>sy:</code> prefixes are modules. The <code>rdf:Seq</code> is a table of contents: each item is listed there by URL and then given in full further down the file.</p>
+
+<p>Winer's first objection was to the name. UserLand, whose weblog had been Netscape's example, had not been asked. <a href="http://scripting.com/2000/09/05.html">Scripting News for September 5</a>:</p>
+
+<blockquote>
+<p>Why was the name "RSS 1.0" cooked up in secret and presented as a finished thing, before any of us had a chance to consider it or comment on it?</p>
+</blockquote>
+
+<p>The rest of that entry is franker and more conciliatory than the sentence suggests. Winer calls the effort put into RSS an investment, made in the hope of profit once the format grew. The entry accepts that both approaches have real support, proposes that the two carry on side by side, and offers a theory that the other side had mistaken a very small company for Microsoft. The offer lasted a day. <a href="http://scripting.com/2000/09/06.html">The next entry</a> reports that the RSS-DEV list is going on using the name, and gives up: "I think that we've tried reasoning with them long enough."</p>
+
+<p>Both sides shipped that December. The RSS-DEV specification is dated the 9th, and UserLand's RSS 0.92, which was 0.91 with optional elements added, the 25th. The 1.0 document's copyright notice makes the same gesture UserLand's had: it covers the specification and "does not extend to the RSS format itself". So by the end of 2000 two documents described two incompatible formats under one name, and each had put in writing that it did not own the thing it described.</p>
+
+<p>In 2002 Winer answered the number with a bigger one. A draft, called 0.94 while in development, was up by the end of August under a warning not to build on it, and on September 18 <a href="http://scripting.com/2002/09/18.html">Winer wrote</a>: "Very quietly earlier this morning I removed the caveat from the RSS 2.0 spec. Anxiously awaiting the end of the universe."</p>
+
+<p><a href="https://www.rssboard.org/rss-change-notes">The change notes</a> for that day record the third name as flatly as Libby had recorded the second: "RSS is an acronym for Really Simple Syndication." Version 2.0 took the other side's main idea and kept it at arm's length. A feed could now carry any extra elements it liked, provided they were in a namespace. The core elements stayed in none, so that every 0.91 or 0.92 file was already a valid 2.0 file.</p>
+
+<p>The plan was also to stop there. The same notes record a new roadmap section that day, and Winer's entry gives the aim as "a frozen foundation for interop". In <a href="https://www.rssboard.org/rss-2-0">the text UserLand was publishing that autumn</a>, the roadmap says the specification is frozen at version 2.0.1, with only clarifications to come, and that new work belongs in namespaced modules "and in completely new syndication formats, with new names."</p>
+
+<h2>Seven formats called RSS</h2>
+
+<p>The bill went to you, if you were writing one of the programs described in <a href="../feed-reader/">the feed reader essay</a>. Pilgrim's column set the versions out in <a href="https://www.xml.com/pub/a/2002/12/18/dive-into-xml.html">a table</a>: 0.90, 0.91, 0.92, 0.93, 0.94, 1.0 and 2.0, with an "Owner" column that read Netscape, UserLand or RSS-DEV Working Group. "That's 7 -- count 'em, 7! -- different formats, all called 'RSS'," Pilgrim wrote, and the advice to anyone coding a reader was to be liberal enough to handle every one.</p>
+
+<p>The version count turned out to be the smaller problem. The next column, <a href="https://www.xml.com/pub/a/2003/01/22/dive-into-xml.html">"Parsing RSS At All Costs"</a>, reported that at any given time about 10 percent of feeds were not well-formed XML, which meant your parser stopped at the first error. Tools built feeds by gluing strings together, and Movable Type, by Pilgrim's reckoning, had taken a year to escape ampersands properly. Netscape's 0.91 had required every file to validate against a DTD, a requirement UserLand's version did not repeat. Pilgrim's remedy was a parser that ignored the rules of XML and salvaged what it could.</p>
+
+<p>Feeds that did parse disagreed about the rest. Simon Willison spent a working day in April 2003 on an aggregator and <a href="https://simonwillison.net/2003/Apr/4/lettingOffSomeSteam/">wrote up the results</a>. RSS 1.0 and RSS 2.0 kept an item's date in different elements, and inside one of them, <code>pubDate</code>, the weblogs of Python programmers alone gave you all of these:</p>
+
+<pre tabindex="0"><code>2003-03-21T16:28:40
+2003-04-03T07:45:57-08:00
+Fri, 04 Apr 2003 05:04:39 GMT
+Fri, 28 Mar 2003 05:18:59 -0800
+1049379042.0</code></pre>
+
+<h2>Atom's wiki and the Berkman Center</h2>
+
+<p>By 2003 the makers of other weblog tools and feed readers were implementing a format documented on a competitor's website, which is hard to treat as neutral ground however generous the notice at the bottom. <a href="https://cyber.harvard.edu/rss/advisoryBoard.html">The page that later introduced an advisory board for RSS</a> put the difficulty as a question: "was UserLand speaking as guardian of RSS or as a competitor?"</p>
+
+<p>On June 16, 2003, Sam Ruby, an Apache Software Foundation contributor and one of three people Winer had called "my namespace rabbis" on the day 2.0 was finished, posted a question: leaving the formats aside, what is a weblog entry made of? <a href="https://bitworking.org/news/2003/06/anatomy_of_a_well_formed_log_entry/">Joe Gregorio answered</a> the same day, by which time a wiki for the answers was filling up.</p>
+
+<p>What the wiki wanted is on <a href="http://www.intertwingly.net/wiki/pie/RoadMap">its road map</a>: a format that is "100% vendor neutral, implemented by everybody, freely extensible by anybody, and cleanly and thoroughly specified." The project had no name, and by <a href="https://rssboard.org/news/213/atom-feed-format-born-20-years-ago">Rogers Cadenhead's account</a> getting one took four months of voting, on a wiki that grew past 1,500 pages, with Pie, Echo, Wingnut, Feedcast and Phaistos among the losers before Atom won.</p>
+
+<p>Tim Bray, a co-author of the XML specification, another of the rabbis and one of the new project's supporters, emailed Winer a suggestion that month, which Bray <a href="https://www.tbray.org/ongoing/When/200x/2003/08/04/RSS-Story">published in August</a>:</p>
+
+<blockquote>
+<p>If RSS were "A Harvard Spec" rather than "A Userland Spec", obviously that would make all the potential FUD go away. Is that achievable in any useful sense?</p>
+</blockquote>
+
+<p>Winer was by then a fellow at the Berkman Center for Internet &amp; Society at Harvard Law School. On July 15, 2003, UserLand <a href="https://cyber.harvard.edu/rss/announceRss2.html">transferred ownership of the RSS 2.0 specification</a> to the Berkman Center, which reissued it under a Creative Commons licence. An advisory board of three, Winer, Jon Udell of InfoWorld and Brent Simmons, the author of NetNewsWire, would answer questions about it by majority vote.</p>
+
+<p>What moved to Harvard was <a href="https://cyber.harvard.edu/rss/rss.html">a document</a>. The announcement is careful on the point: UserLand had disclaimed ownership of the format, so there was no format to transfer. That week Winer <a href="http://scripting.com/2003/07/18.html">spelled out</a> how much authority the new board had: "You and a couple of your friends could start an advisory board and have no more or less authority than the one we started."</p>
+
+<p><a href="https://en.wikipedia.org/wiki/History_of_web_syndication_technology">Wikipedia's history of syndication</a> says developers could not change RSS 2.0 because the specification was copyrighted by Harvard and frozen. Frozen it had been since the autumn before. The Harvard copyright arrived a month after Ruby's question, by which time the wiki was doing what the roadmap asked of anyone who wanted more.</p>
+
+<p>In August Winer <a href="http://scripting.com/2003/08/04.html">wrote</a> that a CNET story about the feud might be "the last gasp in the Great RSS War of 2003". Bray, writing the same day, forecast that neither format would go away and that plenty of people would deploy both.</p>
+
+<h2>What survives of the three formats</h2>
+
+<p>Atom became an Internet standard, with its wiki days visible in the examples. The IETF <a href="https://xml.coverpages.org/ni2003-10-22-a.html">formed a working group</a> in June 2004, and <a href="https://www.rfc-editor.org/rfc/rfc4287.txt">RFC 4287</a>, edited by Mark Nottingham and Robert Sayre, followed in December 2005, crediting Bray, Pilgrim and Ruby with contributions to preliminary versions. The entry in its first example:</p>
+
+<pre tabindex="0"><code>&lt;entry&gt;
+  &lt;title&gt;Atom-Powered Robots Run Amok&lt;/title&gt;
+  &lt;link href="http://example.org/2003/12/13/atom03"/&gt;
+  &lt;id&gt;urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a&lt;/id&gt;
+  &lt;updated&gt;2003-12-13T18:30:02Z&lt;/updated&gt;
+  &lt;summary&gt;Some text.&lt;/summary&gt;
+&lt;/entry&gt;</code></pre>
+
+<p>The date and the path are left over from December 2003, when Nottingham wrote <a href="https://groups.google.com/g/voolcano/c/jajYNpthWuQ">a pre-draft called Atom 0.3</a>. Its example feed is Pilgrim's weblog, and the entry, titled "Atom 0.3 snapshot", lives at <code>diveintomark.org/2003/12/13/atom03</code> and was modified at the same second. The robots arrived later, and the timestamp came through to the RFC unchanged.</p>
+
+<p>The advisory board for RSS 2.0 ended up keeping Netscape's documents as well as UserLand's. By <a href="https://www.rssboard.org/rss-history">its own history</a> it is the RSS Advisory Board now, with a site at rssboard.org, and in January 2008 Netscape transferred its two 1999 specifications to it, which is why Libby's revision log can be read there. The same history lists ten revisions of the frozen specification, 2.0.2 to 2.0.11, the last in 2009. The change notes show clarifications of the kind the roadmap allowed: a misspelling, a broken link, an example with a one-digit hour.</p>
+
+<p>RSS 1.0 kept its first name and saw its main idea adopted. Extension by namespace went into 2.0, and the Board's history, written by the heirs of the other side, lists RDF Site Summary beside Atom as the two other formats "in wide use today".</p>
+
+<p>Pilgrim's parser has outlived the argument and dropped nothing. It is now feedparser, a Python library whose <a href="https://raw.githubusercontent.com/kurtmckee/feedparser/develop/README.rst">copyright lines</a> credit Pilgrim for 2002 to 2008 and Kurt McKee from 2010. <a href="https://raw.githubusercontent.com/kurtmckee/feedparser/develop/docs/introduction.rst">Its documentation</a> says it handles RSS 0.90, Netscape RSS 0.91, Userland RSS 0.91, RSS 0.92, 0.93, 0.94, 1.0 and 2.0, Atom 0.3 and 1.0, and two formats besides. It counts the two 0.91s separately, which makes one more RSS than Pilgrim's table had.</p>
+
+<h2>The takeaway</h2>
+
+<p>The RSS war was a dispute over who could publish under a name after its owner had left. Netscape defined RSS twice in four months and then stopped, and each successor took up one of the definitions, kept the letters and wrote down that the format was not its property. Winer's way out was to act on that sentence. The 2.0 text was frozen, its copyright went to a university, and anyone who wanted something else had been told, in the document, to build it under another name.</p>
+
+<p>Libby's rename held for everybody because in July 1999 one company owned the format. Winer's, three years later, was one line too, and it held for Winer's format only. The arrow in that log entry never got a final right-hand side. The Board spells RSS out as Really Simple Syndication, the 1.0 specification is titled RDF Site Summary, and the source of feedparser's documentation expands all eight of its RSS versions, 2.0 included, as Rich Site Summary.</p>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://www.rssboard.org/rss-0-9-0">RSS 0.90 Specification</a>, Netscape, 1999, as archived by the RSS Advisory Board</li>
+    <li><a href="https://www.rssboard.org/rss-0-9-1-netscape">RSS 0.91 Specification (Netscape)</a>, Dan Libby, 1999, as archived by the RSS Advisory Board</li>
+    <li><a href="https://www.rssboard.org/rss-0-9-1">RSS 0.91 Specification (UserLand)</a>, Dave Winer, 2000, as archived by the RSS Advisory Board</li>
+    <li><a href="https://web.resource.org/rss/1.0/spec">RDF Site Summary (RSS) 1.0</a>, RSS-DEV Working Group, 2000</li>
+    <li><a href="https://www.rssboard.org/rss-2-0">RSS 2.0 Specification (UserLand)</a>, Dave Winer, 2002, as archived by the RSS Advisory Board</li>
+    <li><a href="https://cyber.harvard.edu/rss/rss.html">RSS 2.0 Specification</a>, version 2.0.1, Dave Winer, Berkman Center, 2003</li>
+    <li><a href="https://cyber.harvard.edu/rss/rssVersionHistory.html">RSS History</a>, Dave Winer, Berkman Center, 2004</li>
+    <li><a href="https://cyber.harvard.edu/rss/announceRss2.html">RSS 2.0 Specification moves to Berkman</a> and <a href="https://cyber.harvard.edu/rss/advisoryBoard.html">Advisory Board</a>, Berkman Center, 2003</li>
+    <li><a href="https://www.rssboard.org/rss-history">RSS History</a> and <a href="https://www.rssboard.org/rss-change-notes">RSS Change Notes</a>, RSS Advisory Board</li>
+    <li>Scripting News, Dave Winer: <a href="http://scripting.com/2000/08/14.html">August 14, 2000</a>, <a href="http://scripting.com/2000/09/05.html">September 5, 2000</a>, <a href="http://scripting.com/2000/09/06.html">September 6, 2000</a>, <a href="http://scripting.com/2002/09/18.html">September 18, 2002</a>, <a href="http://scripting.com/2003/07/18.html">July 18, 2003</a> and <a href="http://scripting.com/2003/08/04.html">August 4, 2003</a></li>
+    <li><a href="https://reagle.org/joseph/2003/rss-history.html">Web RSS (Syndication) History</a>, Joseph Reagle, 2003 to 2004</li>
+    <li><a href="https://www.xml.com/pub/a/2002/12/18/dive-into-xml.html">What Is RSS</a>, Mark Pilgrim, XML.com, 2002</li>
+    <li><a href="https://www.xml.com/pub/a/2003/01/22/dive-into-xml.html">Parsing RSS At All Costs</a>, Mark Pilgrim, XML.com, 2003</li>
+    <li><a href="https://simonwillison.net/2003/Apr/4/lettingOffSomeSteam/">Letting off some steam</a>, Simon Willison, 2003</li>
+    <li><a href="https://bitworking.org/news/2003/06/anatomy_of_a_well_formed_log_entry/">Anatomy of a Well Formed Log Entry</a>, Joe Gregorio, 2003</li>
+    <li><a href="http://www.intertwingly.net/wiki/pie/RoadMap">RoadMap</a>, Atom Wiki, 2003, read in a later state</li>
+    <li><a href="https://www.tbray.org/ongoing/When/200x/2003/08/04/RSS-Story">RSS JournoFunnies</a>, Tim Bray, 2003</li>
+    <li><a href="https://xml.coverpages.org/ni2003-10-22-a.html">Atom as the New XML-Based Web Publishing and Syndication Format</a>, Robin Cover, Cover Pages, 2003, updated 2004</li>
+    <li><a href="https://groups.google.com/g/voolcano/c/jajYNpthWuQ">The Atom Syndication Format 0.3 (PRE-DRAFT)</a>, Mark Nottingham, 2003, as a copy posted to a Google Group in 2005</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4287.txt">RFC 4287: The Atom Syndication Format</a>, Mark Nottingham and Robert Sayre, editors, 2005</li>
+    <li><a href="https://rssboard.org/news/213/atom-feed-format-born-20-years-ago">Atom Feed Format Was Born 20 Years Ago</a>, Rogers Cadenhead, RSS Advisory Board, 2023</li>
+    <li><a href="https://raw.githubusercontent.com/kurtmckee/feedparser/develop/docs/introduction.rst">feedparser documentation, introduction</a> and <a href="https://raw.githubusercontent.com/kurtmckee/feedparser/develop/README.rst">README</a>, Kurt McKee and Mark Pilgrim</li>
+    <li><a href="https://en.wikipedia.org/wiki/History_of_web_syndication_technology">History of web syndication technology</a>, Wikipedia</li>
+  </ul>
+</section>
