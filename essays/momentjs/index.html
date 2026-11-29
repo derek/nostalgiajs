@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moment.js: the library that asked to be replaced · Nostalgia.js</title>
+<meta name="description" content="In September 2020 the maintainers of Moment.js declared the library done and pointed its users at Temporal, a language proposal two of them had taken to TC39 in 2017; Temporal took nearly nine years, and by the time it was finished coding agents had tripled Moment's downloads and the team had taken back its promise of no version 3.">
+<link rel="canonical" href="https://derek.io/nostalgiajs/essays/momentjs/">
+<meta property="og:site_name" content="Nostalgia.js">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Moment.js: the library that asked to be replaced">
+<meta property="og:description" content="In September 2020 the maintainers of Moment.js declared the library done and pointed its users at Temporal, a language proposal two of them had taken to TC39 in 2017; Temporal took nearly nine years, and by the time it was finished coding agents had tripled Moment's downloads and the team had taken back its promise of no version 3.">
+<meta property="og:url" content="https://derek.io/nostalgiajs/essays/momentjs/">
+<meta property="og:image" content="https://derek.io/nostalgiajs/og/momentjs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239a3412'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="Nostalgia.js" href="../../feed.xml">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WX44MXWL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script data-goatcounter="https://derek-io-nostalgiajs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="../../">Nostalgia.js<span>Essays on the Early Web</span></a>
+    <picture>
+      <source srcset="../../berry.png" media="(prefers-reduced-motion: reduce)">
+      <img src="../../berry.gif" width="48" height="48" alt="'member when...? Yeah, I remember!" title="'member when...? Yeah, I remember!">
+    </picture>
+  </div>
+</header>
+<nav class="strip" aria-label="Nostalgia.js">
+  <div class="in">
+    <a href="../../">Essays</a>
+    <a href="../../about/">About</a>
+    <a href="https://github.com/derek/nostalgiajs">GitHub</a>
+    <a class="rss" href="../../feed.xml">RSS<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#ff6600"/><circle cx="3.6" cy="10.4" r="1.4" fill="#fff"/><path d="M2.2 6.4a5.4 5.4 0 0 1 5.4 5.4M2.2 3a8.8 8.8 0 0 1 8.8 8.8" fill="none" stroke="#fff" stroke-width="1.7"/></svg></a>
+  </div>
+</nav>
+<div class="wrap">
+  <main>
+    <article>
+      <p class="meta">Libraries and tools · 2011 to today · 10 min read</p>
+      <div class="title">
+        <img src="../../icons/momentjs.svg" width="64" height="64" alt="">
+        <h1>Moment.js: the library that asked to be replaced</h1>
+      </div>
+
+<p class="lede">The maintainers of Moment.js, a date library downloaded more than twelve million times a week, asked developers in September 2020 to stop choosing it, and one of their reasons fits in three lines.</p>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <p id="toc-h">Contents</p>
+  <ol>
+          <li><a href="#underscore-date-march-2011">Underscore.date, March 2011</a></li>
+          <li><a href="#a-fix-and-a-flaw-in-moment-s-add">A fix and a flaw in Moment's add</a></li>
+          <li><a href="#maggie-pint-takes-date-to-tc39">Maggie Pint takes Date to TC39</a></li>
+          <li><a href="#why-moment-could-not-fix-moment">Why Moment could not fix Moment</a></li>
+          <li><a href="#chrome-flags-moment-and-moment-agrees">Chrome flags Moment, and Moment agrees</a></li>
+          <li><a href="#who-inherited-moment-s-job">Who inherited Moment's job</a></li>
+          <li><a href="#the-takeaway">The takeaway</a></li>
+          <li><a href="#sources-h">Sources and further reading</a></li>
+  </ol>
+</nav>
+
+
+<pre tabindex="0"><code>var a = moment('2016-01-01');
+var b = a.add(1, 'week');
+a.format();
+// "2016-01-08T00:00:00-06:00"</code></pre>
+
+<p>Nothing in the second line says <code>a</code> will change. But <code>add</code> moves the object it is called on and hands the same object back, so <code>a</code> and <code>b</code> are one date under two names, and the New Year's Day you typed is gone. The example is <a href="https://www.theregister.com/software/2020/09/16/at-the-very-last-momentjs-time-and-date-javascript-library-fetched-12-million-times-a-week-ends-development/1558637">The Register's</a>, printed on 16 September 2020 to explain a notice that had appeared on Moment's site two days earlier.</p>
+
+<p><a href="https://momentjs.com/news/">The notice</a> is headed "Project Status" and dated 14 September 2020. It has no byline and speaks as "the Moment team". Moment, it says, was built for an earlier era of JavaScript; its objects are mutable and its bundles are large; neither would be fixed; and the team would "like to discourage Moment from being used in new projects going forward".</p>
+
+<blockquote>
+<p>We now generally consider Moment to be a legacy project in maintenance mode. It is not dead, but it is indeed done.</p>
+</blockquote>
+
+<p>Among the things the notice pointed readers to was one that was no library at all, a proposal for the JavaScript language called Temporal, which no browser had yet shipped, and which two of Moment's own maintainers had first put before the standards committee three and a half years earlier.</p>
+
+<h2 id="underscore-date-march-2011">Underscore.date, March 2011</h2>
+
+<p>Moment's repository begins with a commit by Tim Wood on 28 February 2011 that adds an empty README. Three days later came the first release: <a href="https://raw.githubusercontent.com/moment/moment/7c014e63/lib/underscore.date.js">a 332-line file called <code>underscore.date.js</code></a>, version 0.1.0. It formatted dates in what <a href="https://raw.githubusercontent.com/moment/moment/develop/CHANGELOG.md">the changelog</a> calls the "php date format", and I was pleased to find it faithful enough to include <code>B</code> for Swatch Internet Time. It worked by mixing a handful of functions into Underscore, the utility library whose name it borrowed. There was no way to add a day to anything.</p>
+
+<p>The arithmetic arrived within the month, and at first it went where JavaScript's date methods already lived. The changelog for 0.2.1 records <code>add</code> and <code>subtract</code> as new functions on <code>Date.prototype</code>. Wood's version 0.3.0, in mid-March, took them off again: "Switched to the Underscore methodology of not mucking with the native objects' prototypes. Made chaining possible." In October version 1.0.0 renamed the library Moment.js.</p>
+
+<h2 id="a-fix-and-a-flaw-in-moment-s-add">A fix and a flaw in Moment's add</h2>
+
+<p>What the arithmetic was for is easiest to see by asking <code>Date</code> for one month after the last day of January.</p>
+
+<pre tabindex="0"><code>var d = new Date(2011, 0, 31);
+d.setMonth(d.getMonth() + 1);
+d.toDateString();
+// "Thu Mar 03 2011"</code></pre>
+
+<p>There is no 31 February, so <code>Date</code> counts the surplus days into March. The object came to JavaScript from Java in 1995, a story <a href="../getyear/">the essay on <code>getYear()</code></a> tells, and it has no <code>add</code> at all: you get a field, do the sum and set it back. Here is the month arithmetic from the helper behind <code>add</code> in <a href="https://raw.githubusercontent.com/moment/moment/1.0.1/moment.js">Moment 1.0.1</a>, of October 2011, and then the method that calls it.</p>
+
+<pre tabindex="0"><code>if (M) {
+    currentDate = date.getDate();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + M * adding);
+    date.setDate(Math.min(new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), currentDate));
+}
+return date;</code></pre>
+
+<pre tabindex="0"><code>add : function (input, val) {
+    this._d = dateAddRemove(this._d, input, 1, val);
+    return this;
+},</code></pre>
+
+<p>The <code>Math.min</code> is the fix. The helper parks the date on the 1st, moves the month, then sets the day to whichever is smaller: the day it started with, or the last day of the new month. Given 31 January 2011 and one month, version 1.0.1 answers 28 February.</p>
+
+<p>The flaw is in the same lines. Every change is a <code>set</code> call on the <code>Date</code> the helper was handed, and <code>add</code> finishes with <code>return this</code>, which is what "Made chaining possible" meant in practice: a chain only reads left to right if each call returns the object it has just changed. Nothing in the changelog treats that as a decision. Chaining was the style of the day, the one <a href="../jquery/">jQuery</a> had made normal, and a moment was a <code>Date</code> in a wrapper, so it changed in place because the thing inside it did. <a href="https://momentjs.com/docs/">The documentation</a> came to carry a warning beside its chaining example, "It should be noted that moments are mutable", and the cure was to call <code>clone()</code> first, every time, and not forget.</p>
+
+<h2 id="maggie-pint-takes-date-to-tc39">Maggie Pint takes Date to TC39</h2>
+
+<p>Wood's last commit to the repository is from April 2016, and by then other people were maintaining Moment. Two of them, Matt Johnson, whose first commit is from October 2014, and Maggie Pint, worked at Microsoft by 2017. <a href="https://maggiepint.com/2017/04/09/fixing-javascript-date-getting-started/">Pint's account</a> of what happened next starts with a Twitter conversation about the state of <code>Date</code> between the two of them and Brendan Eich, who supplied the history of how it got that way. Through it Pint found Brian Terlson, Microsoft's representative on TC39, the committee that standardises the language, and the editor of its specification, and Pint, Johnson and Terlson sat down to work on a fix.</p>
+
+<p>On 23 March 2017 Pint presented a date proposal to TC39, asking for Stage 1, with Johnson and Eich both in the room. The slides were borrowed from Pint's conference talk, and one of them made its point with Moment. This is that slide's code, minus two stray spaces in the notes, run on Moment 2.18.1, the release current that week.</p>
+
+<pre tabindex="0"><code>moment('2016-01-01').add(1.5, 'hours').format('LLL')
+// "January 1, 2016 1:30 AM"
+moment('2016-01-01').add(1.5, 'days').format('LLL')
+// "January 3, 2016 12:00 AM"</code></pre>
+
+<p>An hour and a half is ninety minutes on a timeline. A day and a half is nothing on a calendar, so Moment rounds it to two days and says nothing. <a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2017-03/mar-23.md">The meeting notes</a> have Waldemar Horwat asking why the answer was January 3rd and not January 2nd, and Pint replying: "Because you can't have half a day. It rounds up."</p>
+
+<p>Later in the session Pint said of the built-in object: "I think the fact that the current Date object is mutable is destructive to users." Moment's objects were mutable too, and Pint was one of the people who answered for them.</p>
+
+<p>The notes have Eich arguing for something minimal, wary of the committee standardising a large API it could never take back. "I'd love to deprecate the Date object," Eich said, adding that on the web only the community and its linting tools could. Pint admitted partway through to not expecting consensus and got it anyway: the item ends "Stage 1 acceptance", which in TC39's process means the committee agrees the problem deserves its time.</p>
+
+<p>Pint's post that April lists six things wrong with <code>Date</code> "in order of relative disgust" and argues that most could be patched onto it. Mutability and parsing could not. Allen Wirfs-Brock had put it more bluntly at the meeting: "The existing Date object is always and forever going to be the existing Date object." So the fix would have to be a new object beside the old one. The post adds that none of this was Pint's job, which was site reliability for Azure.</p>
+
+<p>By <a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2018-09/sept-27.md">September 2018</a> the proposal was at Stage 2 with five date and time types. Pint, who had wanted one, called getting to five a life journey.</p>
+
+<h2 id="why-moment-could-not-fix-moment">Why Moment could not fix Moment</h2>
+
+<p>Moment's users were making the complaints Pint was describing to the committee, and the maintainers were no freer to act on them than TC39 was with <code>Date</code>.</p>
+
+<p>The first obstacle was everyone already using it. Jason Williams's <a href="https://bloomberg.github.io/js-blog/post/temporal/">history of Temporal for Bloomberg</a> quotes Pint on the upkeep of those years: "people wanting everything immutable because React", and people who never stopped talking about the size. An immutable <code>add</code> could not be slipped in, since every program that relied on the old behaviour would go on running and quietly compute different dates. The 2020 notice says the change would break every project that uses Moment.</p>
+
+<p>The second was size. Moment shipped its own locale files, and time-zone data on top if you needed zones. Browsers had since grown an <code>Intl</code> object that knows both, but the notice concedes that Moment does not suit tree shaking and tends to make bundles bigger.</p>
+
+<p>One maintainer tried the obvious thing anyway. Isaac Cambron wrote Luxon, on npm since May 2017, and its page <a href="https://raw.githubusercontent.com/moment/luxon/master/docs/why.md">"Why does Luxon exist?"</a> says it began as a set of ideas Moment's codebase could not hold. Second on its list of core ideas is "Make all the types immutable." It took about two years of spare time, the Moment team adopted it, and it was not called Moment 3.0 because, the page says, it "feels like a different library". So before the notice was written, people from the Moment team had already started two answers to Moment's problems, and neither was named Moment.</p>
+
+<h2 id="chrome-flags-moment-and-moment-agrees">Chrome flags Moment, and Moment agrees</h2>
+
+<p>On 12 September 2020 Addy Osmani, an engineering manager on Chrome, announced that Lighthouse, the auditing tool in Chrome's developer tools, now recommended smaller replacements for costly libraries, and by The Register's account Moment was the only library it flagged. The Register quotes Tierney Cyren of Microsoft warning that the tool would be "weaponized against already overburdened maintainers", and then Pint's answer to Cyren, which was posted before the notice went up.</p>
+
+<blockquote>
+<p>I've said this a few times, but as the maintainer in question in this case – good, move on to a modern library. Moment was a huge emotional pain for all of its maintainers until we accepted the reality that people could move on, and that actually didn't impact us one bit.</p>
+</blockquote>
+
+<p>Whether Lighthouse prompted the notice two days later I can't say; it mentions the recommendation and adds, "We generally support this move." Done, the notice explained, meant no new features and no major changes ("no version 3"). It kept two promises, critical security fixes and time-zone data updates. It pointed new projects to libraries such as Luxon and Day.js, and it promoted Temporal, then at Stage 2, which it said was looking for feedback and contributors.</p>
+
+<h2 id="who-inherited-moment-s-job">Who inherited Moment's job</h2>
+
+<p>The language inherited the arithmetic, on a schedule nobody in 2017 would have signed, and other people finished the work. <a href="https://raw.githubusercontent.com/tc39/proposal-temporal/main/README.md">The proposal's README</a> lists nine champions, and Maggie Johnson-Pint, Matt Johnson-Pint and Brian Terlson are three of them, but Williams writes that progress slowed after Stage 1 while the three fitted it around their jobs, and that Bloomberg's backing brought in Philip Chimento and Ujjwal Sharma of Igalia as full-time champions.</p>
+
+<p>Temporal sat at <a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2021-03/mar-10.md">Stage 3</a> for five years from March 2021 while implementers and polyfill authors found bugs in the specification, and Firefox and Chrome both shipped it before the committee called it finished. On <a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2026-03/march-11.md">11 March 2026</a> Chimento asked for Stage 4, got it, and closed with a statistic computed in Temporal: eight years and eleven months since Pint's post.</p>
+
+<p>The README's first stated principle is "All Temporal objects are immutable", so the three lines this essay opened with come out differently.</p>
+
+<pre tabindex="0"><code>const a = Temporal.PlainDate.from('2016-01-01');
+const b = a.add({ weeks: 1 });
+a.toString();
+// "2016-01-01"</code></pre>
+
+<p>I ran that on Node 26, which shipped Temporal in May 2026. On the same build, adding one and a half days, the request Moment rounded up on Pint's slide, throws a <code>RangeError</code>.</p>
+
+<p>Moment was not displaced, and the promise of no version 3 lasted until August 2026. On the 17th the Moment team published a second notice: "Agents now select Moment, add it to projects, write code with it, and encounter it in existing dependency trees, often without a person making a deliberate library choice." Moment is all through the code and tutorials that coding agents learned from, the team wrote, and weekly downloads had more than tripled since 2020, growth it believes is mostly agentic. The team called its earlier self shortsighted for saying never. A 3.0 is no longer ruled out, though it would be a maintenance release, breaking things only where a correct fix requires it, and it has no schedule. The mutable API stays.</p>
+
+<p>Moment shipped again four weeks later. The changelog dates version 2.31.0 to 14 September 2026, exactly six years after the first notice, and it is the first release since December 2023. It carries a security fix, one of the two things the first notice had promised to keep doing.</p>
+
+<h2 id="the-takeaway">The takeaway</h2>
+
+<p>Moment fixed what a library could fix: it gave <code>Date</code> an <code>add</code>, a formatter and a sane end of February. It did that by changing the <code>Date</code> inside it in place, which nobody recorded as a decision in 2011, and by the time that looked like a flaw the library was stuck as the language was, too widely used to correct. The people responsible reached the same answer for both: build the corrected thing next door and leave the original running. I read the notice of September 2020 as that decision made public, by maintainers who had already started on the thing next door and said so.</p>
+
+<p>On Moment 2.31.0 <code>a</code> comes back as January 8, and the team has now said twice that this will not change. The team did not foresee who would go on typing those lines. Temporal took nearly nine years to arrive, and in that time, by the team's account, the Moment examples already on the web became what coding agents learned from, so the library its maintainers asked people to leave is downloaded more than three times as often as when they asked.</p>
+
+<section class="unverified" aria-labelledby="unverified-h">
+  <h2 id="unverified-h">What I couldn't verify</h2>
+  <ul>
+    <li>The 2020 notice names no author, so I can't say who wrote it or who was on the Moment team that month. That Maggie Pint and Matt Johnson were Moment maintainers rests on Pint's 2017 post and on The Register's description of Pint in 2020.</li>
+    <li>I did not open any tweets. The 2017 conversation with Brendan Eich is known only from Pint's post, and Addy Osmani's announcement, Tierney Cyren's warning and Pint's reply are quoted as The Register printed them. That the reply was posted before the notice is worked out from the tweet's ID in The Register's link, which decodes to 13 September 2020 in UTC. The Register says the project went into maintenance mode on a Tuesday; the notice is dated Monday 14 September, and I followed the notice.</li>
+    <li>That Moment was the only library Lighthouse flagged rests on The Register alone.</li>
+    <li>The Bloomberg post by Jason Williams quotes Pint on React and on size without giving a source for the words. The same post credits Moment with immutability, which it never had, so I relied on it only for the Temporal side of the story.</li>
+    <li>The essay puts version 0.3.0 in mid-March 2011 because the repository's history tags it on 16 March; the changelog I link says 25 March, the date it also gives 0.3.1. The changelog has no date for 0.1.0, 0.2.1 or 1.0.0, so the first commit, the first release three days later and the October rename are dated from the git history, which the essay does not link. The first commit is 28 February in its own time zone and 1 March in UTC.</li>
+    <li>The commit dates for Tim Wood and Matt Johnson come from the repository's git log by author name. I found no account by Wood of why underscore.date was written, why it was renamed or when Wood stepped back, and a 2016 post by Wood on Medium would not open. That the 0.3.0 changes were Wood's rests on the copyright line in that version's source file.</li>
+    <li>That the Math.min line was written to correct Date's month overflow, and that Moment changes in place because chaining needed each call to return the object it had changed, are my readings of the code and the changelog; nothing from 2011 says so. I saw the 0.2.1 additions to Date.prototype only as a changelog line, not as code.</li>
+    <li>Luxon's &quot;Why does Luxon exist?&quot; page is written in the first person by someone who says they are one of Moment's maintainers, and it does not give a name. Isaac Cambron is the author on Luxon's npm record, and I have taken the page to be Cambron's. May 2017 is when the npm registry says the package was created, which may not be when the library was announced.</li>
+    <li>I ran the Moment examples on Node 22 against versions 1.0.1, 2.18.1, 2.29.0 and 2.31.0 from npm, with the clock set to Chicago, which is where the -06:00 in the opening example comes from, and the Temporal example on Node 26.13.1. None of it was run in a browser. The TC39 notes transcribe Pint's slide with a space inside each unit name, which makes both calls do nothing, and print the output as &quot;1:30AM&quot;; the essay shows the code without the spaces and the output as it runs.</li>
+    <li>The changelog dates Moment 2.31.0 to 14 September 2026, but the npm registry's timestamp for it is 01:07 UTC on 15 September, so &quot;exactly six years&quot; holds only on the changelog's date. I did not open the security advisory the release cites.</li>
+    <li>The tripling of downloads, and the belief that coding agents account for most of it, are the Moment team's own statements in the 2026 notice, which gives no figures. npm's weekly counts were 12.29 million in the week before the 2020 notice and 36.41 million in the week before the 2026 one, a shade under triple, and 48.2 million in the last week of November 2026. The 2026 notice's change on version 3 was reported independently by one secondary article. I found no measurement of Moment's size that I could verify, so the essay gives none.</li>
+    <li>The links to the meeting notes, the changelog, the Temporal README, Luxon's page and the old source files go to GitHub's raw-file addresses, because the ordinary github.com pages would not open for me.</li>
+  </ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://momentjs.com/news/">Project Status (September 14, 2020) and Project Status Update (August 17, 2026)</a>, the Moment team, Moment.js News</li>
+    <li><a href="https://momentjs.com/docs/">Moment.js documentation</a>, the Moment team</li>
+    <li><a href="https://raw.githubusercontent.com/moment/moment/develop/CHANGELOG.md">Moment.js changelog</a>, moment/moment repository, 2011 to 2026</li>
+    <li><a href="https://raw.githubusercontent.com/moment/moment/7c014e63/lib/underscore.date.js">underscore.date.js, version 0.1.0</a>, Tim Wood, 2011</li>
+    <li><a href="https://raw.githubusercontent.com/moment/moment/1.0.1/moment.js">moment.js, version 1.0.1</a>, Tim Wood, 2011</li>
+    <li><a href="https://maggiepint.com/2017/04/09/fixing-javascript-date-getting-started/">Fixing JavaScript Date – Getting Started</a>, Maggie Pint, 2017</li>
+    <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2017-03/mar-23.md">TC39 meeting notes, March 23, 2017</a>, Ecma TC39</li>
+    <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2018-09/sept-27.md">TC39 meeting notes, September 27, 2018</a>, Ecma TC39</li>
+    <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2021-03/mar-10.md">TC39 meeting notes, March 10, 2021</a>, Ecma TC39</li>
+    <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2026-03/march-11.md">TC39 meeting notes, March 11, 2026</a>, Ecma TC39</li>
+    <li><a href="https://raw.githubusercontent.com/tc39/proposal-temporal/main/README.md">Temporal proposal, README</a>, Ecma TC39</li>
+    <li><a href="https://www.theregister.com/software/2020/09/16/at-the-very-last-momentjs-time-and-date-javascript-library-fetched-12-million-times-a-week-ends-development/1558637">At the very last Moment.js: Time-and-date JavaScript library fetched 12 million times a week ends development</a>, Thomas Claburn, The Register, 2020</li>
+    <li><a href="https://bloomberg.github.io/js-blog/post/temporal/">Temporal: The 9-Year Journey to Fix Time in JavaScript</a>, Jason Williams, Bloomberg JS Blog, 2026</li>
+    <li><a href="https://raw.githubusercontent.com/moment/luxon/master/docs/why.md">Why does Luxon exist?</a>, Luxon documentation, undated</li>
+    <li><a href="https://registry.npmjs.org/luxon/latest">luxon, npm registry record</a>, npm</li>
+  </ul>
+</section>
+
+      <p class="mistake">Spot a mistake? <a href="https://github.com/derek/nostalgiajs/issues/new?title=Correction%3A+Moment.js%3A+the+library+that+asked+to+be+replaced&amp;body=Essay%3A+https%3A%2F%2Fderek.io%2Fnostalgiajs%2Fessays%2Fmomentjs%2F%0A%0AWhat+is+wrong%3A%0A%0AWhat+it+should+say%2C+with+a+source+if+you+have+one%3A%0A">Open an issue</a> and it will be checked and corrected.<br>
+      <a href="https://github.com/derek/nostalgiajs/blob/main/content/momentjs.html">View source</a> · <a href="https://github.com/derek/nostalgiajs/commits/main/content/momentjs.html">Edit history</a></p>
+    </article>
+
+    <nav class="related" aria-labelledby="related-h">
+      <h2 id="related-h">Related essays</h2>
+      <ul>
+        <li><a href="../getyear/">getYear() and the year 19100</a> <span>The language · 1995 to today</span></li>
+        <li><a href="../js-fatigue/">JavaScript fatigue: a feature request with a catchy title</a> <span>People and culture · 2015 to 2025</span></li>
+        <li><a href="../left-pad/">left-pad: the eleven lines npm had to un-unpublish</a> <span>Libraries and tools · 2016 to today</span></li>
+      </ul>
+      <p><a href="../../">All essays</a></p>
+    </nav>
+  </main>
+
+  <footer>
+    <p class="buttons">
+      <a href="../../"><img src="../../buttons/nostalgiajs.png" width="88" height="31" alt="Nostalgia.js"></a>
+      <img src="../../buttons/any-browser.png" width="88" height="31" alt="Best viewed with any browser">
+      <img src="../../buttons/notepad.png" width="88" height="31" alt="Made with Notepad">
+    </p>
+    <p>Nostalgia.js · Essays on the Early Web · <a href="../../about/">How these essays are made</a></p>
+  </footer>
+</div>
+</body>
+</html>

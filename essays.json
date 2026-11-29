@@ -795,6 +795,36 @@
         "Pilgrim's figure of about 10 percent of feeds not being well-formed is Pilgrim's own estimate; Willison repeats it and I found no independent count. That the RSS-DEV authors saw 1.0 as a restoration of Libby's design is my inference from Pilgrim's and Reagle's descriptions, and that Winer's rename held only for Winer's format is my reading."
       ],
       "published": "2026-11-28T22:16:02Z"
+    },
+    {
+      "slug": "momentjs",
+      "title": "Moment.js: the library that asked to be replaced",
+      "description": "In September 2020 the maintainers of Moment.js declared the library done and pointed its users at Temporal, a language proposal two of them had taken to TC39 in 2017; Temporal took nearly nine years, and by the time it was finished coding agents had tripled Moment's downloads and the team had taken back its promise of no version 3.",
+      "topic": "libraries",
+      "era": [
+        2011,
+        null
+      ],
+      "related": [
+        "getyear",
+        "js-fatigue",
+        "left-pad"
+      ],
+      "unverified": [
+        "The 2020 notice names no author, so I can't say who wrote it or who was on the Moment team that month. That Maggie Pint and Matt Johnson were Moment maintainers rests on Pint's 2017 post and on The Register's description of Pint in 2020.",
+        "I did not open any tweets. The 2017 conversation with Brendan Eich is known only from Pint's post, and Addy Osmani's announcement, Tierney Cyren's warning and Pint's reply are quoted as The Register printed them. That the reply was posted before the notice is worked out from the tweet's ID in The Register's link, which decodes to 13 September 2020 in UTC. The Register says the project went into maintenance mode on a Tuesday; the notice is dated Monday 14 September, and I followed the notice.",
+        "That Moment was the only library Lighthouse flagged rests on The Register alone.",
+        "The Bloomberg post by Jason Williams quotes Pint on React and on size without giving a source for the words. The same post credits Moment with immutability, which it never had, so I relied on it only for the Temporal side of the story.",
+        "The essay puts version 0.3.0 in mid-March 2011 because the repository's history tags it on 16 March; the changelog I link says 25 March, the date it also gives 0.3.1. The changelog has no date for 0.1.0, 0.2.1 or 1.0.0, so the first commit, the first release three days later and the October rename are dated from the git history, which the essay does not link. The first commit is 28 February in its own time zone and 1 March in UTC.",
+        "The commit dates for Tim Wood and Matt Johnson come from the repository's git log by author name. I found no account by Wood of why underscore.date was written, why it was renamed or when Wood stepped back, and a 2016 post by Wood on Medium would not open. That the 0.3.0 changes were Wood's rests on the copyright line in that version's source file.",
+        "That the Math.min line was written to correct Date's month overflow, and that Moment changes in place because chaining needed each call to return the object it had changed, are my readings of the code and the changelog; nothing from 2011 says so. I saw the 0.2.1 additions to Date.prototype only as a changelog line, not as code.",
+        "Luxon's \"Why does Luxon exist?\" page is written in the first person by someone who says they are one of Moment's maintainers, and it does not give a name. Isaac Cambron is the author on Luxon's npm record, and I have taken the page to be Cambron's. May 2017 is when the npm registry says the package was created, which may not be when the library was announced.",
+        "I ran the Moment examples on Node 22 against versions 1.0.1, 2.18.1, 2.29.0 and 2.31.0 from npm, with the clock set to Chicago, which is where the -06:00 in the opening example comes from, and the Temporal example on Node 26.13.1. None of it was run in a browser. The TC39 notes transcribe Pint's slide with a space inside each unit name, which makes both calls do nothing, and print the output as \"1:30AM\"; the essay shows the code without the spaces and the output as it runs.",
+        "The changelog dates Moment 2.31.0 to 14 September 2026, but the npm registry's timestamp for it is 01:07 UTC on 15 September, so \"exactly six years\" holds only on the changelog's date. I did not open the security advisory the release cites.",
+        "The tripling of downloads, and the belief that coding agents account for most of it, are the Moment team's own statements in the 2026 notice, which gives no figures. npm's weekly counts were 12.29 million in the week before the 2020 notice and 36.41 million in the week before the 2026 one, a shade under triple, and 48.2 million in the last week of November 2026. The 2026 notice's change on version 3 was reported independently by one secondary article. I found no measurement of Moment's size that I could verify, so the essay gives none.",
+        "The links to the meeting notes, the changelog, the Temporal README, Luxon's page and the old source files go to GitHub's raw-file addresses, because the ordinary github.com pages would not open for me."
+      ],
+      "published": "2026-11-29T22:07:34Z"
     }
   ]
 }

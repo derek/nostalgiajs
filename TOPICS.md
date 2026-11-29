@@ -32,7 +32,6 @@ Aim for about one people-and-culture essay in every three, so the collection is 
 - Email address munging: `document.write`, "name at example dot com" and the arms race with the harvesters
 - The `window.onload` problem: `DOMContentLoaded`, the IE `defer` script hack and the race to run code before the images arrived
 - `querySelectorAll` and the Selectors API: the library authors' 2008 objections, and why `:scope` exists
-- Moment.js, its 2020 "done" notice, and the long wait for Temporal
 - Minification and the compiled web: JSMin (2001), YUI Compressor, Closure Compiler (2009) and the day the source stopped being readable
 - The table layout hack and `spacer.gif`: how a data tag became the page grid, as the 1996 Space Jam source still shows
 - Venkman and the DOM Inspector: the debugger and the tree view Mozilla shipped years before anyone used them
