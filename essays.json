@@ -825,6 +825,33 @@
         "The links to the meeting notes, the changelog, the Temporal README, Luxon's page and the old source files go to GitHub's raw-file addresses, because the ordinary github.com pages would not open for me."
       ],
       "published": "2026-11-29T22:07:34Z"
+    },
+    {
+      "slug": "robots-txt",
+      "title": "robots.txt: a promise made by the robot writers",
+      "description": "In February 1994 Martijn Koster proposed a file called /RobotsNotWanted.txt so that a web server could tell robots where not to go; that June six people on a mailing list voted on a new name, the agreed text said nobody would enforce it, and the Internet standard it became in 2022 says the same.",
+      "topic": "browsers",
+      "era": [
+        1993,
+        null
+      ],
+      "related": [
+        "img-tag",
+        "cookies",
+        "webmaster"
+      ],
+      "unverified": [
+        "The robots mailing list's mail of June 1994 I read in the archive Koster hosts at robotstxt.org. It is the original mail, but it is Koster's own archive; the only copy I found in other hands is the message of 17 June on Michael Mauldin's Lycos page. Fielding's count is headed \"the voting so far\", and Peter Beebee's vote for a .cnf or .cfg name reached the list after it. Mauldin's own message of 17 June announcing the Lycos code is not in the archive; I know it from the replies to it and from Mauldin's page, which is undated. I rely on the table only for the /spiders.txt and /robots.txt columns.",
+        "Koster's account of the server, of the wanderer in September 1993 and of the exchange with Wayne Allen comes from the 2019 post alone, part of it quoted there from an older page of Koster's that I have not seen, and the post does not say whether the report and the exchange were the same incident. That Nexor was a British company is from the signature on Koster's 1994 mail.",
+        "Stross's emails of 7 March 1994 are not public, and the list archive starts on 1 June, so I know of them only from Koster's sentence. That Stross was handed the remedy and did not cause it is my reading of two dates, not something either of them says. Stross's account differs from Koster's in details the essay leaves out: a 14.4K leased line where Koster remembers \"ISDN perhaps?\", the name Martin, and a file already called robots.txt at a time when it was /RobotsNotWanted.txt. On the list in June 1994 Stross described Websnarf as on the shelf.",
+        "I cannot date the proposal's first appearance better than \"by 25 February 1994\". Koster's announcement of 3 July 1994 says it went to www-talk \"last year\", but the earliest message about it in that archive is the February one, and a line in the 2019 post about requests for the file \"By May 1993\" looks like a slip for 1994. I could not open the Usenet thread where Koster says the proposal was also mentioned that day. Nor can I say when MOMspider began reading the file, only that the paper describing it is dated 17 April. The IMG proposal's header is dated 25 February 1993 in Pacific time, which is the 26th in UTC, hence \"almost to the day\".",
+        "The first draft of the proposal is lost. From the list mail I know only that it had a Robot: field and Disallow: lines. I read the 1994 standard and the guidelines in the copies at robotstxt.org, which carry a 2007 copyright line. The guidelines are headed 1993, but that copy cites robot runs from December 1993 and January 1994 and already asks authors to implement the exclusion proposal, so I cannot show which of the two Koster wrote first.",
+        "Fielding's paper is the copy in the conference series' archive, dated 17 April 1994. I cannot tell whether it is the text printed in the proceedings or an earlier one, so I do not know whether the name change reached the printed paper. The apostrophe in the file comment is typeset as a curly quote in that PDF.",
+        "I read the eBay opinion in a copy on a Harvard faculty page that has no footnotes, one of which is attached to the sentence about the search engines. That the file plays no part in the court's reasoning is true of that copy, and I did not follow the case's later history. Koster's 2019 post also lists a 2014 judgment in China that ordered Qihoo 360 to pay Baidu 700,000 yuan for ignoring robots.txt. I did not open a report of it and the essay leaves it out, so Bidder's Edge is the only court case the essay accounts for, not the only one there has been.",
+        "The numbers for the New York Times's file come from the copy I fetched on 30 November 2026: 62 User-agent lines under \"Disallow Rules\" in 57 groups, 55 of which are a bare \"Disallow: /\" and one more of which adds two Allow lines, with some names given in two spellings. Both that file and Wikipedia's change without notice, and nothing in the essay shows whether the robots named in either obey.",
+        "The four reasons the file was obeyed are my own analysis of the 1994 documents, the last two more than the first two; van Rossum's \"Seems more neutral\" is the only place I found anyone on the list giving neutrality as a reason for the name. That the Times's comment lines are meant for a crawler's owner and for a court is my guess."
+      ],
+      "published": "2026-11-30T22:16:30Z"
     }
   ]
 }

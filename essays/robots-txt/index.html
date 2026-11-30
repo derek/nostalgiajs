@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>robots.txt: a promise made by the robot writers · Nostalgia.js</title>
+<meta name="description" content="In February 1994 Martijn Koster proposed a file called /RobotsNotWanted.txt so that a web server could tell robots where not to go; that June six people on a mailing list voted on a new name, the agreed text said nobody would enforce it, and the Internet standard it became in 2022 says the same.">
+<link rel="canonical" href="https://derek.io/nostalgiajs/essays/robots-txt/">
+<meta property="og:site_name" content="Nostalgia.js">
+<meta property="og:type" content="article">
+<meta property="og:title" content="robots.txt: a promise made by the robot writers">
+<meta property="og:description" content="In February 1994 Martijn Koster proposed a file called /RobotsNotWanted.txt so that a web server could tell robots where not to go; that June six people on a mailing list voted on a new name, the agreed text said nobody would enforce it, and the Internet standard it became in 2022 says the same.">
+<meta property="og:url" content="https://derek.io/nostalgiajs/essays/robots-txt/">
+<meta property="og:image" content="https://derek.io/nostalgiajs/og/robots-txt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239a3412'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="Nostalgia.js" href="../../feed.xml">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WX44MXWL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script data-goatcounter="https://derek-io-nostalgiajs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="../../">Nostalgia.js<span>Essays on the Early Web</span></a>
+    <picture>
+      <source srcset="../../berry.png" media="(prefers-reduced-motion: reduce)">
+      <img src="../../berry.gif" width="48" height="48" alt="'member when...? Yeah, I remember!" title="'member when...? Yeah, I remember!">
+    </picture>
+  </div>
+</header>
+<nav class="strip" aria-label="Nostalgia.js">
+  <div class="in">
+    <a href="../../">Essays</a>
+    <a href="../../about/">About</a>
+    <a href="https://github.com/derek/nostalgiajs">GitHub</a>
+    <a class="rss" href="../../feed.xml">RSS<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#ff6600"/><circle cx="3.6" cy="10.4" r="1.4" fill="#fff"/><path d="M2.2 6.4a5.4 5.4 0 0 1 5.4 5.4M2.2 3a8.8 8.8 0 0 1 8.8 8.8" fill="none" stroke="#fff" stroke-width="1.7"/></svg></a>
+  </div>
+</nav>
+<div class="wrap">
+  <main>
+    <article>
+      <p class="meta">Browsers and the platform · 1993 to today · 12 min read</p>
+      <div class="title">
+        <img src="../../icons/robots-txt.svg" width="64" height="64" alt="">
+        <h1>robots.txt: a promise made by the robot writers</h1>
+      </div>
+
+<p class="lede">In June 1994 the people who wrote the web's robots agreed by email that their programs would read a text file before walking a server, and they put in the agreement that nobody would enforce it.</p>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <p id="toc-h">Contents</p>
+  <ol>
+          <li><a href="#a-wanderer-on-koster-s-server">A wanderer on Koster's server</a></li>
+          <li><a href="#a-proposal-named-robotsnotwanted">A proposal named RobotsNotWanted</a></li>
+          <li><a href="#charlie-stross-s-origin-story">Charlie Stross's origin story</a></li>
+          <li><a href="#six-ballots-for-a-filename">Six ballots for a filename</a></li>
+          <li><a href="#why-an-unenforced-file-was-obeyed">Why an unenforced file was obeyed</a></li>
+          <li><a href="#verity-s-spider-and-ebay-s-injunction">Verity's spider and eBay's injunction</a></li>
+          <li><a href="#rfc-9309-and-the-new-york-times-s-file">RFC 9309 and the New York Times's file</a></li>
+          <li><a href="#the-takeaway">The takeaway</a></li>
+          <li><a href="#sources-h">Sources and further reading</a></li>
+  </ol>
+</nav>
+
+
+<pre tabindex="0"><code># go away
+User-agent: *
+Disallow: /</code></pre>
+
+<p>Martijn Koster wrote the comment. Koster ran the web server at Nexor, a British company, and those three lines are the last example in <a href="https://www.robotstxt.org/orig.html">"A Standard for Robot Exclusion"</a>, the document that defined <code>/robots.txt</code>. They are the strongest thing the file can say. The document's status section, which describes it as a consensus reached on 30 June 1994 on the robots mailing list, says how strong that is: "It is not enforced by anybody".</p>
+
+<h2 id="a-wanderer-on-koster-s-server">A wanderer on Koster's server</h2>
+
+<p>Koster announced Nexor's web server to the www-talk mailing list on 4 May 1993. The machine, as Koster recalled it in <a href="http://www.greenhills.co.uk/posts/robotstxt-25/">a post written in 2019</a> for the file's twenty-fifth birthday, was a scrounged Sun 4/330 on a company leased line, running a web server written in Perl.</p>
+
+<p>The same post quotes an older page of Koster's on what happened that September. The server mailed a report that an unusually large number of documents had been retrieved: the same run of interlinked pages, three times over, at about one a second. A robot, or in the word of the time a wanderer, had been through. Koster also turned up an exchange of 23 September 1993 with Wayne Allen at MCC, in which Koster complained about Allen's repeated automated downloads, and thinks that may have been the push to do something.</p>
+
+<p>One thing Koster did was write a page of manners. <a href="https://www.robotstxt.org/guidelines.html">"Guidelines for Robot Writers"</a> carries the date 1993, though the copy that survives was added to in 1994. It opens with a section headed "Reconsider" that asks whether you need a robot at all. It asks authors to name the robot in the <code>User-agent</code> field, and not to start a run and go on holiday: stay logged in to the machine, so that people can reach you with <code>finger</code> and <code>talk</code>. On speed, it says one document a minute is better than one a second, and one every five minutes better again: "Yes, your robot will take longer, but what's the rush, it's only a program." Advice like that works only on an author who has read it, and it gave the owner of the server nothing to do but complain.</p>
+
+<h2 id="a-proposal-named-robotsnotwanted">A proposal named RobotsNotWanted</h2>
+
+<p>On 25 February 1994 Koster <a href="https://lists.w3.org/Archives/Public/www-talk/1994Feb/0331.html">wrote to www-talk</a>, the list where <a href="../img-tag/">the IMG tag had been proposed</a> a year earlier almost to the day, under the subject "Important: Spiders, Robots and Web Wanderers". The message begins:</p>
+
+<blockquote>
+<p>Don't worry, this is not a debate about "are robots good or bad".</p>
+</blockquote>
+
+<p>Koster had put up a page with the codes of practice, a list of every known robot and, "most importantly", a proposed standard that would let a server's maintainer say whether robots were wanted, and in which parts. The message says the proposal needs no change to servers, clients or the protocol, that it is a partial solution, and that the major robot writers already favour it. Then comes a postscript that gives you the size of the room: "PS: I do hope this gets out; www-talk as been empty for days..." (The mail in this essay is quoted as sent.)</p>
+
+<p>That first draft is gone. Its name for the file survives because people implemented it. Roy Fielding, a graduate student at the University of California, Irvine, had written MOMspider, a robot that walked a site's links on behalf of the people who maintained them. <a href="https://archives.iw3c2.org/www1/PdfWWW94/fielding.pdf">Fielding's paper</a> for the first World Wide Web conference, held in Geneva that May, is dated 17 April 1994, and says MOMspider "periodically looks for and obeys any restrictions found in a site's /RobotsNotWanted.txt document as per the standard proposed by Martijn Koster". An appendix prints the top of one of the program's own files:</p>
+
+<pre tabindex="0"><code># MOMspider-0.1a Sites File: Lists IPaddress:port locations we've checked
+# for a /RobotsNotWanted.txt file and followed its directions.</code></pre>
+
+<p>The sites file was a cache. MOMspider noted which servers it had already asked and when to ask again, because fetching the file before every request could, in the paper's words, "cause a greater load on the server than would the maintenance requests alone". By 17 April, then, a robot on another continent had been written to look for the file, and its author was already worrying about reading it too often.</p>
+
+<h2 id="charlie-stross-s-origin-story">Charlie Stross's origin story</h2>
+
+<p>There is another account of where the file came from, and it has the better punchline. In <a href="http://www.antipope.org/charlie/blog-static/2009/06/how_i_got_here_in_the_end_part_3.html">a 2009 instalment of a memoir</a>, the writer Charlie Stross, who then worked in the technical publications department at SCO, describes learning Perl by writing a web spider, Websnarf, and testing it from a hard-wired starting address. The address belonged to a site about spiders, on the server of a very small company. The person who ran the server got in touch, "most displeased", told Stross to stop, and then, as Stross tells it, invented the file. "I think I may have written the first spider to obey the robots.txt protocol; I'm certainly the numpty who necessitated its invention."</p>
+
+<p>Koster's 2019 post does not dispute the overloading and supplies a date: the emails from Stross that Koster could find are from 7 March 1994, though Koster cannot say there were none earlier. The seventh of March is ten days after the proposal went to www-talk, and the incident Koster ties to the proposal is the wanderer of September 1993. None of this makes Stross wrong about the telling-off. Both accounts are memory, written fifteen and twenty-five years after the event. What is on paper is a message of 25 February in the www-talk archive and a date read out of Koster's old mailbox. My reading is that Websnarf was one of several robots that made the case for the file, and that Stross was among the first people to be handed the remedy, not the reason it was written.</p>
+
+<h2 id="six-ballots-for-a-filename">Six ballots for a filename</h2>
+
+<p>The robot authors who met in Geneva wanted to go on talking, and on 1 June Koster <a href="https://www.robotstxt.org/robots-nexor-mbox.txt">started a mailing list</a> for them at Nexor, inviting fifteen people by name, Stross among them. Koster's first list of topics named one loose end in the "robotsnotwanted proposal": the file's name "is too long for DOS-based servers". Would <code>robotsp.txt</code>, for "robots policy", do?</p>
+
+<p>The list was two weeks old when Fielding forced the question, for a reason that had nothing to do with DOS. Fielding was editing the MOMspider paper for the conference proceedings, had noticed how often it said <code>/RobotsNotWanted.txt</code>, and wanted the name changed before the text was fixed and its copyright signed over to Elsevier. The message proposes <code>/spiders.txt</code> and gives four reasons: it fits the eight-and-three filenames of PCs, it has no mixed case to get wrong, it is more "web-ish" than <code>/robots.txt</code>, and, unlike <code>/norobots.txt</code>, it does not suggest that every robot is shut out. It closes: "I need to have a decision within the next 24 hours in order to get my paper done on time ;-)"</p>
+
+<p>The list did not oblige. Six hours later Fielding's follow-up opened "Hmmm...not a whole lot of consensus out there" and printed the count so far:</p>
+
+<pre tabindex="0"><code>spiders.txt robots.txt robots.lmt racl.txt agents.pol agents.txt avoidURL.txt
+----------- ---------- ---------- -------- ---------- ---------- ------------
+RTF   Y         O          N          N        N          O          Y
+GvR   N         Y
+MLM   O         O                              Y
+MAK   N         Y
+JRL   N         Y          Y
+CT                         N          Y</code></pre>
+
+<p>RTF is Fielding and MAK is Koster. GvR is Guido van Rossum, MLM is Michael L. Mauldin of the Lycos project at Carnegie Mellon, and the other two are John R. R. Leavitt and Christophe Tronche. O, in Fielding's key, stands for "Okay, maybe, don't care". <code>/spiders.txt</code> had one yes, from its proposer, against three noes. <code>/robots.txt</code>, a name Fielding's first message mentions only to argue against, had three yeses and no noes. Changing the name was cheap: Mauldin told the list that few enough servers had the old file for their owners all to be emailed, and <a href="http://lazytoad.com/lti/lycos/rnw.html">a Lycos page</a> lists eight of them as of 9 June, Nexor's included.</p>
+
+<p>On 17 June Peter Beebee, an MIT undergraduate writing a robot at Xerox PARC, asked the list where all this had got to, and Koster settled the name and three other things in one word:</p>
+
+<pre tabindex="0"><code>&gt; "robots.txt"?
+&gt; empty file = all robots permitted?
+&gt; '#' = comment character?
+&gt; no "Expires" lines?
+
+Yes. I'll be changing the document accordingly.</code></pre>
+
+<p>The "Expires" lines were Fielding's idea of two days before, a way for the file to say when a robot should fetch it again, dropped when Koster asked why HTTP's own header would not do. Koster rewrote the document that afternoon, and a field the draft had called <code>Robot:</code> became <code>User-agent:</code>, after the HTTP header the guidelines asked every robot to fill in.</p>
+
+<p>Fielding's twenty-four hours were up by then. The copy of the paper in the conference's online archive carries its April date and says <code>/RobotsNotWanted.txt</code> throughout. Whether the change missed the printer or that file is the earlier text, I can't tell, but the paper Fielding wanted to keep the old name out of is now the easiest place to read it.</p>
+
+<p>The code did not wait for the text. Mauldin announced Perl for the new file, written for Lycos, on the day of the rewrite, and van Rossum posted a <code>norobots.py</code> four days later, nine days before the date on the consensus. On 3 July Koster <a href="https://ksi.cpsc.ucalgary.ca/archives/WWW-TALK/www-talk-1994q3/0007.html">announced it to www-talk</a>: "Most of the robots in operation either use it already, or have promised support soon."</p>
+
+<h2 id="why-an-unenforced-file-was-obeyed">Why an unenforced file was obeyed</h2>
+
+<p>Nobody on the list wrote down why they would comply. The documents suggest four reasons, and the last two are my reading of them.</p>
+
+<p>The file cost a server's owner almost nothing. There was no software to install and nothing to configure, and a <a href="../webmaster/">webmaster</a> could write one in a text editor.</p>
+
+<p>The people being asked to obey were the people who wrote it. The status section calls the standard "a common facility the majority of robot authors offer the WWW community", which is a strange way to describe a rule and an exact way to describe a promise. In June 1994 the robot authors fitted on one mailing list, and the guidelines expected each of them to be reachable at a terminal. A robot that ignored the file would have had an author the others knew by name.</p>
+
+<p>The file was useful to the robot. The standard's introduction lists what robots had been walking into: very deep virtual trees, duplicated and temporary pages, and CGI scripts with side effects, "such as voting". Its first example fences off a path with the comment <code># This is an infinite virtual URL space</code>. A robot that wandered into one of those wasted its own night as well as the server's.</p>
+
+<p>And the proposal declined to say whether robots were a good thing. The 1993 guidelines begin by asking authors to reconsider. The February message starts from the other end, "Recognising that robots exist and will never go away", and asks only that nobody argue about it. The new name fits that. Van Rossum's vote for <code>/robots.txt</code> came with a reason, "Seems more neutral". RobotsNotWanted is a complaint, and <code>robots.txt</code> is a place to look.</p>
+
+<h2 id="verity-s-spider-and-ebay-s-injunction">Verity's spider and eBay's injunction</h2>
+
+<p>The agreement was not four months old when www-talk heard from a robot whose owner had not been part of it. In October 1994 <a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0173.html">Nick Arnett of Verity offered</a> to index a few people's sites for a conference demonstration and warned them what to expect: "The spider will hit your server fairly hard. We have a real-time indexing engine and a T-1..." <a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0179.html">Fielding called that irresponsible</a>, and Koster <a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0184.html">agreed</a> while allowing that Arnett had at least asked first. <a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0189.html">Arnett replied</a> that the spider would run nowhere without permission, promised to follow the guidelines, and added a prediction.</p>
+
+<blockquote>
+<p>I think we should all realize that the inevitability of publishers who will make a living out of creating subject- and discipline-oriented network indexes, for which they legally don't need the permission of the server owners.</p>
+</blockquote>
+
+<p>The same message says people had already built "gizmos that lock out a client if it hits a server too often" and expects commercial servers to include them. The robots list had come out of Geneva, where the authors present had asked for closer collaboration. Koster's 2019 post puts the end of that at the conference in Darmstadt in April 1995, where the academic mood of the year before had given way to commercial competition, and after which the authors worked together very little.</p>
+
+<p>The file went on spreading all the same, and by 2000 it had reached a federal court's account of the facts. In <a href="https://cyber.harvard.edu/people/tfisher/2000ebay2.htm">eBay v. Bidder's Edge</a>, decided that May, Judge Ronald Whyte explains <code>robots.txt</code> and records, citing a declaration filed in the case, that "It appears that major Internet search engines, such as Yahoo!, Google, Excite and AltaVista, respect the Robot Exclusion Standard". Bidder's Edge, an auction aggregator, was querying eBay about 100,000 times a day. eBay asked it to stop and then blocked 169 IP addresses, and Bidder's Edge carried on through proxy servers. The injunction Whyte granted rests on trespass to chattels, and the file plays no part in the reasoning. Not quite six years after the consensus, what a site could do about a robot that would not be asked was block its address and then hire a lawyer.</p>
+
+<h2 id="rfc-9309-and-the-new-york-times-s-file">RFC 9309 and the New York Times's file</h2>
+
+<p>The consensus became an RFC on the IETF's standards track, with its author's name first. On 1 July 2019 <a href="https://developers.google.com/search/blog/2019/07/rep-id">Google announced</a> that it had written the protocol up with Koster and submitted it to the IETF. Koster marked the occasion with a cake and with the trawl through old mail that this essay leans on, introduced as "Pure nostalgia, and I expect no-one cares." <a href="https://www.rfc-editor.org/rfc/rfc9309.txt">RFC 9309</a>, "Robots Exclusion Protocol", was published in September 2022, by Koster and three people from Google.</p>
+
+<p>The caveat survived. The RFC has an <code>Allow</code> line, wildcards and rules for caching that the 1994 text lacks, and after twenty-eight years it makes the status section's admission again, in one line of its introduction: "These rules are not a form of access authorization."</p>
+
+<p>One default was turned round, and a server in trouble is now closed to robots. In 1994 an empty file counted as no file, and every robot was welcome; nothing said what a robot should do when the server answered with an error. The RFC answers by status code. If the file is missing, a response in the 400s, the crawler "MAY access any resources on the server". If the server is failing, a response in the 500s, the crawler "MUST assume complete disallow".</p>
+
+<p>The comment character carries legal notices. Where Koster's example had <code># go away</code>, <a href="https://www.nytimes.com/robots.txt">the New York Times's file</a>, when I fetched it in November 2026, had thirteen comment lines of terms, among them that scraping by automated means "is prohibited without prior written permission". Further down, more than fifty robots get Koster's last example each, with a name in place of the asterisk:</p>
+
+<pre tabindex="0"><code>User-agent: CCBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /</code></pre>
+
+<p>By the 1994 text a parser discards comments, so the thirteen lines are not for the robot. I take them to be for whoever sent it, and for a court.</p>
+
+<p><a href="https://en.wikipedia.org/robots.txt">Wikipedia's file</a> talks to robots in an older voice. One of its comments introduces three that it turns away as "Crawlers that are kind enough to obey, but which we'd rather not have unless they're feeding search engines."</p>
+
+<h2 id="the-takeaway">The takeaway</h2>
+
+<p><code>robots.txt</code> is a promise, and it was made by the people who had to keep it. A few robot authors who could reach each other by email agreed on a file that was cheap to publish, cheap to read and useful to the robot, and that took no position on whether robots were a good idea. The file works on a robot whose owner chooses to read it, which is all its first page claimed. For an owner who would not, this essay has one case, Bidder's Edge in 2000, and the remedies there were the two Arnett had brought up in 1994: a server that locks the client out, and the law.</p>
+
+<p>The Times now sends Koster's last example to more than fifty robots by name, behind thirteen lines of comment that say a good deal more than "go away". Whether each of them reads it is up to whoever sent it. Wikipedia's comment has the word for the ones that do: they are kind enough to obey. In 1994 the kindness was the whole mechanism, and RFC 9309 does not pretend to have added another.</p>
+
+<section class="unverified" aria-labelledby="unverified-h">
+  <h2 id="unverified-h">What I couldn't verify</h2>
+  <ul>
+    <li>The robots mailing list's mail of June 1994 I read in the archive Koster hosts at robotstxt.org. It is the original mail, but it is Koster's own archive; the only copy I found in other hands is the message of 17 June on Michael Mauldin's Lycos page. Fielding's count is headed &quot;the voting so far&quot;, and Peter Beebee's vote for a .cnf or .cfg name reached the list after it. Mauldin's own message of 17 June announcing the Lycos code is not in the archive; I know it from the replies to it and from Mauldin's page, which is undated. I rely on the table only for the /spiders.txt and /robots.txt columns.</li>
+    <li>Koster's account of the server, of the wanderer in September 1993 and of the exchange with Wayne Allen comes from the 2019 post alone, part of it quoted there from an older page of Koster's that I have not seen, and the post does not say whether the report and the exchange were the same incident. That Nexor was a British company is from the signature on Koster's 1994 mail.</li>
+    <li>Stross's emails of 7 March 1994 are not public, and the list archive starts on 1 June, so I know of them only from Koster's sentence. That Stross was handed the remedy and did not cause it is my reading of two dates, not something either of them says. Stross's account differs from Koster's in details the essay leaves out: a 14.4K leased line where Koster remembers &quot;ISDN perhaps?&quot;, the name Martin, and a file already called robots.txt at a time when it was /RobotsNotWanted.txt. On the list in June 1994 Stross described Websnarf as on the shelf.</li>
+    <li>I cannot date the proposal's first appearance better than &quot;by 25 February 1994&quot;. Koster's announcement of 3 July 1994 says it went to www-talk &quot;last year&quot;, but the earliest message about it in that archive is the February one, and a line in the 2019 post about requests for the file &quot;By May 1993&quot; looks like a slip for 1994. I could not open the Usenet thread where Koster says the proposal was also mentioned that day. Nor can I say when MOMspider began reading the file, only that the paper describing it is dated 17 April. The IMG proposal's header is dated 25 February 1993 in Pacific time, which is the 26th in UTC, hence &quot;almost to the day&quot;.</li>
+    <li>The first draft of the proposal is lost. From the list mail I know only that it had a Robot: field and Disallow: lines. I read the 1994 standard and the guidelines in the copies at robotstxt.org, which carry a 2007 copyright line. The guidelines are headed 1993, but that copy cites robot runs from December 1993 and January 1994 and already asks authors to implement the exclusion proposal, so I cannot show which of the two Koster wrote first.</li>
+    <li>Fielding's paper is the copy in the conference series' archive, dated 17 April 1994. I cannot tell whether it is the text printed in the proceedings or an earlier one, so I do not know whether the name change reached the printed paper. The apostrophe in the file comment is typeset as a curly quote in that PDF.</li>
+    <li>I read the eBay opinion in a copy on a Harvard faculty page that has no footnotes, one of which is attached to the sentence about the search engines. That the file plays no part in the court's reasoning is true of that copy, and I did not follow the case's later history. Koster's 2019 post also lists a 2014 judgment in China that ordered Qihoo 360 to pay Baidu 700,000 yuan for ignoring robots.txt. I did not open a report of it and the essay leaves it out, so Bidder's Edge is the only court case the essay accounts for, not the only one there has been.</li>
+    <li>The numbers for the New York Times's file come from the copy I fetched on 30 November 2026: 62 User-agent lines under &quot;Disallow Rules&quot; in 57 groups, 55 of which are a bare &quot;Disallow: /&quot; and one more of which adds two Allow lines, with some names given in two spellings. Both that file and Wikipedia's change without notice, and nothing in the essay shows whether the robots named in either obey.</li>
+    <li>The four reasons the file was obeyed are my own analysis of the 1994 documents, the last two more than the first two; van Rossum's &quot;Seems more neutral&quot; is the only place I found anyone on the list giving neutrality as a reason for the name. That the Times's comment lines are meant for a crawler's owner and for a court is my guess.</li>
+  </ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://www.robotstxt.org/orig.html">A Standard for Robot Exclusion</a>, Martijn Koster, 1994, in the copy Koster hosts at robotstxt.org</li>
+    <li><a href="http://www.greenhills.co.uk/posts/robotstxt-25/">Robots.txt is 25 years old</a>, Martijn Koster, 2019</li>
+    <li><a href="https://www.robotstxt.org/guidelines.html">Guidelines for Robot Writers</a>, Martijn Koster, dated 1993, in the copy at robotstxt.org</li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1994Feb/0331.html">Important: Spiders, Robots and Web Wanderers</a>, Martijn Koster, www-talk, 1994</li>
+    <li><a href="https://archives.iw3c2.org/www1/PdfWWW94/fielding.pdf">Maintaining Distributed Hypertext Infostructures: Welcome to MOMspider's Web</a>, Roy T. Fielding, 1994</li>
+    <li><a href="http://www.antipope.org/charlie/blog-static/2009/06/how_i_got_here_in_the_end_part_3.html">How I got here in the end, part five: "things can only get better!"</a>, Charlie Stross, 2009</li>
+    <li><a href="https://www.robotstxt.org/robots-nexor-mbox.txt">The robots mailing list archive, June 1994 to August 1995</a>, hosted by Martijn Koster at robotstxt.org</li>
+    <li><a href="http://lazytoad.com/lti/lycos/rnw.html">Perl code to implement Robot Exclusion Standard</a>, Michael L. Mauldin, the Lycos project, 1994</li>
+    <li><a href="https://ksi.cpsc.ucalgary.ca/archives/WWW-TALK/www-talk-1994q3/0007.html">ANNOUNCE: A Standard for Robot Exclusion</a>, Martijn Koster, www-talk, 1994</li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0173.html">Full-text indexing for WWW conference avail.</a>, Nick Arnett, www-talk, 1994</li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0179.html">Re: Full-text indexing for WWW conference avail.</a>, Roy T. Fielding, www-talk, 1994</li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0184.html">Re: No Nasty Robots!</a>, Martijn Koster, www-talk, 1994</li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1994Oct/0189.html">Re: No Nasty Robots!</a>, Nick Arnett, www-talk, 1994</li>
+    <li><a href="https://cyber.harvard.edu/people/tfisher/2000ebay2.htm">eBay, Inc. v. Bidder's Edge, Inc., 100 F. Supp. 2d 1058</a>, Judge Ronald M. Whyte, N.D. Cal., 2000</li>
+    <li><a href="https://developers.google.com/search/blog/2019/07/rep-id">Formalizing the Robots Exclusion Protocol Specification</a>, Google Search Central Blog, 2019</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc9309.txt">RFC 9309: Robots Exclusion Protocol</a>, M. Koster, G. Illyes, H. Zeller and L. Sassman, IETF, 2022</li>
+    <li><a href="https://www.nytimes.com/robots.txt">robots.txt</a>, The New York Times, as fetched in November 2026</li>
+    <li><a href="https://en.wikipedia.org/robots.txt">robots.txt</a>, Wikipedia, as fetched in November 2026</li>
+  </ul>
+</section>
+
+      <p class="mistake">Spot a mistake? <a href="https://github.com/derek/nostalgiajs/issues/new?title=Correction%3A+robots.txt%3A+a+promise+made+by+the+robot+writers&amp;body=Essay%3A+https%3A%2F%2Fderek.io%2Fnostalgiajs%2Fessays%2Frobots-txt%2F%0A%0AWhat+is+wrong%3A%0A%0AWhat+it+should+say%2C+with+a+source+if+you+have+one%3A%0A">Open an issue</a> and it will be checked and corrected.<br>
+      <a href="https://github.com/derek/nostalgiajs/blob/main/content/robots-txt.html">View source</a> · <a href="https://github.com/derek/nostalgiajs/commits/main/content/robots-txt.html">Edit history</a></p>
+    </article>
+
+    <nav class="related" aria-labelledby="related-h">
+      <h2 id="related-h">Related essays</h2>
+      <ul>
+        <li><a href="../img-tag/">IMG: the tag that shipped mid-argument</a> <span>Browsers and the platform · 1993 to today</span></li>
+        <li><a href="../cookies/">Cookies: the standard said off, the browsers said on</a> <span>Browsers and the platform · 1994 to today</span></li>
+        <li><a href="../webmaster/">The webmaster: a mailbox that became a job</a> <span>People and culture · 1993 to today</span></li>
+      </ul>
+      <p><a href="../../">All essays</a></p>
+    </nav>
+  </main>
+
+  <footer>
+    <p class="buttons">
+      <a href="../../"><img src="../../buttons/nostalgiajs.png" width="88" height="31" alt="Nostalgia.js"></a>
+      <img src="../../buttons/any-browser.png" width="88" height="31" alt="Best viewed with any browser">
+      <img src="../../buttons/notepad.png" width="88" height="31" alt="Made with Notepad">
+    </p>
+    <p>Nostalgia.js · Essays on the Early Web · <a href="../../about/">How these essays are made</a></p>
+  </footer>
+</div>
+</body>
+</html>
