@@ -852,6 +852,29 @@
         "The four reasons the file was obeyed are my own analysis of the 1994 documents, the last two more than the first two; van Rossum's \"Seems more neutral\" is the only place I found anyone on the list giving neutrality as a reason for the name. That the Times's comment lines are meant for a crawler's owner and for a court is my guess."
       ],
       "published": "2026-11-30T22:16:30Z"
+    },
+    {
+      "slug": "devedge",
+      "title": "DevEdge: the manual Mozilla moved by hand",
+      "description": "After the Netscape layoffs of July 2003 the company's developer site stayed on the web for more than a year and then went dark in the autumn of 2004, and when Mozilla got permission to use its contents in February 2005 the build scripts were missing, so Deb Richardson and volunteers copied it page by page into the wiki that became MDN.",
+      "topic": "people",
+      "era": [
+        2003,
+        2006
+      ],
+      "related": [
+        "rhino-book",
+        "rss",
+        "firefox-ad"
+      ],
+      "unverified": [
+        "That AOL kept ownership of the DevEdge material and gave Mozilla only a licence rests on a Slashdot commenter relaying Mitchell Baker; a 2010 Linux Magazine news item and Wikipedia also call it a licence. Baker's own announcement says what the agreement allows and uses neither word, and I found no published text of the agreement.",
+        "The only evidence that talks were under way in November 2003 is one comment in bug 213415, from an account the bug page shows as chris hofmann, and a search for a second source found none. The page gives no role or employer for the account, or for Dave Miller in bug 300441, and I did not confirm on whose behalf either spoke.",
+        "That the site went dark in late October 2004 rests on Zakas's \"nearly a month\". I could not open any Internet Archive capture of devedge.netscape.com, only ask the archive for the capture nearest a given date. Those answers show captures in September and December 2003 and in May and October 2004, none between 1 October and 5 December 2004, and none after that for any date I asked about up to June 2005, but I do not know what the captured pages showed. That the December return did not last is my inference from those answers, the Slashdot submission's \"months of downtime\" and Normand's bug of July 2005.",
+        "That nobody was adding to DevEdge between the layoffs and its disappearance is an inference from Meyer's guess on the day, Accettura's impression in November 2003 and the Slashdot submission; no source says who, if anyone, looked after the site in that time. Meyer's 2003 post says \"my team\" without naming it, and the Zakas posts do not name the book.",
+        "DevEdge's history in CVS as a static site, the decision to use a wiki, the July 2005 launch and everything about MediaWiki, DekiWiki and Kuma come from one source, Janet Swisher's 2015 history for Mozilla, whose author joined in 2010. Two of the three reasons I give for the wiki are my inference, and so is the reading that Mozilla received DevEdge's files without the means to build them: Baker says only that Mozilla did not have the build scripts. Jesse Weinstein's message does not say whether the 877 pages Google had indexed were on the mirror or on the old Netscape host."
+      ],
+      "published": "2026-12-01T22:06:26Z"
     }
   ]
 }

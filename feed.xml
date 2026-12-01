@@ -6,7 +6,125 @@
   <atom:link href="https://derek.io/nostalgiajs/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Essays on the Early Web</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 22:16:30 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 22:06:26 GMT</lastBuildDate>
+  <item>
+    <title>DevEdge: the manual Mozilla moved by hand</title>
+    <link>https://derek.io/nostalgiajs/essays/devedge/</link>
+    <guid isPermaLink="true">https://derek.io/nostalgiajs/essays/devedge/</guid>
+    <pubDate>Tue, 01 Dec 2026 22:06:26 GMT</pubDate>
+    <description>After the Netscape layoffs of July 2003 the company's developer site stayed on the web for more than a year and then went dark in the autumn of 2004, and when Mozilla got permission to use its contents in February 2005 the build scripts were missing, so Deb Richardson and volunteers copied it page by page into the wiki that became MDN.</description>
+    <content:encoded><![CDATA[<p class="lede">Netscape's developer documentation, the material MDN began with, spent most of 2005 on a server that Mozilla asked people not to link to.</p>
+
+<pre tabindex="0"><code>change devedge.netscape.com
+to devedge-temp.mozilla.org</code></pre>
+
+<p>Mozilla's FAQ for the Thunderbird mail program recommended an article about junk mail filters on Netscape DevEdge, and by July 2005 the link went nowhere. Michel Normand filed <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=300441">bug 300441</a> under that title on the 12th. The old address, Normand wrote, "does not exist :)", and the patch swapped in a host where the article loaded.</p>
+
+<p>Three minutes later Dave Miller answered that devedge-temp was temporary, as the name said, and "shouldn't be linked to from anywhere other than places asking for assistance setting it up." A second reply offered a third address, on a host called <code>developer-test</code>, and warned that this one was not permanent either. So that summer Netscape's manual for web developers had an address that was dead, an address that was provisional and an address that was a test.</p>
+
+<p>DevEdge had been Netscape's site for developers and the home of its JavaScript documentation, and the site that grew out of those three addresses is the one now called MDN. The person moving it from one to the other was Deb Richardson, hired by the Mozilla Foundation that winter, who took over Normand's bug the same day.</p>
+
+<h2>The DevEdge team, 2003</h2>
+
+<p><a href="https://developers.slashdot.org/story/05/02/25/1732252/mozilla-foundation-gains-rights-to-devedge-content">A Slashdot submission</a> in 2005 described DevEdge's JavaScript documentation as the one people considered authoritative. It was the vendor's own manual, free to read, in years when the alternative was <a href="https://derek.io/nostalgiajs/essays/rhino-book/">a shelf of thick books</a>.</p>
+
+<p>It also had a staff. Eric Meyer was on the team, and in February 2003 <a href="https://lists.w3.org/Archives/Public/public-evangelist/2003Feb/0001.html">told a W3C mailing list</a> that DevEdge had been redesigned with CSS for layout and no layout tables, so that the vendor's site was itself a demonstration of web standards.</p>
+
+<p>That lasted until 15 July 2003, when <a href="https://meyerweb.com/eric/thoughts/2003/07/15/moments-of-transition">Meyer wrote</a> that more than half of Netscape's staff had been let go that day, that Mozilla had been spun off into an independent foundation, and that Meyer's own team had been split up and sent to other parts of AOL. About the site Meyer could only guess: "DevEdge will cease producing new content, it would seem, which is a shame."</p>
+
+<h2>A bug about replacing DevEdge</h2>
+
+<p>Robert Accettura filed <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=213415">bug 213415</a>, "Standards Website", on 22 July. It asked Mozilla to start a site that would encourage webmasters to build to standards, and Accettura added the next day that such a site could "perhaps replace devedge.netscape.com". That November a commenter asked whether anyone had approached Time Warner about releasing the DevEdge content to the Mozilla Foundation, and Chris Hofmann replied the same day:</p>
+
+<blockquote>
+<p>yes, we are in neogociations for devedge content.</p>
+</blockquote>
+
+<p>That comment is dated 23 November 2003, about four months after the layoffs, and it sat, typo and all, in a bug anyone could read.</p>
+
+<p>An objection arrived within hours. Daniel Wang pointed out that Mozilla's own documentation for web developers had never taken off, that its most active writer had been a Netscape employee, and that DevEdge, once moved "from paid content to volunteer-based", would go downhill quickly.</p>
+
+<p>Then the bug went quiet. In September 2004 another commenter asked "Did Netscape respond?" and nobody answered.</p>
+
+<p>The site, meanwhile, stayed where it was. Accettura, not a frequent visitor, saw no changes to it that November. Nicholas Zakas, by <a href="https://humanwhocodes.com/blog/2004/11/25/netscape-devedge-gone/">a later account</a>, leaned on DevEdge through the early months of researching a book. For more than a year, as far as anyone outside could tell, developers went on working from a manual that nobody was adding to.</p>
+
+<h2>DevEdge gone, DevEdge back</h2>
+
+<p>Zakas is the one who recorded the end. That account, a post of 25 November 2004 titled "Netscape DevEdge Gone", describes going back to the site after a long gap and finding that it had been taken down: "Come to find out it's been gone for nearly a month." That puts the disappearance in late October, and it means the site could be missing for weeks before one of its heavy users noticed. The content, Zakas added, was not available anywhere else, and Google did not seem to have it cached.</p>
+
+<p>Nine days later came <a href="https://humanwhocodes.com/blog/2004/12/04/netscape-devedge-back/">"Netscape DevEdge Back!"</a>. The site had returned, Zakas wrote, too late for the book chapter just finished.</p>
+
+<p>The return did not last. By February 2005 the Slashdot submission spoke of "months of downtime after AOL pulled the plug", and in July Normand found that the host did not exist. Nothing I have read says who switched DevEdge off, on and off again, or why, or on what day it went for good. What the dates do show is that when the site first vanished, the talks to save its contents had been running for at least eleven months.</p>
+
+<h2>An agreement without build scripts</h2>
+
+<p>Mitchell Baker announced the result on 23 February 2005, fifteen months to the day after Hofmann's comment, in <a href="https://mitchellbaker.net/?p=26">a post on Baker's own site</a>. The Mozilla Foundation and AOL had an agreement that, the post said, "allows us to post, modify, and create new documents based on the former Netscape DevEdge materials. The agreement is done."</p>
+
+<blockquote>
+<p>What happens now? Well, we probably won't be able to simply recreate the site — we don't have the build scripts for one thing.</p>
+</blockquote>
+
+<p>The DevEdge content, according to <a href="https://blog.mozilla.org/community/2015/07/23/ten-years-of-evolution-of-mdn/">the history of MDN</a> that Janet Swisher wrote for Mozilla in 2015, had been kept in CVS and published as a static site, which would mean that Mozilla now had the raw material of DevEdge without the machinery that turned it into the pages people had bookmarked. By one report it did not have the title to the material either. A commenter on the Slashdot story said two days later that, according to Baker, AOL would still own the content and Mozilla was getting a licence to use it. Baker's post uses neither word.</p>
+
+<p>The same post announced Richardson's hiring. A technical writer who had founded LinuxChix and the Open Source Writers Group, Richardson was to join the Foundation the following Monday as technical editor and project manager for a project called DevMo. Baker was frank about what Mozilla already offered developers, a section "that is hard to navigate, not well designed, and filled with material that is or may be outdated." Richardson's brief was to work with volunteers, get the most important documents posted first and then plan for the rest.</p>
+
+<h2>Why DevEdge went into a wiki</h2>
+
+<p>The stated reason is the staffing problem Wang had raised in 2003. Swisher's history credits the decision to Baker and Richardson, and gives its purpose as letting anyone maintain and update the content. The people who wrote DevEdge had been laid off or scattered, and the Foundation was hiring one person. If nobody could be paid to keep the manual current, everybody had to be allowed to.</p>
+
+<p>Two more reasons are my own inference. One is the missing build. If the site could not be regenerated, every page was going to pass through somebody's hands anyway, and a page being handled can be put somewhere editable as easily as somewhere static. The other is the wording of the agreement: a mirror would have needed only the right to post, and Mozilla had also been allowed to modify the material and to write new documents based on it.</p>
+
+<p>None of this made a wiki the obvious choice in 2005. A wiki for documentation was a new idea, by the same history, and some of Mozilla's core developers took a while to warm to it. The software picked was MediaWiki, the engine behind Wikipedia, as the most robust and widely used wiki available.</p>
+
+<h2>A temporary mirror and 877 pages</h2>
+
+<p>The work began in March 2005, by <a href="https://groups.google.com/g/mozilla.dev.mdc/c/2M310J8VRNY">Richardson's account a year later</a>. The raw DevEdge material went up as a mirror on <code>devedge-temp</code>, and Richardson and some volunteers started moving what was still useful into a wiki on <code>developer-test</code>. That is where the junk mail article was when Normand went looking for it:</p>
+
+<pre tabindex="0"><code>http://devedge.netscape.com/viewsource/2003/junkmail-filtering/
+http://developer-test.mozilla.org/en/docs/Fighting_Junk_Mail_with_Netscape_7.1</code></pre>
+
+<p>Richardson's reply in the bug settled more than the link. The junk mail article "was migrated into Devmo by mistake, and will not be kept there", because Devmo was for developer documentation and filtering junk mail was a matter for users. DevEdge had carried both kinds, and the rescue was for one of them. Later that month, with the migration unfinished, the wiki moved to developer.mozilla.org as the Mozilla Developer Center, and Swisher's history dates the beginning of MDN from then.</p>
+
+<p>That account opened a request for help. In February 2006 Richardson asked the project's mailing list to look through the mirror for anything that had been missed. People were using it anyway, and Gérard Talbot replied with a plea for DevEdge's sidebar tabs: "I use it more than once a day."</p>
+
+<p>Asked in the same thread whether a sitemap file on the mirror was a complete list of DevEdge, Richardson answered: "Honestly, I couldn't say for sure." Within three hours of the request Jesse Weinstein had made an inventory another way, by copying onto a wiki page the 877 DevEdge pages that Google had indexed, so that each could be struck off as it was moved or ruled out. A year into the rescue, the nearest thing to a full catalogue of Netscape's developer documentation was a search engine's idea of it.</p>
+
+<p>On 2 March 2006 <a href="https://meyerweb.com/eric/thoughts/2006/03/02/devedge-content-returns">Meyer reported</a> that an old DevEdge article, "Images, Tables, and Mysterious Gaps", had been "resurrected from the Great Bit Bucket Beyond and given new life on Mozilla.org", along with just about all the technical articles Meyer's team had written. Some of the less technical pieces, interviews among them, had not come back.</p>
+
+<h2>Where the wiki went</h2>
+
+<p>Letting everybody in worked. By the middle of 2007, on Swisher's figures, the Developer Center was getting about 250 contributions a month.</p>
+
+<p><strong>MediaWiki lasted three years.</strong> Software built for an encyclopedia "did not handle code examples well, reformatting them to be unreadable", the fork Mozilla made to fix that became hard to maintain, and in August 2008 the site switched to MindTouch's DekiWiki.</p>
+
+<p><strong>The switch cost Mozilla its translators.</strong> The selection had not included the volunteers who contributed to the site, and afterwards "The rate of contribution nose-dived". The localisation teams had built their tools around MediaWiki. Within months many of them disbanded, and the translations went stale. DekiWiki was also a .NET program on Mozilla's Linux servers, and the site was sometimes down for days or weeks. As I read that history, the nearest the site came to what Wang had feared in 2003 was the moment its volunteers were left out of a decision. Mozilla wrote the third wiki platform, Kuma, itself and moved to it in 2012, and by 2015 contributions were at about 1,000 a month.</p>
+
+<p><strong>The documentation went back into files.</strong> On 14 December 2020 <a href="https://hacks.mozilla.org/2020/12/welcome-yari-mdn-web-docs-has-a-new-platform/">Mozilla moved MDN's content</a> out of a database and into a Git repository, to be changed by pull request instead of in a wiki editor. The wiki had lasted fifteen years, and the manual was once more what DevEdge had been when its build scripts went missing: files in a repository.</p>
+
+<h2>The takeaway</h2>
+
+<p>What Mozilla got in February 2005 was permission to use DevEdge's words, without the scripts that had published them or the people who had written them. It replaced the scripts with a wiki and the people with one editor and whoever turned up, and the first contents of the site many developers now treat as the manual for the web were carried across by hand and ticked off a list. The permission came late. The documentation lost its writers in July 2003, stayed on the web for more than a year, apparently untended, and went dark while a negotiation to save it was nearly a year old.</p>
+
+<p>Normand's bug was resolved in January 2006, though not by the change in its title. Richardson's closing comment says somebody had edited the Thunderbird FAQ so that it pointed at no version of DevEdge at all. Accettura's bug, the one from 2003 that floated a replacement for DevEdge, got its last comment in August 2018, when Kadir Topal set out what MDN had become, with Microsoft, Google, Samsung and the W3C among its partners, and added: "I think this bug has been fixed :)".</p>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=300441">Bug 300441, "change devedge.netscape.com to devedge-temp.mozilla.org"</a>, Michel Normand and others, Mozilla Bugzilla, 2005 to 2006 <a class="archived" href="https://web.archive.org/web/20260516040057/https://bugzilla.mozilla.org/show_bug.cgi?id=300441">(archived)</a></li>
+    <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=213415">Bug 213415, "Standards Website"</a>, Robert Accettura and others, Mozilla Bugzilla, 2003 to 2018 <a class="archived" href="https://web.archive.org/web/20250118115332/https://bugzilla.mozilla.org/show_bug.cgi?id=213415">(archived)</a></li>
+    <li><a href="https://lists.w3.org/Archives/Public/public-evangelist/2003Feb/0001.html">Announce: New Netscape DevEdge</a>, Eric A. Meyer, W3C public-evangelist mailing list, 2003 <a class="archived" href="https://web.archive.org/web/20170926144436/https://lists.w3.org/Archives/Public/public-evangelist/2003Feb/0001.html">(archived)</a></li>
+    <li><a href="https://meyerweb.com/eric/thoughts/2003/07/15/moments-of-transition">Moments of Transition</a>, Eric Meyer, 2003 <a class="archived" href="https://web.archive.org/web/20260710075118/http://meyerweb.com/eric/thoughts/2003/07/15/moments-of-transition/">(archived)</a></li>
+    <li><a href="https://humanwhocodes.com/blog/2004/11/25/netscape-devedge-gone/">Netscape DevEdge Gone</a>, Nicholas C. Zakas, 2004 <a class="archived" href="https://web.archive.org/web/20250604033424/https://humanwhocodes.com/blog/2004/11/25/netscape-devedge-gone/">(archived)</a></li>
+    <li><a href="https://humanwhocodes.com/blog/2004/12/04/netscape-devedge-back/">Netscape DevEdge Back!</a>, Nicholas C. Zakas, 2004 <a class="archived" href="https://web.archive.org/web/20250604033424/https://humanwhocodes.com/blog/2004/12/04/netscape-devedge-back/">(archived)</a></li>
+    <li><a href="https://mitchellbaker.net/?p=26">DevMo and DevEdge updates</a>, Mitchell Baker, 2005</li>
+    <li><a href="https://developers.slashdot.org/story/05/02/25/1732252/mozilla-foundation-gains-rights-to-devedge-content">Mozilla Foundation Gains Rights to DevEdge Content</a>, Slashdot story and comments, 2005 <a class="archived" href="https://web.archive.org/web/20240915153521/https://developers.slashdot.org/story/05/02/25/1732252/mozilla-foundation-gains-rights-to-devedge-content">(archived)</a></li>
+    <li><a href="https://groups.google.com/g/mozilla.dev.mdc/c/2M310J8VRNY">Digging through the DevEdge archives</a>, Deb Richardson and others, mozilla.dev.mdc, 2006 <a class="archived" href="https://web.archive.org/web/20260727152511/https://groups.google.com/g/mozilla.dev.mdc/c/2M310J8VRNY">(archived)</a></li>
+    <li><a href="https://meyerweb.com/eric/thoughts/2006/03/02/devedge-content-returns">DevEdge Content Returns</a>, Eric Meyer, 2006 <a class="archived" href="https://web.archive.org/web/20260811105327/https://meyerweb.com/eric/thoughts/2006/03/02/devedge-content-returns/">(archived)</a></li>
+    <li><a href="https://blog.mozilla.org/community/2015/07/23/ten-years-of-evolution-of-mdn/">Ten years of evolution of MDN</a>, Janet Swisher, Mozilla community blog, 2015 <a class="archived" href="https://web.archive.org/web/20250915070425/https://blog.mozilla.org/community/2015/07/23/ten-years-of-evolution-of-mdn/">(archived)</a></li>
+    <li><a href="https://hacks.mozilla.org/2020/12/welcome-yari-mdn-web-docs-has-a-new-platform/">Welcome Yari: MDN Web Docs has a new platform</a>, Chris Mills, Mozilla Hacks, 2020 <a class="archived" href="https://web.archive.org/web/20261017042809/https://hacks.mozilla.org/2020/12/welcome-yari-mdn-web-docs-has-a-new-platform/">(archived)</a></li>
+  </ul>
+</section>]]></content:encoded>
+  </item>
   <item>
     <title>robots.txt: a promise made by the robot writers</title>
     <link>https://derek.io/nostalgiajs/essays/robots-txt/</link>
@@ -289,19 +407,19 @@ a.toString();
 <section class="sources" aria-labelledby="sources-h">
   <h2 id="sources-h">Sources and further reading</h2>
   <ul>
-    <li><a href="https://momentjs.com/news/">Project Status (September 14, 2020) and Project Status Update (August 17, 2026)</a>, the Moment team, Moment.js News</li>
-    <li><a href="https://momentjs.com/docs/">Moment.js documentation</a>, the Moment team</li>
-    <li><a href="https://raw.githubusercontent.com/moment/moment/develop/CHANGELOG.md">Moment.js changelog</a>, moment/moment repository, 2011 to 2026</li>
+    <li><a href="https://momentjs.com/news/">Project Status (September 14, 2020) and Project Status Update (August 17, 2026)</a>, the Moment team, Moment.js News <a class="archived" href="https://web.archive.org/web/20261129163529/https://momentjs.com/news/">(archived)</a></li>
+    <li><a href="https://momentjs.com/docs/">Moment.js documentation</a>, the Moment team <a class="archived" href="https://web.archive.org/web/20261201141214/https://momentjs.com/docs/">(archived)</a></li>
+    <li><a href="https://raw.githubusercontent.com/moment/moment/develop/CHANGELOG.md">Moment.js changelog</a>, moment/moment repository, 2011 to 2026 <a class="archived" href="https://web.archive.org/web/20201002014107/https://raw.githubusercontent.com/moment/moment/develop/CHANGELOG.md">(archived)</a></li>
     <li><a href="https://raw.githubusercontent.com/moment/moment/7c014e63/lib/underscore.date.js">underscore.date.js, version 0.1.0</a>, Tim Wood, 2011</li>
     <li><a href="https://raw.githubusercontent.com/moment/moment/1.0.1/moment.js">moment.js, version 1.0.1</a>, Tim Wood, 2011</li>
-    <li><a href="https://maggiepint.com/2017/04/09/fixing-javascript-date-getting-started/">Fixing JavaScript Date – Getting Started</a>, Maggie Pint, 2017</li>
+    <li><a href="https://maggiepint.com/2017/04/09/fixing-javascript-date-getting-started/">Fixing JavaScript Date – Getting Started</a>, Maggie Pint, 2017 <a class="archived" href="https://web.archive.org/web/20260827030950/https://maggiepint.com/2017/04/09/fixing-javascript-date-getting-started/">(archived)</a></li>
     <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2017-03/mar-23.md">TC39 meeting notes, March 23, 2017</a>, Ecma TC39</li>
     <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2018-09/sept-27.md">TC39 meeting notes, September 27, 2018</a>, Ecma TC39</li>
     <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2021-03/mar-10.md">TC39 meeting notes, March 10, 2021</a>, Ecma TC39</li>
     <li><a href="https://raw.githubusercontent.com/tc39/notes/HEAD/meetings/2026-03/march-11.md">TC39 meeting notes, March 11, 2026</a>, Ecma TC39</li>
     <li><a href="https://raw.githubusercontent.com/tc39/proposal-temporal/main/README.md">Temporal proposal, README</a>, Ecma TC39</li>
-    <li><a href="https://www.theregister.com/software/2020/09/16/at-the-very-last-momentjs-time-and-date-javascript-library-fetched-12-million-times-a-week-ends-development/1558637">At the very last Moment.js: Time-and-date JavaScript library fetched 12 million times a week ends development</a>, Thomas Claburn, The Register, 2020</li>
-    <li><a href="https://bloomberg.github.io/js-blog/post/temporal/">Temporal: The 9-Year Journey to Fix Time in JavaScript</a>, Jason Williams, Bloomberg JS Blog, 2026</li>
+    <li><a href="https://www.theregister.com/software/2020/09/16/at-the-very-last-momentjs-time-and-date-javascript-library-fetched-12-million-times-a-week-ends-development/1558637">At the very last Moment.js: Time-and-date JavaScript library fetched 12 million times a week ends development</a>, Thomas Claburn, The Register, 2020 <a class="archived" href="https://web.archive.org/web/20261103165025/https://www.theregister.com/software/2020/09/16/at-the-very-last-momentjs-time-and-date-javascript-library-fetched-12-million-times-a-week-ends-development/1558637">(archived)</a></li>
+    <li><a href="https://bloomberg.github.io/js-blog/post/temporal/">Temporal: The 9-Year Journey to Fix Time in JavaScript</a>, Jason Williams, Bloomberg JS Blog, 2026 <a class="archived" href="https://web.archive.org/web/20261117192831/https://bloomberg.github.io/js-blog/post/temporal/">(archived)</a></li>
     <li><a href="https://raw.githubusercontent.com/moment/luxon/master/docs/why.md">Why does Luxon exist?</a>, Luxon documentation, undated</li>
     <li><a href="https://registry.npmjs.org/luxon/latest">luxon, npm registry record</a>, npm</li>
   </ul>
@@ -603,9 +721,9 @@ Me: "No, JavaScript."</code></pre>
     <li>How it feels to learn JavaScript in 2016, Hacker News threads <a href="https://news.ycombinator.com/item?id=12628921">on the Medium copy</a> and <a href="https://news.ycombinator.com/item?id=12634577">on the Hackernoon copy</a>, 2016</li>
     <li><a href="https://blog.paulbiggar.com/it-really-is-the-future/">It really is the future</a>, Paul Biggar, 2015 <a class="archived" href="https://web.archive.org/web/20261023132803/https://blog.paulbiggar.com/it-really-is-the-future/">(archived)</a></li>
     <li><a href="https://news.ycombinator.com/item?id=9688383">It's the Future</a>, Hacker News thread, 2015 <a class="archived" href="https://web.archive.org/web/20250521032002/https://news.ycombinator.com/item?id=9688383">(archived)</a></li>
-    <li><a href="https://react.dev/blog/2025/02/14/sunsetting-create-react-app">Sunsetting Create React App</a>, Matt Carroll and Ricky Hanlon, React blog, 2025</li>
-    <li><a href="https://intercoolerjs.org/2016/10/05/how-it-feels-to-learn-intercooler-in-2016.html">How It Feels To Learn Intercooler In 2016</a>, Carson Gross, 2016</li>
-    <li><a href="https://intercoolerjs.org/">intercooler.js home page</a>, with the htmx announcement</li>
+    <li><a href="https://react.dev/blog/2025/02/14/sunsetting-create-react-app">Sunsetting Create React App</a>, Matt Carroll and Ricky Hanlon, React blog, 2025 <a class="archived" href="https://web.archive.org/web/20261126112438/https://react.dev/blog/2025/02/14/sunsetting-create-react-app">(archived)</a></li>
+    <li><a href="https://intercoolerjs.org/2016/10/05/how-it-feels-to-learn-intercooler-in-2016.html">How It Feels To Learn Intercooler In 2016</a>, Carson Gross, 2016 <a class="archived" href="https://web.archive.org/web/20221210063738/https://intercoolerjs.org/2016/10/05/how-it-feels-to-learn-intercooler-in-2016.html">(archived)</a></li>
+    <li><a href="https://intercoolerjs.org/">intercooler.js home page</a>, with the htmx announcement <a class="archived" href="https://web.archive.org/web/20261123044249/https://intercoolerjs.org/">(archived)</a></li>
   </ul>
 </section>]]></content:encoded>
   </item>
@@ -4214,178 +4332,6 @@ exports.increment = function(val) {
     <li><a href="https://lastcall.jsconf.us/">JSConf US Last Call</a> and its <a href="https://lastcall.jsconf.us/about.html">About</a> page, 2015 <a class="archived" href="https://web.archive.org/web/20260416183434/http://lastcall.jsconf.us/">(archived)</a></li>
     <li><a href="https://2019.jsconf.eu/">JSConf EU 2019</a>, with "An update on JSConf EU" <a class="archived" href="https://web.archive.org/web/20260613185600/https://2019.jsconf.eu/">(archived)</a></li>
     <li><a href="https://events.linuxfoundation.org/jsconf-north-america/">JSConf North America 2025</a>, Linux Foundation Events, and <a href="https://openjsf.org/projects">Projects</a>, OpenJS Foundation <a class="archived" href="https://web.archive.org/web/20261021011820/https://events.linuxfoundation.org/jsconf-north-america/">(archived)</a></li>
-  </ul>
-</section>]]></content:encoded>
-  </item>
-  <item>
-    <title>The webmaster: a mailbox that became a job</title>
-    <link>https://derek.io/nostalgiajs/essays/webmaster/</link>
-    <guid isPermaLink="true">https://derek.io/nostalgiajs/essays/webmaster/</guid>
-    <pubDate>Thu, 12 Nov 2026 20:05:05 GMT</pubDate>
-    <description>&quot;Webmaster&quot; was coined as a mail alias on a style page, grew into the title for whoever ran the whole site, and faded, while the address in the footer link outlived the job.</description>
-    <content:encoded><![CDATA[<p class="lede">For about a decade, a website had one person behind it and one address at the bottom of the page where you could reach them. The address has lasted far longer than the job.</p>
-
-<pre tabindex="0"><code>Hi Webmaster!
-  ...
-Can you help?</code></pre>
-
-<p>Those are the greeting and the question from an email sent on March 16, 1995, under the subject "Error 404". The parts I left out are one sentence of explanation, a sign-off and a pasted error: "WWW Alert:  Fatal Error 404 No Match Found for", followed by an address on CERN's server. The World Wide Web Consortium still keeps <a href="https://www.w3.org/History/1995/WWW/MailArchive/webmaster/0016.html">the message</a> in a folder of its history archive called <code>MailArchive/webmaster</code>.</p>
-
-<p>The folder is worth a visit. <a href="https://www.w3.org/History/1995/WWW/MailArchive/webmaster/">Its index</a> covers three weeks, from March 14 to April 4, 1995, and lists 405 messages. That is about nineteen a day, arriving in a mailbox that existed because a style guide had suggested it. The subject lines include "help", "Need help!", "test", "Weather", "healing", "Search Frustrations" and a great many "(no subject)".</p>
-
-<p>The word in that greeting became a job title, a magazine survey category, a line in an RFC, the name of a Google product and, eventually, something people stopped calling themselves. This essay follows the word and the address together, because they started as the same thing. "Webmaster" was a mailbox first and an occupation second.</p>
-
-<h2>Before: sign your initials</h2>
-
-<p>Email had worked out its own version of the problem years earlier. A mail system needs a human who can be told that the mail system is broken, and the address for that human cannot depend on knowing their name. So the name was fixed in advance. As a later RFC put it, the mail standards require "the presence of a <code>&lt;POSTMASTER@domain&gt;</code> mailbox name on all hosts that have an SMTP server."</p>
-
-<p>The early web had no equivalent, and at first it did not think it needed one. W3C keeps a snapshot of CERN's web pages from November 3, 1992, and in it is <a href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Provider/Etiquette.html">a page of etiquette</a> for people publishing on the new system. Its first rule is headed "Sign it!":</p>
-
-<blockquote>
-  <p>Make a page for yourself with your mail address and phone number. At the bottom of files for which you are responsible, put a small note -- say just your initials -- and link it to that page.</p>
-</blockquote>
-
-<p>The page follows its own advice. Here is its last line, exactly as served:</p>
-
-<pre tabindex="0"><code>&lt;ADDRESS&gt;&lt;A NAME=0 HREF=http://info.cern.ch./hypertext/TBL_Disclaimer.html&gt;Tim BL&lt;/A&gt;</code></pre>
-
-<p>That is the original footer contact link, and it points at a person. In 1992 responsibility on the web was per document. Each page had an author, the author had a phone book entry, and if something was wrong you wrote to whoever's initials were at the bottom. The same page tells you to give your server a root page for outsiders and a stable alias like <code>www.dom.edu</code>. It has no word for the person who runs the server, and no address for them either.</p>
-
-<h2>A word coined on a style page</h2>
-
-<p>The <a href="https://www.w3.org/Provider/Style/Etiquette.html">later version of that page</a>, which W3C still serves with a "1992-95" credit at the bottom, has a new section. It is called "An alias for yourself":</p>
-
-<blockquote>
-  <p>You should make a mail alias "webmaster" on the server machine so that people who have problems with your server can mail you about it easily. This is similar to the "postmaster" alias for people who have mail problems with your machine.</p>
-</blockquote>
-
-<p>And near the top, Tim Berners-Lee added a note that is rare among etymologies, in that the coiner is standing right there: "As a server administrator, or <em>webmaster</em> as they are known (the term having been coined on this page, below) you should make sure this applies to your data."</p>
-
-<p>When exactly? The November 1992 snapshot does not have the section. The later page carries a remark dated "[3/94]". <a href="https://www.merriam-webster.com/dictionary/webmaster">Merriam-Webster</a> gives the first known use of "webmaster" as 1993. So my best guess is 1993, and I can't narrow it further than "after November 1992".</p>
-
-<p>Look at what was actually defined. It was a mail alias, built by analogy with one that already existed, for "people who have problems with your server". It described who should receive complaints. Nothing in it said the recipient should also write the pages, draw the buttons or choose the colours.</p>
-
-<p>In fact the same page argues against it. In the very next section, "Delegating control", Berners-Lee wrote: "Maybe the server administrator has no responsibility at all for the actual content of the data, in which case he or she should just keep the machine running properly." The person who coined the word separated server from content almost in the same breath. The web then spent a few years ignoring the distinction.</p>
-
-<h2>The address gets wired in</h2>
-
-<p>The other half of the footer link arrived in December 1994. <a href="https://www.rfc-editor.org/rfc/rfc1738.txt">RFC 1738</a>, the URL specification that Berners-Lee co-edited, defined a <code>mailto</code> scheme "used to designate the Internet mailing address of an individual or service." Note the last two words. With the alias and the scheme together, any page could end with a link in this pattern (the domain here is the etiquette page's own example):</p>
-
-<pre tabindex="0"><code>&lt;A HREF="mailto:webmaster@dom.edu"&gt;</code></pre>
-
-<p>There was a more formal route too. <a href="https://www.w3.org/TR/2018/SPSD-html32-20180315/">HTML 3.2</a>, published in January 1997, noted that "<code>REV=made</code> is sometimes used to identify the document author, either the author's email address with a mailto URL, or a link to the author's home page." Lynx did something with it. <a href="https://lynx.invisible-island.net/lynx_help/Lynx_users_guide.html">Its user guide</a> still documents a <code>c</code> command to "send a mail message to the owner of the current document", which works when the page's head contains this:</p>
-
-<pre tabindex="0"><code>&lt;LINK REV="made" HREF="mailto:user@somedomain.com"&gt;</code></pre>
-
-<p>Then the servers picked the idea up. Apache's sample configuration, in <a href="https://svn.apache.org/repos/asf/httpd/httpd/branches/1.3.x/conf/httpd.conf-dist">the 1.3 branch</a>, has these lines:</p>
-
-<pre tabindex="0"><code>#
-# ServerAdmin: Your address, where problems with the server should be
-# e-mailed.  This address appears on some server-generated pages, such
-# as error documents.
-#
-ServerAdmin you@your.address</code></pre>
-
-<p>That comment undersells it. <a href="https://svn.apache.org/repos/asf/httpd/httpd/branches/1.3.x/src/main/http_protocol.c">The 1.3 source</a> builds the Internal Server Error page from a fixed text with the address dropped into the middle: "Please contact the server administrator, [the address] and inform them of the time the error occurred, and anything you might have done that may have caused the error." So at the moment a site failed worst, the server printed the webmaster's email address and suggested the visitor consider their own part in it.</p>
-
-<p>The last step was ratification. In May 1997 D. Crocker of the Internet Mail Consortium published <a href="https://www.rfc-editor.org/rfc/rfc2142.txt">RFC 2142</a>, "Mailbox Names for Common Services, Roles and Functions". It did not claim to invent anything. "Other protocols have defacto standards for well known mailbox names," it says, "such as <code>&lt;USENET@domain&gt;</code> for NNTP (see [RFC977]), and <code>&lt;WEBMASTER@domain&gt;</code> for HTTP". Its table lists <code>WEBMASTER</code> against HTTP, with <code>WWW</code> as a synonym. It also insists that case must not matter, which produces the best sentence in the document: "POSTMASTER, postmaster, Postmaster, PostMaster, and even PoStMaStEr are to be treated the same".</p>
-
-<p>A few years after a suggestion on a style page, the alias was on the standards track.</p>
-
-<h2>How an alias became a job</h2>
-
-<p>Meanwhile the name on the mailbox had become the name of the person reading it. An undated Princeton Review <a href="https://www.princetonreview.com/careers/183/webmaster">career profile</a> of the webmaster cites a 1996 survey by Web Week magazine in which "35 percent of respondents reported their official title as 'Webmaster' (either exclusively or in addition to another title), while none reported having that title the previous year."</p>
-
-<p>Jay Hoffmann, who writes The History of the Web, <a href="https://thehistoryoftheweb.com/postscript/what-happened-to-the-webmaster/">describes the role</a> as it was understood by then: webmasters "were at once the architect and the builder of a website, responsible for every bit of code and content that came through it." Hoffmann's candidate for the first of them is Louise Addis, a librarian at the Stanford Linear Accelerator Center, who ran the day-to-day operation of the lab's early website. Why did one title swallow the whole site? I count four forces, and none of them was a mistake.</p>
-
-<p><strong>The sites were small.</strong> Hoffmann's description of a mid-1990s business site is a front door to the internet, "updated weekly, maybe even less". One person could keep several of those going.</p>
-
-<p><strong>The stack was shallow.</strong> A site was a directory of files, a server with one configuration file, and maybe a folder of CGI scripts. All of it fitted in one head. This is my own reading of the period's software, but the Apache file above is a fair exhibit: one setting for who gets told about problems, and it takes a single address.</p>
-
-<p><strong>The institutions were used to it.</strong> The web grew up in labs and universities. As Hoffmann puts it, these were places where "it was not uncommon for people to have these pet projects on top of their existing work". A librarian who also ran a web server was normal there.</p>
-
-<p><strong>Nobody knew what else to call it.</strong> Organizations wanted a website before they had any idea which department a website belonged to. A webmaster, in Hoffmann's words, "was brought in by a business or a client or an organization when they needed a website and they didn't know who else to call." Hiring one person with a new title was easier than deciding whether the thing was IT, marketing or publishing.</p>
-
-<h2>What the mailbox actually got</h2>
-
-<p>The alias was meant for "people who have problems with your server". The W3C archive shows what arrived instead, and it is the best job description of a webmaster I have found.</p>
-
-<p>Some of it was exactly what the alias was for. <a href="https://www.w3.org/History/1995/WWW/MailArchive/webmaster/0000.html">The first message in the archive</a>, from a university in Berlin, is a precise bug report. A geographical listing on W3C's server had grown to 1,118,838 bytes, and the connection gave out after nine minutes: "By that time, we have received the African, Asian and Australian sections and the rest of the world is cut off."</p>
-
-<p>Much of it was not about the server at all. One writer was "desperately looking for a design guide for html documents." One, under the subject "Where I am in here", wrote: "I'm trying to figure out how to get into this network and not having much luck." One message, apart from a name and a signature block, says only: "Hello ! Greetings from Warsaw", from "a WWW user". To a newcomer, the webmaster of the web's home site was the front desk of the entire internet.</p>
-
-<p>Software authors noticed the pattern. <a href="https://httpd.apache.org/docs/2.4/mod/core.html#serveradmin">Apache's documentation</a> for <code>ServerAdmin</code> still advises: "It may be worth setting up a dedicated address for this", and gives the reason with some feeling: "users do not always mention that they are talking about the server!"</p>
-
-<p>Then came the mail nobody had asked for. RFC 2142 had seen it coming. Its entire security section is one sentence: "Denial of service attacks (flooding a mailbox with junk) will be easier after this document becomes a standard, since more systems will support the same set of mailbox names." An address that everyone can guess, printed in a link that any program can read, is a gift to anyone compiling a mailing list.</p>
-
-<p>Webmasters coped in two ways. The first was to stop printing the address and let a script build it in the browser, on the theory that a harvesting program reads HTML and does not run JavaScript. This is a typical version, written to run as shown and not taken from any one site:</p>
-
-<pre tabindex="0"><code>&lt;script type="text/javascript"&gt;
-var u = "webmaster";
-var h = "example" + ".com";
-document.write('&lt;a href="mai' +
-  'lto:' + u + '@' + h + '"&gt;' +
-  u + '@' + h + '&lt;\/a&gt;');
-&lt;/script&gt;</code></pre>
-
-<p>Wikipedia's article on <a href="https://en.wikipedia.org/wiki/Address_munging">address munging</a> records the trick and its limit: newer harvesting programs can often run the script themselves.</p>
-
-<p>The second was to replace the link with a form. The standard tool was FormMail, a Perl script from Matt's Script Archive that turned any HTML form into an email. <a href="https://www.scriptarchive.com/formmail.html">Its page</a> calls it "quite possibily the most used CGI program on the internet, having been downloaded over 2,000,000 times since 1997." <a href="https://derek.io/nostalgiajs/essays/view-source/">View the source</a> of that page and you find a notice, now commented out, dated April 19, 2002: "Several important spam-related security holes have been fixed". The script installed to keep the webmaster out of spammers' lists had spam problems of its own.</p>
-
-<h2>Why the title wore out</h2>
-
-<p>Hoffmann gives two reasons the role faded, and I think both are right. First, in Hoffmann's words: "Things got too hard for one person to manage." Ambitious sites were now built by teams of art directors, editors, developers and writers, and Hoffmann says of one such site, Word magazine, that it was "well beyond the scope of what one person could reasonably accomplish on their own." Second, things got too easy: visual editors, content management systems and hosted services each took over one of the webmaster's chores, until, in Hoffmann's phrase, "one by one the jobs of the webmaster were peeled away and outsourced to some tool."</p>
-
-<p>The title hung on for a long time at Google. Jens Oliver Meiert <a href="https://meiert.com/blog/the-webmaster/">writes</a> that on joining Google in 2008, "I joined the 'Webmaster Team,' and we were on Google's webmaster job ladder." The product for site owners was called Google Webmaster Tools until <a href="https://developers.google.com/search/blog/2015/05/announcing-google-search-console-new">a post on May 20, 2015</a> announced that it would become Search Console. The announcement was polite about it: "It turns out that the traditional idea of the 'webmaster' reflects only some of you." The users, Google had found, were "hobbyists, small business owners, SEO experts, marketers, programmers, designers, app developers, and, of course, webmasters as well."</p>
-
-<p>Five years later the courtesy was dropped. On November 11, 2020, Google Webmasters Central <a href="https://developers.google.com/search/blog/2020/11/goodbye-google-webmasters">became Google Search Central</a>, and the post said plainly that "the term is becoming archaic". A user study had shown that "very few web professionals identify themselves as webmasters anymore." The Princeton Review profile had allowed for it. Its outlook for the career warned that "what it means to be a Webmaster today may completely change over the next few years and may even become obsolete."</p>
-
-<h2>Who inherited the mailbox</h2>
-
-<p><strong>The address became a key.</strong> This is the part I did not expect. When a certificate authority issues a TLS certificate, it has to check that the applicant controls the domain. The CA/Browser Forum's <a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/">Baseline Requirements</a> list the permitted methods, and one of them, section 3.2.2.4.4, is to send a random value by email to an address made from "'admin', 'administrator', 'webmaster', 'hostmaster', or 'postmaster'" at the domain and wait for a reply. Whoever reads <code>webmaster@</code> can be treated as the owner of the site.</p>
-
-<p>That has gone wrong in the way you would predict. In March 2015 <a href="https://learn.microsoft.com/en-us/security-updates/securityadvisories/2015/3046310">Microsoft disclosed</a> an improperly issued certificate for the domain <code>live.fi</code>: "An email account was able to be registered for the live.fi domain using a privileged username, which was subsequently used to request an unauthorized certificate for that domain." The advisory does not say which username it was. Whichever it was, a list of mailbox names that began as a courtesy to people with problems had become a list of credentials. The same document now gives it an end date: the method "SHOULD NOT" be used from March 15, 2026, and from March 15, 2028 a certificate authority "MUST NOT rely on this method".</p>
-
-<p><strong>Every specialty rebuilt the mailbox.</strong> When the job split, each piece needed its own way to be reached. <a href="https://www.rfc-editor.org/rfc/rfc9116.txt">RFC 9116</a>, from April 2022, defines <code>security.txt</code>, a file at a well-known path that says who to contact about a vulnerability. It cites RFC 2142, which also reserved a <code>SECURITY@domain</code> mailbox, and its complaint about that convention is that it "provides only a single, email-based channel of communication per domain". It even inherits the old worry, in a section headed "Spam and Spurious Reports". I'd argue <code>security.txt</code> is the 1993 alias, rebuilt for one of the webmaster's descendants.</p>
-
-<p><strong>The defaults still assume one person.</strong> Apache's sample virtual host <a href="https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/extra/httpd-vhosts.conf.in">in the current development tree</a> still reads <code>ServerAdmin webmaster@dummy-host.example.com</code>, and <a href="https://svn.apache.org/repos/asf/httpd/httpd/trunk/modules/http/http_protocol.c">the error text</a> still asks you to contact "the server administrator" and describe "the actions you performed just before this error." The software still imagines a single reachable human who owns the machine. Production sites replaced that human with an on-call rotation, which is my comparison and not Apache's, and the visitor's half of the link disappeared in the trade.</p>
-
-<p><strong>The generalist keeps coming back.</strong> Meiert's post, written in 2026, argues that AI tools are "allowing a single person to once again manage the entire stack", and that the webmaster may be "leveling up" instead of dead. That is a forecast, and I'd treat it as one. But notice which half of the old role the argument revives. It is the breadth: one person across design, code and servers. The 1993 definition was the other half, the person who answers for the site. Meiert's piece does get to it: "the webmaster orchestrates and takes the responsibility".</p>
-
-<h2>The takeaway</h2>
-
-<p>The webmaster was an address before it was a job. Berners-Lee's page asked for a mailbox so that a stranger with a problem could reach someone responsible, and it said in the next section that this someone need not be the person who wrote the content. For a few years the sites were small enough that it was the same person anyway, and the industry mistook a coincidence of scale for a profession. When the sites grew, the profession came apart along the line the style page had already drawn.</p>
-
-<p>The breadth went to "full-stack" and now, perhaps, to one person with good tools. The work went to teams. What mostly did not survive is the footer link's promise: that a visitor who found something broken could tell a human, in one click, and that the human could fix it. The address itself is still honoured by mail systems, sample configs and, until 2028, certificate authorities. It is the most durable thing the webmaster built, and on most sites nobody is reading it.</p>
-
-<section class="sources" aria-labelledby="sources-h">
-  <h2 id="sources-h">Sources and further reading</h2>
-  <ul>
-    <li><a href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Provider/Etiquette.html">Etiquette</a>, Tim Berners-Lee, CERN, snapshot of November 3, 1992 <a class="archived" href="https://web.archive.org/web/20261022211708/https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Provider/Etiquette.html">(archived)</a></li>
-    <li><a href="https://www.w3.org/Provider/Style/Etiquette.html">Web Etiquette, in the Style Guide for Online Hypertext</a>, Tim Berners-Lee, 1992 to 1995 <a class="archived" href="https://web.archive.org/web/20260723182224/https://www.w3.org/Provider/Style/Etiquette.html">(archived)</a></li>
-    <li><a href="https://www.w3.org/History/1995/WWW/MailArchive/webmaster/">The webmaster mail archive, March 14 to April 4, 1995</a>, W3C history archive <a class="archived" href="https://web.archive.org/web/20260625113920/https://www.w3.org/History/1995/WWW/MailArchive/webmaster/">(archived)</a></li>
-    <li><a href="https://www.w3.org/History/1995/WWW/MailArchive/webmaster/0016.html">"Error 404"</a>, message to the webmaster mailbox, March 16, 1995 <a class="archived" href="https://web.archive.org/web/20170927030834/http://www.w3.org/History/1995/WWW/MailArchive/webmaster/0016.html">(archived)</a></li>
-    <li><a href="https://www.w3.org/History/1995/WWW/MailArchive/webmaster/0000.html">"TimeOut"</a>, message to the webmaster mailbox, March 14, 1995 <a class="archived" href="https://web.archive.org/web/20241007074010/https://www.w3.org/History/1995/WWW/MailArchive/webmaster/0000.html">(archived)</a></li>
-    <li><a href="https://www.merriam-webster.com/dictionary/webmaster">webmaster</a>, Merriam-Webster dictionary <a class="archived" href="https://web.archive.org/web/20260801163455/https://www.merriam-webster.com/dictionary/webmaster">(archived)</a></li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc1738.txt">RFC 1738: Uniform Resource Locators (URL)</a>, T. Berners-Lee, L. Masinter and M. McCahill, 1994 <a class="archived" href="https://web.archive.org/web/20261105221434/https://www.rfc-editor.org/rfc/rfc1738.txt">(archived)</a></li>
-    <li><a href="https://www.w3.org/TR/2018/SPSD-html32-20180315/">HTML 3.2 Reference Specification</a>, Dave Raggett, W3C, 1997 <a class="archived" href="https://web.archive.org/web/20261105004502/https://www.w3.org/TR/2018/SPSD-html32-20180315/">(archived)</a></li>
-    <li><a href="https://lynx.invisible-island.net/lynx_help/Lynx_users_guide.html">Lynx Users Guide</a>, the Lynx project <a class="archived" href="https://web.archive.org/web/20261101172134/https://lynx.invisible-island.net/lynx_help/Lynx_users_guide.html">(archived)</a></li>
-    <li><a href="https://svn.apache.org/repos/asf/httpd/httpd/branches/1.3.x/conf/httpd.conf-dist">httpd.conf-dist, Apache HTTP Server 1.3 branch</a>, Apache Software Foundation <a class="archived" href="https://web.archive.org/web/20260709164838/https://svn.apache.org/repos/asf/httpd/httpd/branches/1.3.x/conf/httpd.conf-dist">(archived)</a></li>
-    <li><a href="https://svn.apache.org/repos/asf/httpd/httpd/branches/1.3.x/src/main/http_protocol.c">http_protocol.c, Apache HTTP Server 1.3 branch</a>, Apache Software Foundation</li>
-    <li><a href="https://httpd.apache.org/docs/2.4/mod/core.html#serveradmin">ServerAdmin directive, Apache HTTP Server 2.4 documentation</a>, Apache Software Foundation <a class="archived" href="https://web.archive.org/web/20261105203557/https://httpd.apache.org/docs/2.4/mod/core.html">(archived)</a></li>
-    <li><a href="https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/extra/httpd-vhosts.conf.in">httpd-vhosts.conf.in, Apache HTTP Server trunk</a>, Apache Software Foundation <a class="archived" href="https://web.archive.org/web/20140228221936/http://svn.apache.org:80/repos/asf/httpd/httpd/trunk/docs/conf/extra/httpd-vhosts.conf.in">(archived)</a></li>
-    <li><a href="https://svn.apache.org/repos/asf/httpd/httpd/trunk/modules/http/http_protocol.c">http_protocol.c, Apache HTTP Server trunk</a>, Apache Software Foundation <a class="archived" href="https://web.archive.org/web/20200918204410/https://svn.apache.org/repos/asf/httpd/httpd/trunk/modules/http/http_protocol.c">(archived)</a></li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc2142.txt">RFC 2142: Mailbox Names for Common Services, Roles and Functions</a>, D. Crocker, 1997 <a class="archived" href="https://web.archive.org/web/20261024162937/https://www.rfc-editor.org/rfc/rfc2142.txt">(archived)</a></li>
-    <li><a href="https://www.princetonreview.com/careers/183/webmaster">A Day in the Life of a Webmaster</a>, The Princeton Review <a class="archived" href="https://web.archive.org/web/20260618170940/https://www.princetonreview.com/careers/183/webmaster">(archived)</a></li>
-    <li><a href="https://thehistoryoftheweb.com/postscript/what-happened-to-the-webmaster/">What Happened to the Webmaster</a>, Jay Hoffmann, The History of the Web, 2020 <a class="archived" href="https://web.archive.org/web/20261101072908/https://thehistoryoftheweb.com/postscript/what-happened-to-the-webmaster/">(archived)</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/Address_munging">Address munging</a>, Wikipedia <a class="archived" href="https://web.archive.org/web/20261031152936/https://en.wikipedia.org/wiki/Address_munging">(archived)</a></li>
-    <li><a href="https://www.scriptarchive.com/formmail.html">FormMail</a>, Matt Wright, Matt's Script Archive <a class="archived" href="https://web.archive.org/web/20261102070900/https://www.scriptarchive.com/formmail.html">(archived)</a></li>
-    <li><a href="https://meiert.com/blog/the-webmaster/">Maybe the "Webmaster" Isn't Dead After All</a>, Jens Oliver Meiert, 2026 <a class="archived" href="https://web.archive.org/web/20261004173741/https://meiert.com/blog/the-webmaster/">(archived)</a></li>
-    <li><a href="https://developers.google.com/search/blog/2015/05/announcing-google-search-console-new">Announcing Google Search Console - the new Webmaster Tools</a>, Michael Fink, Google, 2015 <a class="archived" href="https://web.archive.org/web/20260618092919/https://developers.google.com/search/blog/2015/05/announcing-google-search-console-new">(archived)</a></li>
-    <li><a href="https://developers.google.com/search/blog/2020/11/goodbye-google-webmasters">Goodbye Google Webmasters, hello Google Search Central</a>, Lizzi Sassman, Google, 2020 <a class="archived" href="https://web.archive.org/web/20261029043707/https://developers.google.com/search/blog/2020/11/goodbye-google-webmasters">(archived)</a></li>
-    <li><a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/">Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates</a>, CA/Browser Forum <a class="archived" href="https://web.archive.org/web/20261025051403/https://cabforum.org/working-groups/server/baseline-requirements/requirements/">(archived)</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/security-updates/securityadvisories/2015/3046310">Security Advisory 3046310: Improperly Issued Digital Certificates Could Allow Spoofing</a>, Microsoft, 2015 <a class="archived" href="https://web.archive.org/web/20240402022540/https://learn.microsoft.com/en-us/security-updates/securityadvisories/2015/3046310">(archived)</a></li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc9116.txt">RFC 9116: A File Format to Aid in Security Vulnerability Disclosure</a>, E. Foudil and Y. Shafranovich, 2022 <a class="archived" href="https://web.archive.org/web/20261029235054/https://www.rfc-editor.org/rfc/rfc9116.txt">(archived)</a></li>
   </ul>
 </section>]]></content:encoded>
   </item>

@@ -76,7 +76,6 @@ Aim for about one people-and-culture essay in every three, so the collection is 
 - Delicious, Digg and Technorati: when a link's worth was counted in bookmarks, diggs and "authority"
 - The "beta book" and the 21-day promise: how 1990s computer books were written in three months, sold by thickness and corrected on errata pages
 - Computer Literacy Bookshops (1983 to 2001): the Silicon Valley store that stocked every computer book in print, and what closed it
-- Netscape DevEdge disappears and Mozilla Developer Center rescues it (2005): how MDN began as a salvage job
 
 ## On hold
 

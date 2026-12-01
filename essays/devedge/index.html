@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DevEdge: the manual Mozilla moved by hand · Nostalgia.js</title>
+<meta name="description" content="After the Netscape layoffs of July 2003 the company's developer site stayed on the web for more than a year and then went dark in the autumn of 2004, and when Mozilla got permission to use its contents in February 2005 the build scripts were missing, so Deb Richardson and volunteers copied it page by page into the wiki that became MDN.">
+<link rel="canonical" href="https://derek.io/nostalgiajs/essays/devedge/">
+<meta property="og:site_name" content="Nostalgia.js">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DevEdge: the manual Mozilla moved by hand">
+<meta property="og:description" content="After the Netscape layoffs of July 2003 the company's developer site stayed on the web for more than a year and then went dark in the autumn of 2004, and when Mozilla got permission to use its contents in February 2005 the build scripts were missing, so Deb Richardson and volunteers copied it page by page into the wiki that became MDN.">
+<meta property="og:url" content="https://derek.io/nostalgiajs/essays/devedge/">
+<meta property="og:image" content="https://derek.io/nostalgiajs/og/devedge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239a3412'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="Nostalgia.js" href="../../feed.xml">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WX44MXWL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script data-goatcounter="https://derek-io-nostalgiajs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="../../">Nostalgia.js<span>Essays on the Early Web</span></a>
+    <picture>
+      <source srcset="../../berry.png" media="(prefers-reduced-motion: reduce)">
+      <img src="../../berry.gif" width="48" height="48" alt="'member when...? Yeah, I remember!" title="'member when...? Yeah, I remember!">
+    </picture>
+  </div>
+</header>
+<nav class="strip" aria-label="Nostalgia.js">
+  <div class="in">
+    <a href="../../">Essays</a>
+    <a href="../../about/">About</a>
+    <a href="https://github.com/derek/nostalgiajs">GitHub</a>
+    <a class="rss" href="../../feed.xml">RSS<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#ff6600"/><circle cx="3.6" cy="10.4" r="1.4" fill="#fff"/><path d="M2.2 6.4a5.4 5.4 0 0 1 5.4 5.4M2.2 3a8.8 8.8 0 0 1 8.8 8.8" fill="none" stroke="#fff" stroke-width="1.7"/></svg></a>
+  </div>
+</nav>
+<div class="wrap">
+  <main>
+    <article>
+      <p class="meta">People and culture · 2003 to 2006 · 9 min read</p>
+      <div class="title">
+        <img src="../../icons/devedge.svg" width="64" height="64" alt="">
+        <h1>DevEdge: the manual Mozilla moved by hand</h1>
+      </div>
+
+<p class="lede">Netscape's developer documentation, the material MDN began with, spent most of 2005 on a server that Mozilla asked people not to link to.</p>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <p id="toc-h">Contents</p>
+  <ol>
+          <li><a href="#the-devedge-team-2003">The DevEdge team, 2003</a></li>
+          <li><a href="#a-bug-about-replacing-devedge">A bug about replacing DevEdge</a></li>
+          <li><a href="#devedge-gone-devedge-back">DevEdge gone, DevEdge back</a></li>
+          <li><a href="#an-agreement-without-build-scripts">An agreement without build scripts</a></li>
+          <li><a href="#why-devedge-went-into-a-wiki">Why DevEdge went into a wiki</a></li>
+          <li><a href="#a-temporary-mirror-and-877-pages">A temporary mirror and 877 pages</a></li>
+          <li><a href="#where-the-wiki-went">Where the wiki went</a></li>
+          <li><a href="#the-takeaway">The takeaway</a></li>
+          <li><a href="#sources-h">Sources and further reading</a></li>
+  </ol>
+</nav>
+
+
+<pre tabindex="0"><code>change devedge.netscape.com
+to devedge-temp.mozilla.org</code></pre>
+
+<p>Mozilla's FAQ for the Thunderbird mail program recommended an article about junk mail filters on Netscape DevEdge, and by July 2005 the link went nowhere. Michel Normand filed <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=300441">bug 300441</a> under that title on the 12th. The old address, Normand wrote, "does not exist :)", and the patch swapped in a host where the article loaded.</p>
+
+<p>Three minutes later Dave Miller answered that devedge-temp was temporary, as the name said, and "shouldn't be linked to from anywhere other than places asking for assistance setting it up." A second reply offered a third address, on a host called <code>developer-test</code>, and warned that this one was not permanent either. So that summer Netscape's manual for web developers had an address that was dead, an address that was provisional and an address that was a test.</p>
+
+<p>DevEdge had been Netscape's site for developers and the home of its JavaScript documentation, and the site that grew out of those three addresses is the one now called MDN. The person moving it from one to the other was Deb Richardson, hired by the Mozilla Foundation that winter, who took over Normand's bug the same day.</p>
+
+<h2 id="the-devedge-team-2003">The DevEdge team, 2003</h2>
+
+<p><a href="https://developers.slashdot.org/story/05/02/25/1732252/mozilla-foundation-gains-rights-to-devedge-content">A Slashdot submission</a> in 2005 described DevEdge's JavaScript documentation as the one people considered authoritative. It was the vendor's own manual, free to read, in years when the alternative was <a href="../rhino-book/">a shelf of thick books</a>.</p>
+
+<p>It also had a staff. Eric Meyer was on the team, and in February 2003 <a href="https://lists.w3.org/Archives/Public/public-evangelist/2003Feb/0001.html">told a W3C mailing list</a> that DevEdge had been redesigned with CSS for layout and no layout tables, so that the vendor's site was itself a demonstration of web standards.</p>
+
+<p>That lasted until 15 July 2003, when <a href="https://meyerweb.com/eric/thoughts/2003/07/15/moments-of-transition">Meyer wrote</a> that more than half of Netscape's staff had been let go that day, that Mozilla had been spun off into an independent foundation, and that Meyer's own team had been split up and sent to other parts of AOL. About the site Meyer could only guess: "DevEdge will cease producing new content, it would seem, which is a shame."</p>
+
+<h2 id="a-bug-about-replacing-devedge">A bug about replacing DevEdge</h2>
+
+<p>Robert Accettura filed <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=213415">bug 213415</a>, "Standards Website", on 22 July. It asked Mozilla to start a site that would encourage webmasters to build to standards, and Accettura added the next day that such a site could "perhaps replace devedge.netscape.com". That November a commenter asked whether anyone had approached Time Warner about releasing the DevEdge content to the Mozilla Foundation, and Chris Hofmann replied the same day:</p>
+
+<blockquote>
+<p>yes, we are in neogociations for devedge content.</p>
+</blockquote>
+
+<p>That comment is dated 23 November 2003, about four months after the layoffs, and it sat, typo and all, in a bug anyone could read.</p>
+
+<p>An objection arrived within hours. Daniel Wang pointed out that Mozilla's own documentation for web developers had never taken off, that its most active writer had been a Netscape employee, and that DevEdge, once moved "from paid content to volunteer-based", would go downhill quickly.</p>
+
+<p>Then the bug went quiet. In September 2004 another commenter asked "Did Netscape respond?" and nobody answered.</p>
+
+<p>The site, meanwhile, stayed where it was. Accettura, not a frequent visitor, saw no changes to it that November. Nicholas Zakas, by <a href="https://humanwhocodes.com/blog/2004/11/25/netscape-devedge-gone/">a later account</a>, leaned on DevEdge through the early months of researching a book. For more than a year, as far as anyone outside could tell, developers went on working from a manual that nobody was adding to.</p>
+
+<h2 id="devedge-gone-devedge-back">DevEdge gone, DevEdge back</h2>
+
+<p>Zakas is the one who recorded the end. That account, a post of 25 November 2004 titled "Netscape DevEdge Gone", describes going back to the site after a long gap and finding that it had been taken down: "Come to find out it's been gone for nearly a month." That puts the disappearance in late October, and it means the site could be missing for weeks before one of its heavy users noticed. The content, Zakas added, was not available anywhere else, and Google did not seem to have it cached.</p>
+
+<p>Nine days later came <a href="https://humanwhocodes.com/blog/2004/12/04/netscape-devedge-back/">"Netscape DevEdge Back!"</a>. The site had returned, Zakas wrote, too late for the book chapter just finished.</p>
+
+<p>The return did not last. By February 2005 the Slashdot submission spoke of "months of downtime after AOL pulled the plug", and in July Normand found that the host did not exist. Nothing I have read says who switched DevEdge off, on and off again, or why, or on what day it went for good. What the dates do show is that when the site first vanished, the talks to save its contents had been running for at least eleven months.</p>
+
+<h2 id="an-agreement-without-build-scripts">An agreement without build scripts</h2>
+
+<p>Mitchell Baker announced the result on 23 February 2005, fifteen months to the day after Hofmann's comment, in <a href="https://mitchellbaker.net/?p=26">a post on Baker's own site</a>. The Mozilla Foundation and AOL had an agreement that, the post said, "allows us to post, modify, and create new documents based on the former Netscape DevEdge materials. The agreement is done."</p>
+
+<blockquote>
+<p>What happens now? Well, we probably won't be able to simply recreate the site — we don't have the build scripts for one thing.</p>
+</blockquote>
+
+<p>The DevEdge content, according to <a href="https://blog.mozilla.org/community/2015/07/23/ten-years-of-evolution-of-mdn/">the history of MDN</a> that Janet Swisher wrote for Mozilla in 2015, had been kept in CVS and published as a static site, which would mean that Mozilla now had the raw material of DevEdge without the machinery that turned it into the pages people had bookmarked. By one report it did not have the title to the material either. A commenter on the Slashdot story said two days later that, according to Baker, AOL would still own the content and Mozilla was getting a licence to use it. Baker's post uses neither word.</p>
+
+<p>The same post announced Richardson's hiring. A technical writer who had founded LinuxChix and the Open Source Writers Group, Richardson was to join the Foundation the following Monday as technical editor and project manager for a project called DevMo. Baker was frank about what Mozilla already offered developers, a section "that is hard to navigate, not well designed, and filled with material that is or may be outdated." Richardson's brief was to work with volunteers, get the most important documents posted first and then plan for the rest.</p>
+
+<h2 id="why-devedge-went-into-a-wiki">Why DevEdge went into a wiki</h2>
+
+<p>The stated reason is the staffing problem Wang had raised in 2003. Swisher's history credits the decision to Baker and Richardson, and gives its purpose as letting anyone maintain and update the content. The people who wrote DevEdge had been laid off or scattered, and the Foundation was hiring one person. If nobody could be paid to keep the manual current, everybody had to be allowed to.</p>
+
+<p>Two more reasons are my own inference. One is the missing build. If the site could not be regenerated, every page was going to pass through somebody's hands anyway, and a page being handled can be put somewhere editable as easily as somewhere static. The other is the wording of the agreement: a mirror would have needed only the right to post, and Mozilla had also been allowed to modify the material and to write new documents based on it.</p>
+
+<p>None of this made a wiki the obvious choice in 2005. A wiki for documentation was a new idea, by the same history, and some of Mozilla's core developers took a while to warm to it. The software picked was MediaWiki, the engine behind Wikipedia, as the most robust and widely used wiki available.</p>
+
+<h2 id="a-temporary-mirror-and-877-pages">A temporary mirror and 877 pages</h2>
+
+<p>The work began in March 2005, by <a href="https://groups.google.com/g/mozilla.dev.mdc/c/2M310J8VRNY">Richardson's account a year later</a>. The raw DevEdge material went up as a mirror on <code>devedge-temp</code>, and Richardson and some volunteers started moving what was still useful into a wiki on <code>developer-test</code>. That is where the junk mail article was when Normand went looking for it:</p>
+
+<pre tabindex="0"><code>http://devedge.netscape.com/viewsource/2003/junkmail-filtering/
+http://developer-test.mozilla.org/en/docs/Fighting_Junk_Mail_with_Netscape_7.1</code></pre>
+
+<p>Richardson's reply in the bug settled more than the link. The junk mail article "was migrated into Devmo by mistake, and will not be kept there", because Devmo was for developer documentation and filtering junk mail was a matter for users. DevEdge had carried both kinds, and the rescue was for one of them. Later that month, with the migration unfinished, the wiki moved to developer.mozilla.org as the Mozilla Developer Center, and Swisher's history dates the beginning of MDN from then.</p>
+
+<p>That account opened a request for help. In February 2006 Richardson asked the project's mailing list to look through the mirror for anything that had been missed. People were using it anyway, and Gérard Talbot replied with a plea for DevEdge's sidebar tabs: "I use it more than once a day."</p>
+
+<p>Asked in the same thread whether a sitemap file on the mirror was a complete list of DevEdge, Richardson answered: "Honestly, I couldn't say for sure." Within three hours of the request Jesse Weinstein had made an inventory another way, by copying onto a wiki page the 877 DevEdge pages that Google had indexed, so that each could be struck off as it was moved or ruled out. A year into the rescue, the nearest thing to a full catalogue of Netscape's developer documentation was a search engine's idea of it.</p>
+
+<p>On 2 March 2006 <a href="https://meyerweb.com/eric/thoughts/2006/03/02/devedge-content-returns">Meyer reported</a> that an old DevEdge article, "Images, Tables, and Mysterious Gaps", had been "resurrected from the Great Bit Bucket Beyond and given new life on Mozilla.org", along with just about all the technical articles Meyer's team had written. Some of the less technical pieces, interviews among them, had not come back.</p>
+
+<h2 id="where-the-wiki-went">Where the wiki went</h2>
+
+<p>Letting everybody in worked. By the middle of 2007, on Swisher's figures, the Developer Center was getting about 250 contributions a month.</p>
+
+<p><strong>MediaWiki lasted three years.</strong> Software built for an encyclopedia "did not handle code examples well, reformatting them to be unreadable", the fork Mozilla made to fix that became hard to maintain, and in August 2008 the site switched to MindTouch's DekiWiki.</p>
+
+<p><strong>The switch cost Mozilla its translators.</strong> The selection had not included the volunteers who contributed to the site, and afterwards "The rate of contribution nose-dived". The localisation teams had built their tools around MediaWiki. Within months many of them disbanded, and the translations went stale. DekiWiki was also a .NET program on Mozilla's Linux servers, and the site was sometimes down for days or weeks. As I read that history, the nearest the site came to what Wang had feared in 2003 was the moment its volunteers were left out of a decision. Mozilla wrote the third wiki platform, Kuma, itself and moved to it in 2012, and by 2015 contributions were at about 1,000 a month.</p>
+
+<p><strong>The documentation went back into files.</strong> On 14 December 2020 <a href="https://hacks.mozilla.org/2020/12/welcome-yari-mdn-web-docs-has-a-new-platform/">Mozilla moved MDN's content</a> out of a database and into a Git repository, to be changed by pull request instead of in a wiki editor. The wiki had lasted fifteen years, and the manual was once more what DevEdge had been when its build scripts went missing: files in a repository.</p>
+
+<h2 id="the-takeaway">The takeaway</h2>
+
+<p>What Mozilla got in February 2005 was permission to use DevEdge's words, without the scripts that had published them or the people who had written them. It replaced the scripts with a wiki and the people with one editor and whoever turned up, and the first contents of the site many developers now treat as the manual for the web were carried across by hand and ticked off a list. The permission came late. The documentation lost its writers in July 2003, stayed on the web for more than a year, apparently untended, and went dark while a negotiation to save it was nearly a year old.</p>
+
+<p>Normand's bug was resolved in January 2006, though not by the change in its title. Richardson's closing comment says somebody had edited the Thunderbird FAQ so that it pointed at no version of DevEdge at all. Accettura's bug, the one from 2003 that floated a replacement for DevEdge, got its last comment in August 2018, when Kadir Topal set out what MDN had become, with Microsoft, Google, Samsung and the W3C among its partners, and added: "I think this bug has been fixed :)".</p>
+
+<section class="unverified" aria-labelledby="unverified-h">
+  <h2 id="unverified-h">What I couldn't verify</h2>
+  <ul>
+    <li>That AOL kept ownership of the DevEdge material and gave Mozilla only a licence rests on a Slashdot commenter relaying Mitchell Baker; a 2010 Linux Magazine news item and Wikipedia also call it a licence. Baker's own announcement says what the agreement allows and uses neither word, and I found no published text of the agreement.</li>
+    <li>The only evidence that talks were under way in November 2003 is one comment in bug 213415, from an account the bug page shows as chris hofmann, and a search for a second source found none. The page gives no role or employer for the account, or for Dave Miller in bug 300441, and I did not confirm on whose behalf either spoke.</li>
+    <li>That the site went dark in late October 2004 rests on Zakas's &quot;nearly a month&quot;. I could not open any Internet Archive capture of devedge.netscape.com, only ask the archive for the capture nearest a given date. Those answers show captures in September and December 2003 and in May and October 2004, none between 1 October and 5 December 2004, and none after that for any date I asked about up to June 2005, but I do not know what the captured pages showed. That the December return did not last is my inference from those answers, the Slashdot submission's &quot;months of downtime&quot; and Normand's bug of July 2005.</li>
+    <li>That nobody was adding to DevEdge between the layoffs and its disappearance is an inference from Meyer's guess on the day, Accettura's impression in November 2003 and the Slashdot submission; no source says who, if anyone, looked after the site in that time. Meyer's 2003 post says &quot;my team&quot; without naming it, and the Zakas posts do not name the book.</li>
+    <li>DevEdge's history in CVS as a static site, the decision to use a wiki, the July 2005 launch and everything about MediaWiki, DekiWiki and Kuma come from one source, Janet Swisher's 2015 history for Mozilla, whose author joined in 2010. Two of the three reasons I give for the wiki are my inference, and so is the reading that Mozilla received DevEdge's files without the means to build them: Baker says only that Mozilla did not have the build scripts. Jesse Weinstein's message does not say whether the 877 pages Google had indexed were on the mirror or on the old Netscape host.</li>
+  </ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=300441">Bug 300441, "change devedge.netscape.com to devedge-temp.mozilla.org"</a>, Michel Normand and others, Mozilla Bugzilla, 2005 to 2006 <a class="archived" href="https://web.archive.org/web/20260516040057/https://bugzilla.mozilla.org/show_bug.cgi?id=300441">(archived)</a></li>
+    <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=213415">Bug 213415, "Standards Website"</a>, Robert Accettura and others, Mozilla Bugzilla, 2003 to 2018 <a class="archived" href="https://web.archive.org/web/20250118115332/https://bugzilla.mozilla.org/show_bug.cgi?id=213415">(archived)</a></li>
+    <li><a href="https://lists.w3.org/Archives/Public/public-evangelist/2003Feb/0001.html">Announce: New Netscape DevEdge</a>, Eric A. Meyer, W3C public-evangelist mailing list, 2003 <a class="archived" href="https://web.archive.org/web/20170926144436/https://lists.w3.org/Archives/Public/public-evangelist/2003Feb/0001.html">(archived)</a></li>
+    <li><a href="https://meyerweb.com/eric/thoughts/2003/07/15/moments-of-transition">Moments of Transition</a>, Eric Meyer, 2003 <a class="archived" href="https://web.archive.org/web/20260710075118/http://meyerweb.com/eric/thoughts/2003/07/15/moments-of-transition/">(archived)</a></li>
+    <li><a href="https://humanwhocodes.com/blog/2004/11/25/netscape-devedge-gone/">Netscape DevEdge Gone</a>, Nicholas C. Zakas, 2004 <a class="archived" href="https://web.archive.org/web/20250604033424/https://humanwhocodes.com/blog/2004/11/25/netscape-devedge-gone/">(archived)</a></li>
+    <li><a href="https://humanwhocodes.com/blog/2004/12/04/netscape-devedge-back/">Netscape DevEdge Back!</a>, Nicholas C. Zakas, 2004 <a class="archived" href="https://web.archive.org/web/20250604033424/https://humanwhocodes.com/blog/2004/12/04/netscape-devedge-back/">(archived)</a></li>
+    <li><a href="https://mitchellbaker.net/?p=26">DevMo and DevEdge updates</a>, Mitchell Baker, 2005</li>
+    <li><a href="https://developers.slashdot.org/story/05/02/25/1732252/mozilla-foundation-gains-rights-to-devedge-content">Mozilla Foundation Gains Rights to DevEdge Content</a>, Slashdot story and comments, 2005 <a class="archived" href="https://web.archive.org/web/20240915153521/https://developers.slashdot.org/story/05/02/25/1732252/mozilla-foundation-gains-rights-to-devedge-content">(archived)</a></li>
+    <li><a href="https://groups.google.com/g/mozilla.dev.mdc/c/2M310J8VRNY">Digging through the DevEdge archives</a>, Deb Richardson and others, mozilla.dev.mdc, 2006 <a class="archived" href="https://web.archive.org/web/20260727152511/https://groups.google.com/g/mozilla.dev.mdc/c/2M310J8VRNY">(archived)</a></li>
+    <li><a href="https://meyerweb.com/eric/thoughts/2006/03/02/devedge-content-returns">DevEdge Content Returns</a>, Eric Meyer, 2006 <a class="archived" href="https://web.archive.org/web/20260811105327/https://meyerweb.com/eric/thoughts/2006/03/02/devedge-content-returns/">(archived)</a></li>
+    <li><a href="https://blog.mozilla.org/community/2015/07/23/ten-years-of-evolution-of-mdn/">Ten years of evolution of MDN</a>, Janet Swisher, Mozilla community blog, 2015 <a class="archived" href="https://web.archive.org/web/20250915070425/https://blog.mozilla.org/community/2015/07/23/ten-years-of-evolution-of-mdn/">(archived)</a></li>
+    <li><a href="https://hacks.mozilla.org/2020/12/welcome-yari-mdn-web-docs-has-a-new-platform/">Welcome Yari: MDN Web Docs has a new platform</a>, Chris Mills, Mozilla Hacks, 2020 <a class="archived" href="https://web.archive.org/web/20261017042809/https://hacks.mozilla.org/2020/12/welcome-yari-mdn-web-docs-has-a-new-platform/">(archived)</a></li>
+  </ul>
+</section>
+
+      <p class="mistake">Spot a mistake? <a href="https://github.com/derek/nostalgiajs/issues/new?title=Correction%3A+DevEdge%3A+the+manual+Mozilla+moved+by+hand&amp;body=Essay%3A+https%3A%2F%2Fderek.io%2Fnostalgiajs%2Fessays%2Fdevedge%2F%0A%0AWhat+is+wrong%3A%0A%0AWhat+it+should+say%2C+with+a+source+if+you+have+one%3A%0A">Open an issue</a> and it will be checked and corrected.<br>
+      <a href="https://github.com/derek/nostalgiajs/blob/main/content/devedge.html">View source</a> · <a href="https://github.com/derek/nostalgiajs/commits/main/content/devedge.html">Edit history</a></p>
+    </article>
+
+    <nav class="related" aria-labelledby="related-h">
+      <h2 id="related-h">Related essays</h2>
+      <ul>
+        <li><a href="../rhino-book/">The Rhino book: when the bookstore was the curriculum</a> <span>People and culture · 1996 to 2020</span></li>
+        <li><a href="../rss/">RSS: three names for a format nobody owned</a> <span>Browsers and the platform · 1999 to 2005</span></li>
+        <li><a href="../firefox-ad/">The Firefox ad: a page of names in 4.5-point type</a> <span>People and culture · 2004 to 2006</span></li>
+      </ul>
+      <p><a href="../../">All essays</a></p>
+    </nav>
+  </main>
+
+  <footer>
+    <p class="buttons">
+      <a href="../../"><img src="../../buttons/nostalgiajs.png" width="88" height="31" alt="Nostalgia.js"></a>
+      <img src="../../buttons/any-browser.png" width="88" height="31" alt="Best viewed with any browser">
+      <img src="../../buttons/notepad.png" width="88" height="31" alt="Made with Notepad">
+    </p>
+    <p>Nostalgia.js · Essays on the Early Web · <a href="../../about/">How these essays are made</a></p>
+  </footer>
+</div>
+</body>
+</html>
