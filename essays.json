@@ -875,6 +875,29 @@
         "DevEdge's history in CVS as a static site, the decision to use a wiki, the July 2005 launch and everything about MediaWiki, DekiWiki and Kuma come from one source, Janet Swisher's 2015 history for Mozilla, whose author joined in 2010. Two of the three reasons I give for the wiki are my inference, and so is the reading that Mozilla received DevEdge's files without the means to build them: Baker says only that Mozilla did not have the build scripts. Jesse Weinstein's message does not say whether the 877 pages Google had indexed were on the mirror or on the old Netscape host."
       ],
       "published": "2026-12-01T22:06:26Z"
+    },
+    {
+      "slug": "eolas",
+      "title": "The Eolas patent: the demo that took two trials to count",
+      "description": "In May 1993 Pei-Yuan Wei showed two Sun engineers a program running inside a page in the Viola browser; a patent filed seventeen months later on much the same idea won a $520.6 million verdict against Microsoft and made Internet Explorer ask for a click, and it took an appeals court, a second trial and three snapshots of Wei's code before a Texas jury threw the patent out in 2012 without saying why.",
+      "topic": "browsers",
+      "era": [
+        1993,
+        2013
+      ],
+      "related": [
+        "img-tag",
+        "cookies",
+        "opera-bork"
+      ],
+      "unverified": [
+        "I could not open Wei's own page of comments on the Microsoft case, which Wikipedia's article on ViolaWWW links to, so everything here in Wei's voice comes from the emails of 1994 and 1995 and from one line of the 2012 testimony as the judge's order quotes it. What the Sun demo showed on screen is the witnesses' account as Wired and that order report it; I have seen no screenshot, and Judge Zagel found that Wei's 1994 paper did not show the applications inside the browser window.",
+        "Judge Zagel's ruling, and with it the whole email exchange of August 31, 1994, I read in copies converted from PDF, one of them posted by a member to the W3C's public-web-plugins list; it carries no date, and I have repaired broken word spacing in quotations. The appeals court says the May 12 code was kept from the jury because Zagel held it abandoned, where Zagel's own ruling says it was excluded \"for procedural reasons\"; I followed the appeals court. That court's summary calls the Sun demo \"a public use\", but the body of its opinion says only that it \"may constitute\" one, and its date of May 7, 1993 is a recital of the trial evidence, where Wei's email says \"by May 8\".",
+        "The Tyler jury returned a general verdict, so nobody can say whether it relied on Viola, on another system or on obviousness, and calling the judge's order the nearest any court came to saying Wei was first is my own reading. Wired reported during the trial that the judge had ruled the May 12 code \"wasn't good enough\" and that the jury never saw a video of the demo, while the judge's order lists that snapshot among those in evidence; I could not reconcile the two. \"More than twenty\" companies sued in 2009 is my count of the twenty-three names in a footnote of that order, where Joe Mullin says twenty.",
+        "That the Federal Circuit affirmed in July 2013 without an opinion rests on press reports, chiefly Joe Mullin's for Ars Technica, which I read in a mailing-list repost; I did not open the court's own judgment. That Sun settled rests on Wired's list of the companies that did and on a press release from Eolas itself. The settlement figures for the Microsoft case are Mullin's, the terms were never published, and the $520,562,280 is from the appeals court's opinion, where news reports of the time give $521 million and, later, $565 million.",
+        "For the re-examination I read news reports and the W3C's filing, not the Patent Office's file, so I cannot say why the examiner confirmed the patent; The Register reports that two earlier stages had gone against it. Why the W3C's filing left Viola out is my guess. Microsoft dates the Internet Explorer change to April 2006 and Duckware to April 11, though Wikipedia says February; the wording of the on-screen message is Duckware's, and Microsoft's own paper on the workaround, which I could not open, I know only from Simon Willison's link and Duckware's description."
+      ],
+      "published": "2026-12-02T22:17:09Z"
     }
   ]
 }

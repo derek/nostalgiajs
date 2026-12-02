@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Eolas patent: the demo that took two trials to count · Nostalgia.js</title>
+<meta name="description" content="In May 1993 Pei-Yuan Wei showed two Sun engineers a program running inside a page in the Viola browser; a patent filed seventeen months later on much the same idea won a $520.6 million verdict against Microsoft and made Internet Explorer ask for a click, and it took an appeals court, a second trial and three snapshots of Wei's code before a Texas jury threw the patent out in 2012 without saying why.">
+<link rel="canonical" href="https://derek.io/nostalgiajs/essays/eolas/">
+<meta property="og:site_name" content="Nostalgia.js">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Eolas patent: the demo that took two trials to count">
+<meta property="og:description" content="In May 1993 Pei-Yuan Wei showed two Sun engineers a program running inside a page in the Viola browser; a patent filed seventeen months later on much the same idea won a $520.6 million verdict against Microsoft and made Internet Explorer ask for a click, and it took an appeals court, a second trial and three snapshots of Wei's code before a Texas jury threw the patent out in 2012 without saying why.">
+<meta property="og:url" content="https://derek.io/nostalgiajs/essays/eolas/">
+<meta property="og:image" content="https://derek.io/nostalgiajs/og/eolas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239a3412'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="Nostalgia.js" href="../../feed.xml">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WX44MXWL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script data-goatcounter="https://derek-io-nostalgiajs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="../../">Nostalgia.js<span>Essays on the Early Web</span></a>
+    <picture>
+      <source srcset="../../berry.png" media="(prefers-reduced-motion: reduce)">
+      <img src="../../berry.gif" width="48" height="48" alt="'member when...? Yeah, I remember!" title="'member when...? Yeah, I remember!">
+    </picture>
+  </div>
+</header>
+<nav class="strip" aria-label="Nostalgia.js">
+  <div class="in">
+    <a href="../../">Essays</a>
+    <a href="../../about/">About</a>
+    <a href="https://github.com/derek/nostalgiajs">GitHub</a>
+    <a class="rss" href="../../feed.xml">RSS<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="2" fill="#ff6600"/><circle cx="3.6" cy="10.4" r="1.4" fill="#fff"/><path d="M2.2 6.4a5.4 5.4 0 0 1 5.4 5.4M2.2 3a8.8 8.8 0 0 1 8.8 8.8" fill="none" stroke="#fff" stroke-width="1.7"/></svg></a>
+  </div>
+</nav>
+<div class="wrap">
+  <main>
+    <article>
+      <p class="meta">Browsers and the platform · 1993 to 2013 · 12 min read</p>
+      <div class="title">
+        <img src="../../icons/eolas.svg" width="64" height="64" alt="">
+        <h1>The Eolas patent: the demo that took two trials to count</h1>
+      </div>
+
+<p class="lede">In May 1993 a programmer showed two visitors a program running inside a web page, and it was 2012 before a jury was allowed to weigh that demo against the patent behind Internet Explorer's "click to activate".</p>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <p id="toc-h">Contents</p>
+  <ol>
+          <li><a href="#a-demo-for-two-sun-engineers">A demo for two Sun engineers</a></li>
+          <li><a href="#wei-and-doyle-by-email">Wei and Doyle, by email</a></li>
+          <li><a href="#the-chicago-jury-and-the-may-1993-code">The Chicago jury and the May 1993 code</a></li>
+          <li><a href="#an-appeals-court-calls-the-sun-demo-public">An appeals court calls the Sun demo public</a></li>
+          <li><a href="#two-years-of-click-to-activate">Two years of click to activate</a></li>
+          <li><a href="#three-snapshots-of-viola-in-tyler">Three snapshots of Viola in Tyler</a></li>
+          <li><a href="#what-the-eolas-patent-cost">What the Eolas patent cost</a></li>
+          <li><a href="#the-takeaway">The takeaway</a></li>
+          <li><a href="#sources-h">Sources and further reading</a></li>
+  </ol>
+</nav>
+
+
+<blockquote>
+<p>I sincerely hope this patent isn't going to stick, for the good of the web as a whole...</p>
+</blockquote>
+
+<p>It stuck for a good while. In 2003 a jury awarded $520.6 million against Microsoft for infringing it, and if you put a plug-in on a page with plain <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code> or <code>&lt;applet&gt;</code> markup between April 2006 and April 2008, your Internet Explorer visitors had to click once before the thing would respond.</p>
+
+<p>The hope was Pei-Yuan Wei's. Wei, the author of a browser called ViolaWWW, <a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0429.html">sent it to the www-talk list</a> on August 21, 1995, the day a Chicago company called Eolas announced an exclusive licence to a pending University of California patent "covering the use of embedded program objects, or 'applets,' within World Wide Web documents". The message had a second paragraph, which began "And for the record". It said that programs running inside web pages had existed in Viola, and had been released to the public, "even back in 1993". The record was the difficulty.</p>
+
+<h2 id="a-demo-for-two-sun-engineers">A demo for two Sun engineers</h2>
+
+<p>Wei wrote ViolaWWW as a student at Berkeley, on top of Viola, a scripting language of Wei's own, and it was <a href="https://www.w3.org/History/1995/WWW/Viola/">demonstrated in May 1992</a>. Tim Berners-Lee's <a href="https://www.w3.org/People/Berners-Lee/FAQ.html">FAQ</a> says there was "a year or so when Viola was the best way to browse the web", and Wei was one of the browser authors on www-talk when the list argued over <a href="../img-tag/">the IMG tag</a>.</p>
+
+<p>By May 1993 Wei was working at O'Reilly &amp; Associates, and engineers from Sun Microsystems were coming to visit. Wei later wrote of having "lost sleep the night before the meeting, in order to cook up that particular plotting demo". The plotting program, VPlot, was written by Scott Silvey, a fellow Berkeley student, who testified years later to building the demonstration with Wei. As the testimony at the 2012 trial described it, a tag in the page called VOBJF named a file holding a small Viola program. The browser ran that program at the tag's place in the page, and it drew a wire-frame plane there that you could rotate.</p>
+
+<p>By the appeals court's later account, the demonstration took place on May 7, 1993. Two Sun engineers watched. Nobody signed a confidentiality agreement, and the engineers said they meant to share what they had learned with colleagues. Twenty-four days later Wei put an improved version on a publicly accessible Internet site and told a Sun engineer it was there.</p>
+
+<p>That same year Michael Doyle was running a computer lab at the University of California, San Francisco. With David Martin and Cheong Ang, Doyle built the Visible Embryo Project, a system on top of the Mosaic browser that let doctors view embryos online. By the team's own testimony the idea dated from September 1993 and the first demonstration from that November, months after the plane.</p>
+
+<h2 id="wei-and-doyle-by-email">Wei and Doyle, by email</h2>
+
+<p>The argument began on a mailing list. On August 31, 1994, Doyle sent the VRML list a press release saying that UC researchers had built "the first instance where program objects have been embedded in documents" over an open network such as the web. What followed survives, timestamps included, because a judge later copied it into <a href="https://lists.w3.org/Archives/Public/public-web-plugins/2003Oct/0000.html">a ruling</a>. Wei replied at 6:54 that evening that this was not the first case, since Viola had been able to do it "for months and months now", and gave the address of a paper. Doyle fetched the paper, read it, and at 9:06 asked how many months, adding that the UCSF team had demonstrated its technology in 1993.</p>
+
+<p>It went on past midnight. Doyle told the list that Viola only ran scripts in its own internal language, while the UCSF software could embed any application in its native form. Wei brought up the Sun demo. Then Doyle asked: "Out of curiosity, did you publicly demonstrate this or publish any results before 1994?" Wei answered like someone chatting with a colleague. There had been plenty of demos "in private" and a showing or two on the side at conferences. "Nothing big."</p>
+
+<p>James Zagel, the judge who tried the Microsoft case nine years later, did not think the curiosity was idle. Zagel found that Doyle "sought to protect the value of the invention by committing Wei to an invention date (and did a pretty good job of it)". Within seven weeks, on October 17, 1994, the university filed its patent application, which mentioned neither Wei nor Viola.</p>
+
+<p>A year later the argument moved to www-talk. Doyle was by then chairman of Eolas Technologies, a company created around the patent, and its announcement went out under the subject line EOLAS ACQUIRES MILESTONE INTERNET SOFTWARE PATENT. <a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0431.html">Doyle's reply</a> to Wei's two paragraphs is stamped twenty minutes after them and reminded Wei of the previous September, when, Doyle wrote, Wei had admitted to releasing and publishing nothing of the kind before the Eolas demonstrations. Paul Burchard, writing from Princeton, asked the list how to send the Patent Office counter-evidence such as Wei's, and <a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0435.html">Doyle answered</a>: "You'll have to find better prior art than those." By then the subject line said MILLSTONE.</p>
+
+<p><a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0446.html">Wei's answer</a> that afternoon made a distinction. Viola's applets had been shown to anyone who visited the office, in smaller settings than Doyle's demo but before it: "So, it was shown, just not with lots of publicity and noise." Wei was sure more evidence would turn up, but thought digging through archives for it a waste of time.</p>
+
+<p>The message also quoted Wei's own side of the 1994 exchange, down to an aside in brackets: "(Wish I had kept better records and wrote papers about things as they happened!)"</p>
+
+<p>Nothing about Viola went to the patent examiner. In 1998, with the application still pending, Doyle looked into the browser again and kept what turned up in a folder labelled "Viola stuff". The patent issued on November 17 that year as number 5,838,906, the '906 patent of the court papers.</p>
+
+<h2 id="the-chicago-jury-and-the-may-1993-code">The Chicago jury and the May 1993 code</h2>
+
+<p>Eolas and the university sued Microsoft in 1999 over the way Internet Explorer ran plug-ins and applets. Microsoft built its defence on Viola, and by the trial in 2003 it had what Wei had not gone digging for in 1995: an archived copy of the browser's code dated May 12, 1993, five days after the Sun demo, with Wei in court to explain it.</p>
+
+<p>Judge Zagel kept the May 12 code from the jury. Patent law discounts an earlier invention whose maker "abandoned, suppressed, or concealed" it, and Zagel ruled, as a matter of law, that Wei had done so by showing that version only to the Sun engineers and then changing it. Since the version was abandoned, the judge reasoned, showing it to the engineers could not count as a public use either. After hearing Microsoft's expert, Zagel ruled that neither of Microsoft's invalidity defences could go to the jury.</p>
+
+<p>Eolas <a href="https://www.cnet.com/tech/tech-industry/will-browser-verdict-snare-others/">had one employee</a>, Doyle, who <a href="https://www.cnet.com/tech/services-and-software/web-patent-critics-spotlight-old-technology/">told CNET</a> that autumn that patent law was there "to protect the little guys against the theft of their ideas by large, powerful, well-funded companies". On August 11, 2003 the jury set a royalty of $1.47 on every infringing copy, and the total came to $520,562,280.</p>
+
+<p>Microsoft had a second charge, that Doyle had hidden Viola from the Patent Office, and Zagel rejected that one in writing. The ruling, which someone posted to a W3C mailing list at the end of September, is where the judge's view of Viola is set out. One sentence reads: "The Viola Paper is not prior art in any event." The UCSF invention was complete by January 27, 1994, when it was presented at a conference. Wei's paper was dated that August and the slides from a talk at Stanford that September, so everything Doyle had been able to read came too late to count. Wei's emails were "simply claims" to have been first, and the May snapshots, Zagel found, could not run the plotting demo across a network, as the patent's claims require.</p>
+
+<p>Zagel doubted parts of Doyle's testimony and still accepted the part that mattered: Doyle had never had Viola's code and had not set out to deceive the examiner. Doyle kept quiet, the judge concluded, out of a belief that Wei "was full of hot air" and had nothing concrete to show. Of Wei's nine years of protests the ruling says: "In the end, even the resources of the defense could not make a passable case out of Wei's claim to have invented the '906 patent."</p>
+
+<h2 id="an-appeals-court-calls-the-sun-demo-public">An appeals court calls the Sun demo public</h2>
+
+<p>The W3C went to the Patent Office instead. In October 2003 it <a href="https://www.w3.org/2003/10/301-filing.html">filed prior art</a> and asked for the patent to be re-examined. The filing does not mention Viola. It rests on an EMBED tag that Dave Raggett had <a href="https://ksi.cpsc.ucalgary.ca/archives/WWW-TALK/www-talk-1993q2.messages/467.html">proposed on www-talk</a> and in a draft of HTML+ in the summer of 1993. My guess at the reason is paper again: those were publications with dates on them, where Viola had code and witnesses.</p>
+
+<p>The appeals court went back to the code. On March 2, 2005 the Court of Appeals for the Federal Circuit <a href="https://law.resource.org/pub/us/case/reporter/F3/399/399.F3d.1325.04-1234.html">undid Zagel's rulings on Viola</a>. The record, it said, showed no sign that Wei had kept the May 12 code from the public or been slow to disclose it, since the improved version had gone online within the month. Zagel's idea of abandonment got this:</p>
+
+<blockquote>
+<p>Because creating an improved version of an invention does not in any sense abandon the original invention, the district court erroneously excluded DX34 as prior art.</p>
+</blockquote>
+
+<p>DX34 is the exhibit number of the May 12 snapshot. Under the rule the appeals court threw out, every commit you have ever made abandoned the one before it.</p>
+
+<p>The second holding turns the Chicago reasoning inside out. The demo Wei had lumped in with showings "in private" was, in the court's summary, "a public use" under the patent statute, because the two engineers were under no obligation of secrecy. Zagel had read the missing agreement, the audience of two and the unfinished code as signs of a private showing. The appeals court read the same informality as openness. It added that "the Viola browser itself, not the later developed Viola paper or 'Viola stuff' file, constitutes prior art", which made the code the evidence and the date on the paper beside the point.</p>
+
+<p>None of this said the patent was invalid. The court upheld the trial judge's reading of the claims and sent the Viola question back to Chicago for a jury. <a href="https://lists.w3.org/Archives/Public/public-web-plugins/2005Mar/0001.html">Both sides claimed a win</a>, and that September the Patent Office finished its re-examination and <a href="https://www.theregister.com/off-prem/2005/09/30/patent-office-upholds-eolas-browser-patent/772584">confirmed the patent</a>.</p>
+
+<h2 id="two-years-of-click-to-activate">Two years of click to activate</h2>
+
+<p>In April 2006, with the retrial still ahead, <a href="https://learn.microsoft.com/en-us/previous-versions/bb969055(v=msdn.10)">Microsoft changed the browser</a>. A control loaded by a page would not respond until the visitor had clicked on it, past a message that Duckware, a software vendor, recorded as "Click to activate and use this control". Flash, QuickTime, Java and Adobe Reader all ran in Internet Explorer as ActiveX controls, so the click applied to all of them.</p>
+
+<p>The exemption was the strange part. Microsoft's <a href="https://learn.microsoft.com/en-us/archive/blogs/ie/ie-automatic-component-activation-changes-to-ie-activex-update">own table of the behaviour</a> has two rows. Controls "loaded Direct In HTML" needed the click. Controls "Injected Via JavaScript" never did. So the cure was to take markup that had worked for years and have a script in another file write it into the page. Microsoft published a paper on how; Simon Willison <a href="https://simonwillison.net/2006/Mar/20/activating/">linked to it</a> that March as "MS advice on getting around the Eolas thing. Their JS code is nasty though." Duckware <a href="https://www.duckware.com/eolas/index.html">boiled the idea down</a> to a page like this:</p>
+
+<pre tabindex="0"><code>&lt;html&gt;&lt;head&gt;
+&lt;script type="text/javascript" src="myprintln.js"&gt;&lt;/script&gt;
+&lt;/head&gt;&lt;body&gt;
+  &lt;script&gt;
+  myprintln('&lt;applet code="pmvr.class" width=500 height=400&gt;');
+  myprintln('&lt;param name="image" value="pano.jpg"&gt;');
+  myprintln('&lt;/applet&gt;');
+  &lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+
+<p>and a one-line file beside it:</p>
+
+<pre tabindex="0"><code>// myprintln.js
+function myprintln(s) { document.writeln(s); }</code></pre>
+
+<p>The same tags arrive at the same place in the same document, and the browser treats them differently because of which file wrote them. Microsoft and Eolas <a href="https://www.computerworld.com/article/1568093/microsoft-unveils-ie-minus-the-click-to-activate-nag.html">settled in August 2007</a>, before any second verdict in Chicago. That November the Internet Explorer team announced that Microsoft had taken a licence and the click would go, and an update in April 2008 removed it for everyone.</p>
+
+<h2 id="three-snapshots-of-viola-in-tyler">Three snapshots of Viola in Tyler</h2>
+
+<p>Eolas was not finished. On October 6, 2009 a second patent, with almost the same title, issued to the same three inventors, and the same day Eolas sued more than twenty companies in the Eastern District of Texas. Among them were Adobe, Amazon, Apple, eBay, Google, Yahoo and Sun Microsystems, whose engineers had watched the plane turn in 1993 and which, <a href="https://www.wired.com/2012/02/interactive-web-patent/">by Wired's list</a>, settled before trial, as most did.</p>
+
+<p>Judge Leonard Davis tried validity first, in Tyler, starting on February 6, 2012. <a href="https://www.wired.com/2012/02/texas-jury/">Wired reported</a> that lawyers had gone through almost 100 gigabytes of backup tapes to find the May 12 code, and <a href="https://cases.justia.com/federal/district-courts/texas/txedce/6:2009cv00446/118976/1414/0.pdf">the judge's later order</a> lists three snapshots of Viola in evidence: May 12, May 27 and October 16, 1993. Berners-Lee <a href="https://www.wired.com/2012/02/tim-berners-lee-patent/">told the jurors</a> that Viola had been "ahead of its time". Wei took the stand that afternoon and explained the VOBJF tag as telling "the browser that this location in the page is where you can embed a viewer object".</p>
+
+<p>On February 9, after a few hours' deliberation, the eight jurors found every asserted claim of both patents invalid.</p>
+
+<p>It would be neat to say they agreed with Wei, and the verdict does not let me. It was a general verdict, which says invalid and gives no reason. The defence had argued that Viola alone anticipated the patents, and also that the claims were obvious from Viola, or from another system of the time, combined with Mosaic and Raggett's EMBED tag. When Eolas asked Davis to set the verdict aside, the judge wrote on July 19, 2012 that the evidence would let a reasonable juror find that each of the three Viola snapshots anticipated the claims, and would support obviousness as well. I count that as the nearest any court came to saying Wei was first, and it is a ruling about what a jury could have thought. The Federal Circuit affirmed in July 2013, in the words of <a href="https://attrition.org/pipermail/infowarrior/2013-July/010311.html">Joe Mullin's report</a>, "without comment".</p>
+
+<h2 id="what-the-eolas-patent-cost">What the Eolas patent cost</h2>
+
+<p>Microsoft paid, and the university took a share. Mullin, who covered the Tyler trial, puts the Chicago settlement at more than $100 million, with just over $30 million of it going to the University of California. The university was also on both sides of the room in Tyler. It owned the patents and was a plaintiff, and two of the witnesses who described the 1993 demo, Wei and Silvey, had learned their trade at Berkeley. A lawyer from UC's licensing office, in Mullin's account, explained that the university "stands by its licensees."</p>
+
+<p>Wei got a sentence in a FAQ. Berners-Lee's page counts Wei among those "whose work is not mentioned in the histories", for all that Viola was once the best browser there was.</p>
+
+<h2 id="the-takeaway">The takeaway</h2>
+
+<p>Wei's message of August 1995 made a wish and a claim. The wish was granted sixteen years on, by eight jurors who were not asked for their reasons. The claim, that Viola did in 1993 what the patent describes, was never settled as a fact. Doyle held from the first night that Viola ran its own scripts where the UCSF system embedded any outside program, Zagel found that the May code could not run the demo across a network, and Davis said only that a jury could have thought otherwise. What the courts ruled on was the record. In Chicago a demo for two people followed by better code was an abandoned thing. On appeal a demo for two people with no secrecy attached was a public one. In Tyler three dated snapshots and the people who had been in the room were enough for a jury to work with. The early web's habit of showing work to whoever dropped by, and writing it up later if at all, counted for nothing in the first court and for a public use in the second.</p>
+
+<p>The aside Wei quoted in that message, about wishing for better records, sold the records short. They existed, at least one of them on a backup tape, and the oldest on the court's list is dated May 12, 1993, five days after the visitors from Sun.</p>
+
+<section class="unverified" aria-labelledby="unverified-h">
+  <h2 id="unverified-h">What I couldn't verify</h2>
+  <ul>
+    <li>I could not open Wei's own page of comments on the Microsoft case, which Wikipedia's article on ViolaWWW links to, so everything here in Wei's voice comes from the emails of 1994 and 1995 and from one line of the 2012 testimony as the judge's order quotes it. What the Sun demo showed on screen is the witnesses' account as Wired and that order report it; I have seen no screenshot, and Judge Zagel found that Wei's 1994 paper did not show the applications inside the browser window.</li>
+    <li>Judge Zagel's ruling, and with it the whole email exchange of August 31, 1994, I read in copies converted from PDF, one of them posted by a member to the W3C's public-web-plugins list; it carries no date, and I have repaired broken word spacing in quotations. The appeals court says the May 12 code was kept from the jury because Zagel held it abandoned, where Zagel's own ruling says it was excluded &quot;for procedural reasons&quot;; I followed the appeals court. That court's summary calls the Sun demo &quot;a public use&quot;, but the body of its opinion says only that it &quot;may constitute&quot; one, and its date of May 7, 1993 is a recital of the trial evidence, where Wei's email says &quot;by May 8&quot;.</li>
+    <li>The Tyler jury returned a general verdict, so nobody can say whether it relied on Viola, on another system or on obviousness, and calling the judge's order the nearest any court came to saying Wei was first is my own reading. Wired reported during the trial that the judge had ruled the May 12 code &quot;wasn't good enough&quot; and that the jury never saw a video of the demo, while the judge's order lists that snapshot among those in evidence; I could not reconcile the two. &quot;More than twenty&quot; companies sued in 2009 is my count of the twenty-three names in a footnote of that order, where Joe Mullin says twenty.</li>
+    <li>That the Federal Circuit affirmed in July 2013 without an opinion rests on press reports, chiefly Joe Mullin's for Ars Technica, which I read in a mailing-list repost; I did not open the court's own judgment. That Sun settled rests on Wired's list of the companies that did and on a press release from Eolas itself. The settlement figures for the Microsoft case are Mullin's, the terms were never published, and the $520,562,280 is from the appeals court's opinion, where news reports of the time give $521 million and, later, $565 million.</li>
+    <li>For the re-examination I read news reports and the W3C's filing, not the Patent Office's file, so I cannot say why the examiner confirmed the patent; The Register reports that two earlier stages had gone against it. Why the W3C's filing left Viola out is my guess. Microsoft dates the Internet Explorer change to April 2006 and Duckware to April 11, though Wikipedia says February; the wording of the on-screen message is Duckware's, and Microsoft's own paper on the workaround, which I could not open, I know only from Simon Willison's link and Duckware's description.</li>
+  </ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0429.html">Re: EOLAS ACQUIRES MILESTONE INTERNET SOFTWARE PATENT</a>, Pei Wei, www-talk, 1995 <a class="archived" href="https://web.archive.org/web/20251107062019/https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0429.html">(archived)</a></li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0431.html">Re: EOLAS ACQUIRES MILESTONE INTERNET SOFTWARE PATENT</a>, Mike Doyle, www-talk, 1995 <a class="archived" href="https://web.archive.org/web/20251115064733/https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0431.html">(archived)</a></li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0435.html">Re: EOLAS ACQUIRES MILLSTONE INTERNET SOFTWARE PATENT</a>, Mike Doyle, quoting Paul Burchard, www-talk, 1995 <a class="archived" href="https://web.archive.org/web/20260118235009/https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0435.html">(archived)</a></li>
+    <li><a href="https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0446.html">Re: EOLAS ACQUIRES MILESTONE INTERNET SOFTWARE PATENT</a>, Pei Wei's second reply, www-talk, 1995 <a class="archived" href="https://web.archive.org/web/20251115051421/https://lists.w3.org/Archives/Public/www-talk/1995JulAug/0446.html">(archived)</a></li>
+    <li><a href="https://www.w3.org/History/1995/WWW/Viola/">Status of ViolaWWW</a>, W3C history pages <a class="archived" href="https://web.archive.org/web/20240624175706/https://www.w3.org/History/1995/WWW/Viola/">(archived)</a></li>
+    <li><a href="https://www.w3.org/People/Berners-Lee/FAQ.html">Frequently asked questions</a>, Tim Berners-Lee <a class="archived" href="https://web.archive.org/web/20261024022514/https://www.w3.org/People/Berners-Lee/FAQ.html">(archived)</a></li>
+    <li><a href="https://lists.w3.org/Archives/Public/public-web-plugins/2003Oct/0000.html">Court Ruling: Prior Art of the Viola Browser</a>, Judge James B. Zagel's ruling on inequitable conduct in Eolas v. Microsoft, as posted to the W3C's public-web-plugins list, 2003 <a class="archived" href="https://web.archive.org/web/20250708022553/https://lists.w3.org/Archives/Public/public-web-plugins/2003Oct/0000.html">(archived)</a></li>
+    <li><a href="https://www.cnet.com/tech/tech-industry/will-browser-verdict-snare-others/">Will browser verdict snare others?</a>, Paul Festa, CNET, 2003</li>
+    <li><a href="https://www.cnet.com/tech/services-and-software/web-patent-critics-spotlight-old-technology/">Web patent critics spotlight old technology</a>, Paul Festa, CNET, 2003</li>
+    <li><a href="https://www.w3.org/2003/10/301-filing.html">Citation of Prior Art under 35 U.S.C. 301 in relation to U.S. Patent No. 5,838,906</a>, W3C, 2003 <a class="archived" href="https://web.archive.org/web/20250804231225/https://www.w3.org/2003/10/301-filing.html">(archived)</a></li>
+    <li><a href="https://ksi.cpsc.ucalgary.ca/archives/WWW-TALK/www-talk-1993q2.messages/467.html">HTML+ support for eqn &amp; Postscript</a>, Dave Raggett, www-talk, 1993 <a class="archived" href="https://web.archive.org/web/20260809044121/https://ksi.cpsc.ucalgary.ca/archives/WWW-TALK/www-talk-1993q2.messages/467.html">(archived)</a></li>
+    <li><a href="https://law.resource.org/pub/us/case/reporter/F3/399/399.F3d.1325.04-1234.html">Eolas Technologies Inc. v. Microsoft Corp., 399 F.3d 1325</a>, Court of Appeals for the Federal Circuit, 2005</li>
+    <li><a href="https://lists.w3.org/Archives/Public/public-web-plugins/2005Mar/0001.html">Appeals court revisits Eolas decision</a>, Paul Festa, CNET, as reposted to public-web-plugins, 2005 <a class="archived" href="https://web.archive.org/web/20170925033940/https://lists.w3.org/Archives/Public/public-web-plugins/2005Mar/0001.html">(archived)</a></li>
+    <li><a href="https://www.theregister.com/off-prem/2005/09/30/patent-office-upholds-eolas-browser-patent/772584">Patent Office upholds Eolas browser patent</a>, OUT-LAW.COM in The Register, 2005 <a class="archived" href="https://web.archive.org/web/20260506130556/https://www.theregister.com/off-prem/2005/09/30/patent-office-upholds-eolas-browser-patent/772584">(archived)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/previous-versions/bb969055(v=msdn.10)">Information for Developers about Internet Explorer</a>, Microsoft, updated 2008 <a class="archived" href="https://web.archive.org/web/20230806011200/https://learn.microsoft.com/en-us/previous-versions/bb969055(v=msdn.10)">(archived)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/archive/blogs/ie/ie-automatic-component-activation-changes-to-ie-activex-update">IE Automatic Component Activation (Changes to IE ActiveX Update)</a>, Pete LePage, IE blog, 2007 <a class="archived" href="https://web.archive.org/web/20240608210551/https://learn.microsoft.com/en-us/archive/blogs/ie/ie-automatic-component-activation-changes-to-ie-activex-update">(archived)</a></li>
+    <li><a href="https://simonwillison.net/2006/Mar/20/activating/">Activating ActiveX Controls</a>, Simon Willison, 2006 <a class="archived" href="https://web.archive.org/web/20260715100957/https://simonwillison.net/2006/Mar/20/activating/">(archived)</a></li>
+    <li><a href="https://www.duckware.com/eolas/index.html">A Simpler way to Activate ActiveX controls</a>, Duckware, 2006, since updated <a class="archived" href="https://web.archive.org/web/20260910010249/http://www.duckware.com/eolas/index.html">(archived)</a></li>
+    <li><a href="https://www.computerworld.com/article/1568093/microsoft-unveils-ie-minus-the-click-to-activate-nag.html">Microsoft unveils IE, minus the 'click to activate' nag</a>, Gregg Keizer, Computerworld, 2007</li>
+    <li><a href="https://www.wired.com/2012/02/tim-berners-lee-patent/">Tim Berners-Lee Takes the Stand to Keep the Web Free</a>, Joe Mullin, Wired, 2012 <a class="archived" href="https://web.archive.org/web/20250420192914/https://www.wired.com/2012/02/tim-berners-lee-patent/">(archived)</a></li>
+    <li><a href="https://www.wired.com/2012/02/texas-jury/">A Texas Jury Now Deliberating Who, if Anyone, Owns the Web</a>, Joe Mullin, Wired, 2012 <a class="archived" href="https://web.archive.org/web/20250420192859/https://www.wired.com/2012/02/texas-jury/">(archived)</a></li>
+    <li><a href="https://www.wired.com/2012/02/interactive-web-patent/">Texas Jury Strikes Down Patent Troll's Claim to Own the Interactive Web</a>, Joe Mullin, Wired, 2012 <a class="archived" href="https://web.archive.org/web/20261120113758/https://www.wired.com/2012/02/interactive-web-patent/">(archived)</a></li>
+    <li><a href="https://cases.justia.com/federal/district-courts/texas/txedce/6:2009cv00446/118976/1414/0.pdf">Eolas Technologies Inc. v. Adobe Systems Inc. et al., memorandum opinion and order, docket 1414</a>, Judge Leonard Davis, Eastern District of Texas, 2012 <a class="archived" href="https://web.archive.org/web/20240511203806/https://cases.justia.com/federal/district-courts/texas/txedce/6:2009cv00446/118976/1414/0.pdf">(archived)</a></li>
+    <li><a href="https://attrition.org/pipermail/infowarrior/2013-July/010311.html">The Web's longest nightmare ends: Eolas patents are dead on appeal</a>, Joe Mullin, Ars Technica, as reposted to the Infowarrior list, 2013 <a class="archived" href="https://web.archive.org/web/20240416065640/https://attrition.org/pipermail/infowarrior/2013-July/010311.html">(archived)</a></li>
+    <li><a href="https://www.theregister.com/offbeat/2013/07/23/troll-loses-we-own-the-web-patent-appeal/859143">Troll loses 'we own the Web' patent appeal</a>, Richard Chirgwin, The Register, 2013 <a class="archived" href="https://web.archive.org/web/20260507041538/https://www.theregister.com/offbeat/2013/07/23/troll-loses-we-own-the-web-patent-appeal/859143">(archived)</a></li>
+  </ul>
+</section>
+
+      <p class="mistake">Spot a mistake? <a href="https://github.com/derek/nostalgiajs/issues/new?title=Correction%3A+The+Eolas+patent%3A+the+demo+that+took+two+trials+to+count&amp;body=Essay%3A+https%3A%2F%2Fderek.io%2Fnostalgiajs%2Fessays%2Feolas%2F%0A%0AWhat+is+wrong%3A%0A%0AWhat+it+should+say%2C+with+a+source+if+you+have+one%3A%0A">Open an issue</a> and it will be checked and corrected.<br>
+      <a href="https://github.com/derek/nostalgiajs/blob/main/content/eolas.html">View source</a> · <a href="https://github.com/derek/nostalgiajs/commits/main/content/eolas.html">Edit history</a></p>
+    </article>
+
+    <nav class="related" aria-labelledby="related-h">
+      <h2 id="related-h">Related essays</h2>
+      <ul>
+        <li><a href="../img-tag/">IMG: the tag that shipped mid-argument</a> <span>Browsers and the platform · 1993 to today</span></li>
+        <li><a href="../cookies/">Cookies: the standard said off, the browsers said on</a> <span>Browsers and the platform · 1994 to today</span></li>
+        <li><a href="../opera-bork/">The Bork edition: Opera, MSN and a browser called Oprah</a> <span>Browsers and the platform · 2001 to 2004</span></li>
+      </ul>
+      <p><a href="../../">All essays</a></p>
+    </nav>
+  </main>
+
+  <footer>
+    <p class="buttons">
+      <a href="../../"><img src="../../buttons/nostalgiajs.png" width="88" height="31" alt="Nostalgia.js"></a>
+      <img src="../../buttons/any-browser.png" width="88" height="31" alt="Best viewed with any browser">
+      <img src="../../buttons/notepad.png" width="88" height="31" alt="Made with Notepad">
+    </p>
+    <p>Nostalgia.js · Essays on the Early Web · <a href="../../about/">How these essays are made</a></p>
+  </footer>
+</div>
+</body>
+</html>
