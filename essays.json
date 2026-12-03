@@ -898,6 +898,30 @@
         "For the re-examination I read news reports and the W3C's filing, not the Patent Office's file, so I cannot say why the examiner confirmed the patent; The Register reports that two earlier stages had gone against it. Why the W3C's filing left Viola out is my guess. Microsoft dates the Internet Explorer change to April 2006 and Duckware to April 11, though Wikipedia says February; the wording of the on-screen message is Duckware's, and Microsoft's own paper on the workaround, which I could not open, I know only from Simon Willison's link and Duckware's description."
       ],
       "published": "2026-12-02T22:17:09Z"
+    },
+    {
+      "slug": "json",
+      "title": "JSON: the data format a browser would run",
+      "description": "In April 2001 Douglas Crockford and Chip Morningstar sent data to a browser as a script and let the browser run it; eval and the script tag then carried JSON across the web while Crockford called the script tag unsafe, and it was 2009 before one browser shipped both a parser that only parses and a cross-domain request that only fetches.",
+      "topic": "language",
+      "era": [
+        2001,
+        2009
+      ],
+      "related": [
+        "xmlhttprequest",
+        "jslint",
+        "yui"
+      ],
+      "unverified": [
+        "Everything about 2001 and 2002 comes from the two founders' later accounts: Crockford's 2006 talk, a 2008 note, undated slides, a biography page and a podcast interview, and Morningstar's 2019 oral history. I found no document from State Software itself, and \"the very first\" is the slide's claim, not one I can test. The bankruptcy date of March 5, 2001 is Morningstar's recollection alone, and a search for a second source found none. The essay credits nobody with the name: Morningstar's oral history says \"I named it\", and Crockford's accounts say \"we\" or \"I\".",
+        "I read the slides of \"The JSON Saga\" as text taken from a copy on SlideShare, which has no line breaks, so the layout of the opening snippet follows the way Two-Bit History prints the message, with the slide's own characters (Two-Bit History has 'fudco' where the slide has 'fudco.com'). The 1999 standard's grammar makes the bare key do a syntax error, but no source I opened says what a browser of 2001 did with the message; Two-Bit History says it \"ran afoul of the JavaScript interpreter\" and cites nothing for that. In the podcast transcript the reply that the format was already a standard is introduced with \"they said\", which I have taken to be State's side of the conversation.",
+        "I could not open Yahoo's own announcement of December 2005, which now redirects elsewhere, or its developer page, so the launch, the callback parameter and Crockford's talk the day before rest on Simon Willison's posts. Whether Yahoo accepted only a function name there I do not know, no source says what Crockford thought of the parameter at the time, and that callback became the form of JSONP most developers picture is my own guess. Wikipedia's history of JSONP mentions an earlier suggestion, by George Jempty in July 2005, to prepend a variable assignment to JSON; I did not open the posts it cites.",
+        "The Fortify paper I read in a reposted copy with its links stripped, which is why it is named and not linked. It gives no date for Jeremiah Grossman's Gmail demonstration, and the only source I have that dates it is a line on a conference slide, so the essay gives none. My one-line description of Mozilla's fix comes from the titles of the patches and the comments on the bug, not from the patch.",
+        "The JSONRequest page is dated April 17, 2006, but the fact check found Crockford posting the proposal to the WHATWG mailing list on March 17, so the essay says spring. That no browser shipped JSONRequest is an absence in my search, not a finding; a 2008 list post by Crockford mentions a Firefox implementation hosted at Stanford, which looks like a prototype. That CORS did the job JSONRequest proposed is my reading, and no source I have says when sites stopped using eval or the script tag for JSON.",
+        "Of json2.js I could open only the copy dated 2023, so I cannot say when the file first appeared or when its regular expressions were written. Ecma's page says the fourth edition of ECMAScript does not exist but not why, and the September 2008 date of the IE8 post is from the page's metadata."
+      ],
+      "published": "2026-12-03T22:13:05Z"
     }
   ]
 }

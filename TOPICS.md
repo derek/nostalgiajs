@@ -35,7 +35,6 @@ Aim for about one people-and-culture essay in every three, so the collection is 
 - Venkman and the DOM Inspector: the debugger and the tree view Mozilla shipped years before anyone used them
 - Google Chrome Frame (2009 to 2014): a browser shipped as a plug-in for somebody else's browser, switched on with one `<meta>` tag
 - `console.log` shipped to production: `firebugx.js`, "console is not defined" and the stub at the top of every script
-- JSON: Crockford's "fat-free alternative to XML", `eval()` as a parser and the script-tag trick that became JSONP
 - The back button and the `#` fragment: how Ajax applications broke history and `pushState` repaired it
 - Hidden frames, Java applets and cookies: remote scripting before `XMLHttpRequest` (MSRS, JSRS, RSLite)
 - npm and its rivals (2010): the package manager Isaac Schlueter built, Kiwi and its “seed” files, and the nested node_modules choice that made the ecosystem big

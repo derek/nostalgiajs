@@ -6,7 +6,138 @@
   <atom:link href="https://derek.io/nostalgiajs/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Essays on the Early Web</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 22:17:09 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 22:13:05 GMT</lastBuildDate>
+  <item>
+    <title>JSON: the data format a browser would run</title>
+    <link>https://derek.io/nostalgiajs/essays/json/</link>
+    <guid isPermaLink="true">https://derek.io/nostalgiajs/essays/json/</guid>
+    <pubDate>Thu, 03 Dec 2026 22:13:05 GMT</pubDate>
+    <description>In April 2001 Douglas Crockford and Chip Morningstar sent data to a browser as a script and let the browser run it; eval and the script tag then carried JSON across the web while Crockford called the script tag unsafe, and it was 2009 before one browser shipped both a parser that only parses and a cross-domain request that only fetches.</description>
+    <content:encoded><![CDATA[<p class="lede">Douglas Crockford has a slide headed "The Very First JSON Message", dated April 2001, and the message on it is a small web page carrying a script for the browser to run.</p>
+
+<pre tabindex="0"><code>&lt;html&gt;&lt;head&gt;&lt;script&gt;
+document.domain = 'fudco.com';
+parent.session.receive(
+  {to:"session", do:"test",
+   text:"Hello world"}
+);
+&lt;/script&gt;&lt;/head&gt;&lt;/html&gt;</code></pre>
+
+<p>Only the part between the braces looks like JSON. The rest is an HTML document, which a server sent into a frame belonging to a page already open in the browser. The browser ran the script, as browsers do, and the object arrived at a function in the parent frame as a finished value, without anyone having written a parser. The slide is from Crockford's talk <a href="https://www.slideshare.net/slideshow/jsonsaga/1966097">"The JSON Saga"</a>.</p>
+
+<p>Two things about that message were borrowed from the browser. The data was read by being executed, and it reached the page because the <code>document.domain</code> line relaxed the rule about which frames may touch each other, a pattern Crockford <a href="https://www.json.org/fatfree.html">later described</a> as "partial circumvention of the same origin policy". For most of the next eight years browsers offered nothing built for either job. By 2005 the way around the same-origin rule was a <code>&lt;script&gt;</code> tag, and in 2006 Crockford twice wrote that it was unsafe, while Yahoo, where Crockford then worked, served its public APIs through one.</p>
+
+<h2>State Software's first message</h2>
+
+<p>On March 5, 2001, by the account in <a href="https://archive.computerhistory.org/resources/access/text/2019/03/102740486-05-01-acc.pdf">Chip Morningstar's oral history</a> at the Computer History Museum, a company called Communities.com filed for Chapter 7 bankruptcy. Crockford had been one of its founders, and Morningstar had built a server there for live multi-user applications. Morningstar wrote the server again from scratch in Java, and the two formed State Software to sell it. The name was a position: against the doctrine of the stateless server, theirs kept its sessions in memory. Its clients were web browsers running JavaScript.</p>
+
+<p>The message on the slide is dated the month after the bankruptcy. A server holding a conversation with a browser needs a message format, and the customers State was courting wanted XML. Crockford's idea, as told to the <a href="https://corecursive.com/json-vs-xml-douglas-crockford/">CoRecursive podcast</a>, was to send the data as JavaScript and let the browser do the work: "that'd be a whole lot faster than writing my own parser, particularly if the parser had to be for XML, because that's heavy and stupid."</p>
+
+<p>Crockford doesn't claim the idea. A <a href="https://nofluffjuststuff.com/blog/douglas_crockford/2008/01/the_discovery_of_json">short note on the question</a>, from January 2008, begins "I do not claim to have invented JSON. I claim only that I discovered it." It says other developers were using the technique in 2000. What State Software added was a name and a grammar.</p>
+
+<h2>A one-page standard</h2>
+
+<p>State was offering its server, and this format with it, to customers who expected XML. By Crockford's account some had just committed their companies to XML, and the more open ones would take only a standard. Told that the format was a subset of the ECMAScript standard, they didn't accept that as a standard either, so Crockford set out to make one.</p>
+
+<p>That took a name, JavaScript Object Notation, and a web page. In 2002 Crockford found json.org among the domains a failing web host was selling off and put up a single page: the grammar given three ways, and a reference implementation in Java. Morningstar says what the page was for: "we would just point at that and pretend that it was a standard, and after a year or so of this it was a standard".</p>
+
+<p>Writing the grammar down is where JSON first parted from JavaScript. In the third edition of ECMAScript, the JavaScript of 2001, a reserved word couldn't stand as a bare property name, and <code>do</code> is one. By that grammar the message of April 2001 is a syntax error. Nothing in the talk says what the browser made of it, only what Crockford decided. A format that allowed bare keys would have had to carry the language's list of reserved words, and one slide gives the ruling: "I did not want to put the list of reserved words in the JSON spec, so... All keys must be quoted". The rule made the first JSON message invalid.</p>
+
+<p>State Software lasted, by Crockford's <a href="https://www.crockford.com/about.html">biography</a>, from 2001 to 2002. Crockford's name for the page it left behind is "A message format in a bottle."</p>
+
+<h2>JSON with Padding</h2>
+
+<p>The bottle washed up in 2005, the year <a href="https://derek.io/nostalgiajs/essays/xmlhttprequest/">Ajax got its name</a>. It was also the year <a href="https://derek.io/nostalgiajs/essays/jslint/">Crockford</a> joined <a href="https://derek.io/nostalgiajs/essays/yui/">Yahoo</a>. With <code>XMLHttpRequest</code> the frame was no longer needed. The response arrived as text, and one line, as the text of Crockford's <a href="https://www.json.org/fatfree.html">2006 talk on JSON</a> gives it, turned it into an object:</p>
+
+<pre tabindex="0"><code>responseData = eval('(' + responseText + ')');</code></pre>
+
+<p><code>XMLHttpRequest</code> would talk only to the server the page had come from. A <code>&lt;script&gt;</code> tag would fetch from anywhere, and some sites had noticed. The site del.icio.us already offered its JSON feeds in a second form meant for a script tag, as an assignment to a variable named <code>Delicious.posts</code>.</p>
+
+<p>On December 5, 2005, Bob Ippolito proposed making a convention of this, in a post titled <a href="https://bob.ippoli.to/archives/2005/12/05/remote-json-jsonp/">"Remote JSON - JSONP"</a>. The post lists three ways around the same-origin rule and a drawback for each: a proxy on your own server, Flash, and the script tag, which had no standard method and could, Ippolito allows, be considered a security risk. The proposal was to standardise the third, as JSON with Padding. The padding is text the caller chooses and sends in a query argument named <code>jsonp</code>; the server puts it in front of the JSON and wraps the JSON in parentheses.</p>
+
+<pre tabindex="0"><code>url += "?jsonp=" + encodeURIComponent("delicious_callbacks[" + uid + "]");</code></pre>
+
+<p>The response to that request would begin <code>delicious_callbacks[12345]([{</code>, a function call with the data as its argument. What travels in the argument is arbitrary text, not a function's name, and Ippolito's first example sends a whole <code>if</code> statement and half an assignment. The caller writes the start of a program and a stranger's server finishes it. The sample code marks the place where the script tag goes with the comment <code>// add the script tag to the document, cross fingers</code>, and the post's last paragraph says what the fingers are for: "Your page is still toast if the remote host decides to inject malicious code instead of JSON data."</p>
+
+<p>Eleven days later the technique had a very large user. On December 16 Simon Willison <a href="https://simonwillison.net/2005/Dec/16/json/">wrote</a> that nearly all of Yahoo's web service APIs could now answer in JSON. You added <code>&amp;output=json&amp;callback=myFunction</code> to a request and received <code>myFunction({ JSON data here });</code>. Willison called it a "Really Big Deal", because Yahoo's data was now open to JavaScript on any page on the web. Yahoo's argument, in Willison's example, carried a function name, and it was called <code>callback</code>. That is the JSONP I'd guess most developers picture: Ippolito's name on Yahoo's parameter.</p>
+
+<p>Crockford had given a talk about JSON the day before, by the same post, and none of my sources says what Crockford made of the <code>callback</code> argument that December. What Crockford told CoRecursive is that Yahoo's programmers had wanted to use JSON and took Crockford's arrival as permission, and that other companies then took Yahoo's use as theirs. State's customers had asked for a standard. What the format got in 2005 was Yahoo.</p>
+
+<h2>Crockford against the script tag</h2>
+
+<p>In the spring of 2006 Crockford published a proposal called <a href="https://json.org/JSONRequest.html">JSONRequest</a>. Its motivation section describes the script-tag technique: "Surprisingly, the Same Origin Policy does not apply to scripts." A script from another server, it goes on, runs with the authority of the page that loaded it and can steal cookies or call the page's own server. Crockford wanted a new object built into the browser, one that could reach any server, would accept nothing but JSON and would send no cookies.</p>
+
+<p>JSON got an RFC that July, <a href="https://www.rfc-editor.org/rfc/rfc4627.txt">number 4627</a>, with Crockford as its author. The RFC says at the top that it "does not specify an Internet standard of any kind". What it does is register the media type <code>application/json</code>, and its security considerations contain something I didn't expect in the definition of a data format, a recipe for making the format safe to execute:</p>
+
+<pre tabindex="0"><code>var my_JSON_object = !(/[^,:{}\[\]0-9.\-+Eaeflnr-u \n\r\t]/.test(
+       text.replace(/"(\\.|[^"\\])*"/g, ''))) &amp;&amp;
+   eval('(' + text + ')');</code></pre>
+
+<p>The inner <code>replace</code> deletes every string. The test then looks through what remains for any character that couldn't belong to a JSON token, which leaves punctuation, digits, white space and the letters that spell <code>true</code>, <code>false</code>, <code>null</code> and an exponent. Parentheses and the equals sign aren't among them, so nothing in the text can call or assign by the time it is handed to <code>eval</code>.</p>
+
+<p>The verdict on the script tag came that December, at an XML conference in Boston, in a talk titled "JSON: The Fat-Free Alternative to XML". The text is relaxed about <code>eval</code> on responses from your own server. Then it reaches the dynamic script tag hack, which it calls popular:</p>
+
+<blockquote>
+<p>There is no opportunity to inspect the response before it is evaluated, so there is no defense against a malevolent server sending a dangerous script instead of JSON text. The dynamic script tag hack is insecure. It should not be used.</p>
+</blockquote>
+
+<p>The next sentence tells the audience to ask their browser maker for JSONRequest.</p>
+
+<h2>Why eval and JSONP spread</h2>
+
+<p>The careful versions didn't exist. JSONRequest needed every browser maker to build it, and the safer <code>parseJSON</code> method that Crockford's talk promised was to come with the fourth edition of ECMAScript, an edition <a href="https://ecma-international.org/publications-and-standards/standards/ecma-262/">Ecma's list</a> now shows was never published. A script tag worked that afternoon in the browsers people already had, and Ippolito's post says what the same-origin rule was doing to anyone combining two sites' data: it made "distributed (service oriented, mash-up, whatever it's called this week) web development suck".</p>
+
+<p>And <code>eval</code> was fast. It was the browser's compiler, and a parser written in JavaScript couldn't keep up with it. Crockford's library for parsing JSON more safely, <code>json2.js</code>, called <code>eval</code> too, behind a longer version of the RFC's gate. <a href="https://learn.microsoft.com/en-us/archive/blogs/ie/native-json-in-ie8">Microsoft's JScript team</a> noted in 2008 that the library checked its input with a regular expression and then used <code>eval</code>, the faster way to parse.</p>
+
+<h2>JavaScript Hijacking</h2>
+
+<p>Crockford and Ippolito had both warned about a hostile server. The attack that got a name in 2007 ran the other way, from a hostile page against an honest server. If a site sends a signed-in user's private data as JSON, any page on the web can request the same address with a script tag, and the browser attaches the user's cookies. What comes back is an array literal, and an array literal is a complete JavaScript program, so it runs. The hostile page has only to define its own <code>Array</code> first, and its function is called with the array that is about to be filled. On March 12, 2007, three researchers at Fortify Software published a paper, "JavaScript Hijacking", which named the attack, credited Jeremiah Grossman with demonstrating it against the contact list in Gmail, and examined twelve Ajax frameworks for a defence. Only DWR 2.0 had one, and DWR 2.0 hadn't been released.</p>
+
+<p>For an API with a callback argument the paper didn't need the constructor trick, since the attacker simply supplies the function, and its judgment on such APIs is blunt: "An application can be mashup-friendly or it can be secure, but it cannot be both."</p>
+
+<p>A month later Jesse Ruderman filed <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=376957">bug 376957</a> against Mozilla's JavaScript engine, asking the browser to close the leak itself. Ruderman wrote "I don't think web developers think about JSON literals as being JavaScript", and in 2001 being JavaScript had been the whole of the design.</p>
+
+<p>Google's repair for Gmail, the Fortify paper says, was to start each response with <code>while(1);</code>, which turned the data into a program that never finishes. A page on the same site could fetch the text with <code>XMLHttpRequest</code> and cut the prefix off before evaluating it, as the paper's sample client does; a script tag on somebody else's page could only run it and hang. Mozilla closed Ruderman's bug in February 2008, after patches from Jeff Walden that stopped a page from rebinding <code>Array</code> and <code>Object</code>.</p>
+
+<h2>JSON.parse and CORS</h2>
+
+<p>Parsing moved into the browser, under the names <code>json2.js</code> had chosen. Microsoft's JScript team <a href="https://learn.microsoft.com/en-us/archive/blogs/ie/native-json-in-ie8">announced in September 2008</a> that the second beta of Internet Explorer 8 had a built-in <code>JSON</code> object with <code>parse</code> and <code>stringify</code>, following a draft of the next ECMAScript that had adopted the interface of <code>json2.js</code>. The parser, the post says, isn't built on <code>eval</code>. Mozilla <a href="https://hacks.mozilla.org/2009/06/security-performance-native-json/">announced the same</a> for Firefox 3.5 in June 2009, and the fifth edition of ECMAScript made the object part of the language at the end of that year.</p>
+
+<p>Cross-domain requests moved to an HTTP header. Three weeks after its piece on native JSON, the Mozilla Hacks blog <a href="https://hacks.mozilla.org/2009/07/cross-site-xmlhttprequest-with-cors/">described</a> Firefox 3.5 and Safari 4 letting <code>XMLHttpRequest</code> call other domains under a specification named Cross-Origin Resource Sharing, with IE8 doing part of the same through an object called <code>XDomainRequest</code>. The other server opts in with an <code>Access-Control-Allow-Origin</code> header, the response comes back as text, and nothing the remote host sends is executed. That is the service JSONRequest asked for in 2006, though not the interface, and I have found no browser that shipped JSONRequest itself. For a page running in Firefox 3.5, both borrowed parts became unnecessary in a single release.</p>
+
+<p><code>json2.js</code> is still published, and on a current browser it does nothing. The <a href="https://raw.githubusercontent.com/douglascrockford/JSON-js/master/json2.js">copy in Crockford's repository</a>, dated 2023-05-10, says so in its header: "This file does nothing on ES5 systems." Further down, behind a check for whether <code>JSON.parse</code> already exists, the regular expressions and the <code>eval</code> are all still there. The header's other instruction, in capitals, is to use your own copy, because loading code from servers you don't control is "EXTREMELY UNWISE". That is also the case against JSONP.</p>
+
+<h2>The takeaway</h2>
+
+<p>JSON spread because it was JavaScript, and it became safe to the degree that it stopped being JavaScript. In 2001 the format cost nothing to adopt, since every browser already held a parser for it and, in the script tag, a way to fetch it from anywhere. Both were ways of running somebody else's program. The author of JSON's grammar and the author of JSONP's name each wrote down at the time that a hostile server could abuse that, and the attack that came in 2007 arrived from the side neither warning covered, a hostile page reading a signed-in user's data. For some three years after Yahoo's launch browsers had nothing else built in, and I can't say when sites stopped using <code>eval</code> and the script tag, only when they no longer had to. I'd argue the order couldn't have been reversed: nobody builds <code>JSON.parse</code> into a browser for a format without users, and JSON got its users through <code>eval</code>.</p>
+
+<p>Hand the object on Crockford's slide, <code>{to:"session", do:"test", text:"Hello world"}</code>, to <code>JSON.parse</code> and it throws a <code>SyntaxError</code> at the first key, and the regular expression in the RFC turns the same text away. The message of April 2001 was written to be run. What Crockford spent the following years specifying, and what every browser now ships, is a reader that refuses it.</p>
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources and further reading</h2>
+  <ul>
+    <li><a href="https://www.slideshare.net/slideshow/jsonsaga/1966097">The JSON Saga</a>, Douglas Crockford, slides, an undated copy on SlideShare</li>
+    <li><a href="https://www.json.org/fatfree.html">JSON: The Fat-Free Alternative to XML</a>, Douglas Crockford, presented at XML 2006, 2006 <a class="archived" href="https://web.archive.org/web/20261104215020/http://www.json.org/fatfree.html">(archived)</a></li>
+    <li><a href="https://nofluffjuststuff.com/blog/douglas_crockford/2008/01/the_discovery_of_json">The Discovery of JSON</a>, Douglas Crockford, 2008</li>
+    <li><a href="https://www.crockford.com/about.html">About Douglas Crockford</a>, Douglas Crockford <a class="archived" href="https://web.archive.org/web/20261007125652/https://crockford.com/about.html">(archived)</a></li>
+    <li><a href="https://archive.computerhistory.org/resources/access/text/2019/03/102740486-05-01-acc.pdf">Oral history of Chip Morningstar, transcript</a>, interviewed by Chris Garcia, Computer History Museum, 2019</li>
+    <li><a href="https://corecursive.com/json-vs-xml-douglas-crockford/">JSON vs XML, with Douglas Crockford</a>, Adam Gordon Bell, CoRecursive podcast, episode 87</li>
+    <li><a href="https://bob.ippoli.to/archives/2005/12/05/remote-json-jsonp/">Remote JSON - JSONP</a>, Bob Ippolito, 2005</li>
+    <li><a href="https://simonwillison.net/2005/Dec/16/json/">JSON and Yahoo!'s JavaScript APIs</a>, Simon Willison, 2005</li>
+    <li><a href="https://json.org/JSONRequest.html">JSONRequest</a>, Douglas Crockford, 2006, updated 2012</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc4627.txt">RFC 4627: The application/json Media Type for JavaScript Object Notation (JSON)</a>, Douglas Crockford, 2006</li>
+    <li>JavaScript Hijacking, Brian Chess, Yekaterina Tsipenyuk O'Neil and Jacob West, Fortify Software, 2007, read in a reposted copy and not linked; the source for Jeremiah Grossman's Gmail demonstration and Google's fix</li>
+    <li><a href="https://www.schneier.com/blog/archives/2007/04/javascript_hija_1.html">JavaScript Hijacking</a>, Bruce Schneier, 2007, which links the Fortify paper</li>
+    <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=376957">Bug 376957: Prevent data leaks from cross-site JSON loads (JavaScript literals)</a>, Jesse Ruderman, Mozilla Bugzilla, 2007</li>
+    <li><a href="https://learn.microsoft.com/en-us/archive/blogs/ie/native-json-in-ie8">Native JSON in IE8</a>, Corneliu Barsan, IEBlog, 2008</li>
+    <li><a href="https://hacks.mozilla.org/2009/06/security-performance-native-json/">better security and performance with native JSON</a>, Arun Ranganathan, Mozilla Hacks, 2009</li>
+    <li><a href="https://hacks.mozilla.org/2009/07/cross-site-xmlhttprequest-with-cors/">cross-site xmlhttprequest with CORS</a>, Arun Ranganathan, Mozilla Hacks, 2009</li>
+    <li><a href="https://raw.githubusercontent.com/douglascrockford/JSON-js/master/json2.js">json2.js</a>, Douglas Crockford, the copy dated 2023-05-10 <a class="archived" href="https://web.archive.org/web/20261024085744/https://raw.githubusercontent.com/douglascrockford/JSON-js/master/json2.js">(archived)</a></li>
+    <li><a href="https://ecma-international.org/publications-and-standards/standards/ecma-262/">ECMA-262, with its list of editions and the third edition of 1999</a>, Ecma International <a class="archived" href="https://web.archive.org/web/20261107055607/https://ecma-international.org/publications-and-standards/standards/ecma-262/">(archived)</a></li>
+    <li><a href="https://twobithistory.org/2017/09/21/the-rise-and-rise-of-json.html">The Rise and Rise of JSON</a>, Two-Bit History, 2017</li>
+  </ul>
+</section>]]></content:encoded>
+  </item>
   <item>
     <title>The Eolas patent: the demo that took two trials to count</title>
     <link>https://derek.io/nostalgiajs/essays/eolas/</link>
@@ -4187,156 +4318,6 @@ $(document).keydown(function(e) {
     <li><a href="https://chromewebstore.google.com/detail/cornify-unicorn-and-rainb/ghdnfbmfflgelndafnlgabneckbmfpla">Cornify - Unicorn and rainbow happiness!!!</a>, Chrome Web Store <a class="archived" href="https://web.archive.org/web/20261105121727/https://chromewebstore.google.com/detail/cornify-unicorn-and-rainb/ghdnfbmfflgelndafnlgabneckbmfpla">(archived)</a></li>
     <li><a href="http://kathack.com/">Katamari Hack</a>, Alex Leone, David Nufer and David Truong, 2011 <a class="archived" href="https://web.archive.org/web/20261003054344/http://kathack.com/">(archived)</a></li>
     <li><a href="https://www.theregister.com/offbeat/2010/06/15/newsweek-zombies-rise-from-grave-invade-us/1406321">Newsweek: 'Zombies rise from grave, invade US'</a>, Cade Metz, The Register, 2010 <a class="archived" href="https://web.archive.org/web/20260508074424/https://www.theregister.com/offbeat/2010/06/15/newsweek-zombies-rise-from-grave-invade-us/1406321">(archived)</a></li>
-  </ul>
-</section>]]></content:encoded>
-  </item>
-  <item>
-    <title>The blogs and the feed reader: an industry run by correspondence</title>
-    <link>https://derek.io/nostalgiajs/essays/feed-reader/</link>
-    <guid isPermaLink="true">https://derek.io/nostalgiajs/essays/feed-reader/</guid>
-    <pubDate>Thu, 12 Nov 2026 21:28:30 GMT</pubDate>
-    <description>From about 2004 to 2013, front-end development argued, reviewed and patched itself across a few personal websites, and Google Reader delivered the whole exchange until Google switched it off.</description>
-    <content:encoded><![CDATA[<p class="lede">For about nine years the working knowledge of front-end development lived on a few dozen personal websites, and one tag in the <code>&lt;head&gt;</code> was how it reached you.</p>
-
-<pre tabindex="0"><code>&lt;link rel="alternate"
-  type="application/rss+xml"
-  href="rss-feed"&gt;</code></pre>
-
-<p>That is the example from the RSS Advisory Board's <a href="https://www.rssboard.org/rss-autodiscovery">autodiscovery specification</a>, wrapped onto three lines. It tells a browser or a feed reader that this page has a machine-readable twin. You never typed it. Your publishing software wrote it, and you saw only its effect: a small orange square that lit up in the address bar.</p>
-
-<p>The tag did a job that sounds minor. It let developers subscribe to each other. Between roughly 2004 and 2013, that turned out to be how the field decided what good JavaScript looked like. In 2004 there was no Stack Overflow and no GitHub, and the nearest thing to cross-browser documentation was one person's website. There were people with a domain, a comment form and a feed, and there was the program you read them in.</p>
-
-<h2>Before: bookmarks and reload</h2>
-
-<p>Following a website in 2001 meant visiting it. You kept a folder of bookmarks, opened each one and looked for anything new. A site that updated twice a year cost you the same daily visit as one that updated twice a day, so in practice you stopped visiting the slow ones, and the slow ones were often the best.</p>
-
-<p>The fix had existed since the 1990s. Netscape shipped the first version of RSS in March 1999 for its My Netscape portal, according to <a href="https://en.wikipedia.org/wiki/RSS">Wikipedia's history of the format</a>. Netscape then dropped out, and two camps carried the format forward without it. One produced RSS 1.0. The other was Dave Winer, whose RSS 2.0 arrived in 2002 and is the version <a href="https://www.rssboard.org/rss-specification">still published</a> as the specification. A third group, tired of both, started over in 2003 with a format called Atom, which became an IETF proposed standard in 2005.</p>
-
-<p>So by the middle of the decade there were at least three incompatible ways to say "here are my ten newest entries." When David Pierce of The Verge <a href="https://www.theverge.com/23778253/google-reader-death-2013-rss-social">asked Chris Wetherell</a> how Google Reader began, Wetherell's answer was: "a raging battle between feed formats." The formats never merged. The readers simply learned to parse all of them, which is the web's usual way of settling a standards war.</p>
-
-<p>The readers came in two kinds: programs you installed, like NetNewsWire, and websites you logged in to. The best known of the early websites was Bloglines, which <a href="https://en.wikipedia.org/wiki/Bloglines">launched in 2003</a> and was sold to the company behind Ask.com in February 2005. The browsers followed. In December 2005 the Internet Explorer and Outlook teams announced they would use the orange icon that a Mozilla designer, Stephen Horlander, had drawn for Firefox, a rare case of Microsoft adopting a competitor's picture on purpose. That detail is in <a href="https://en.wikipedia.org/wiki/Web_feed">Wikipedia's article on web feeds</a>. By the time the autodiscovery spec was written down in November 2006, it could say that Firefox 2.0 and Internet Explorer 7.0 both lit the icon when they found the tag.</p>
-
-<h2>QuirksMode: a one-person lab</h2>
-
-<p>The feed was only plumbing. What flowed through it was mostly written by people nobody had hired to write it.</p>
-
-<p>Take Peter-Paul Koch, a freelancer in Amsterdam who signed as ppk. Koch tested what every browser actually did with every DOM method and CSS property, and published the results as tables. Koch's own <a href="https://www.quirksmode.org/about/">About page</a> describes the site this way: "This site QuirksMode.org used to be MDN and caniuse rolled into one, and I maintained it by myself, mostly unpaid, from 1999 to around 2014." The same page says that from Safari's release in 2003 until the iPhone in 2007, Apple pointed to QuirksMode for the documentation of JavaScript in "Safari and other browsers." A browser vendor's JavaScript documentation was, by this account, a link to one person's website.</p>
-
-<p>The tables were the reference. The argument happened in articles and on blogs, Koch's own among them: <a href="https://www.quirksmode.org/blog/">QuirksBlog</a>, whose monthly archives begin in July 2004. That month Koch opened <a href="https://www.quirksmode.org/blog/archives/2004/07/index.html">an entry</a> with the sentence "The new buzz word is definitely 'Web Applications'" and complained that nobody had bothered to define the term. Seven months later Jesse James Garrett's essay of February 18, 2005 (<a href="https://designftw.mit.edu/lectures/apis/ajax_adaptive_path.pdf">a copy survives</a> on an MIT course site) gave the thing a four-letter name. I mention the dates because they show the order of events in this period: the people with blogs were arguing about a technique before it had a name, a book or a conference.</p>
-
-<h2>A conversation in function form</h2>
-
-<p>Here is what that argument looked like when it worked. In 2004 Koch argued in an article that inline event handlers such as <code>onclick=""</code> did not belong in HTML files. On May 26, Simon Willison answered on a personal weblog, in an entry called <a href="https://simonwillison.net/2004/May/26/addLoadEvent/">"Executing JavaScript on page load"</a>. It quotes Koch, links to QuirksMode, credits a function by a third blogger, Scott Andrew, points out that the function "fails silently in IE5/Mac," and then says: "Anyway, I believe I've found a solution. Check this out:"</p>
-
-<pre tabindex="0"><code>function addLoadEvent(func) {
-  var oldonload = window.onload;
-  if (typeof window.onload != 'function') {
-    window.onload = func;
-  } else {
-    window.onload = function() {
-      if (oldonload) {
-        oldonload();
-      }
-      func();
-    }
-  }
-}</code></pre>
-
-<p>You probably pasted this. It solves a problem that sounds too small to need solving: two scripts on one page both want to run at load, and <code>window.onload</code> holds only one function, so the second script silently evicts the first. The closure keeps the old handler alive and calls it before the new one.</p>
-
-<p>Now look at the listing as a piece of publishing. It names its browser test matrix in prose. It asks for bug reports. And at the bottom of the page is a note dated May 28, 2006: a reader named Billy Pan had found that the code threw a runtime error in IE 7, his fix was the <code>if (oldonload)</code> line, and Willison had "rolled this fix in to the code shown above." A bug report came in, a patch was accepted and the release was updated, two years after publication, on a personal weblog. This is a pull request, carried out with the tools available.</p>
-
-<p>The next year the same circle made the process explicit. In August 2005 Koch published an entry titled "addEvent() considered harmful," and on September 8 he <a href="https://www.quirksmode.org/blog/archives/2005/09/addevent_recodi.html">opened a contest</a> to rewrite the function. Entries were submitted as comments. The judges were Koch, Scott Andrew LePera and Dean Edwards. The prize, in the entry's words, "will consist of eternal and undying fame." On October 18 they <a href="https://www.quirksmode.org/blog/archives/2005/10/_and_the_winner_1.html">named the winner</a>, a 15-line entry from John Resig, and then listed three bugs in it, because that was the house style. What Resig did with the fame is the subject of <a href="https://derek.io/nostalgiajs/essays/jquery/">the jQuery essay</a>.</p>
-
-<h2>Ajaxian: the front page</h2>
-
-<p>A few dozen blogs is too many to keep in your head, which created a second job: someone to read all of them and tell you which entries mattered.</p>
-
-<p>On March 14, 2005, less than a month after Garrett's essay, Dion Almaer <a href="https://almaer.com/blog/announcing-ajaxiancom">announced a new site</a> on a personal blog: "Ben and I have had great feedback from the presentations that we have given on Ajax, so we created Ajaxian.com, as a place to talk about all things Ajax." Ben was Ben Galbraith. The first topic Almaer mentions is the back button, which tells you how early this was.</p>
-
-<p>Ajaxian became the place where a library release or a clever hack went to be noticed. It wrote up other people's work and ran monthly roundups; <a href="https://frontenddogma.com/topics/ajaxian/">the news archive at frontenddogma.com</a> still indexes them, with titles like "Ajaxian Roundup for April 2008: CSS Goodness, Ext Licenses, and the Cloud." By May 2006 Almaer was on the bill of a three-day conference called <a href="https://nofluffjuststuff.com/archive/142/speaker/2">The Ajax Experience</a>. The same archive lists an October 2008 entry, "Ajaxians Join Mozilla, Creating a Developer Tools Group." Going by that title, a link roundup had turned into a conference circuit and then into jobs at a browser maker.</p>
-
-<p>You can see what a mention was worth in the way authors counted. When Resig <a href="https://johnresig.com/blog/jquery-13-aftermath/">reviewed the jQuery 1.3 launch</a> in February 2009, the traffic sources were listed in this order: "we hit Ajaxian, Reddit, Hacker News, and a number of blogs." A few months earlier, <a href="https://johnresig.com/?p=5658">offering a site called MiniAjax.com for sale</a>, Resig described its value in the units of the day: "20,900 adds on Delicious," "4,500 – 5,000 Daily Feed Subscribers," "Technorati Authority of 93." Feed subscribers were a line in the sales pitch.</p>
-
-<p>The front page did not get the last word, either. After what Keith calls "the guys from Ajaxian" opened the @media Ajax conference in London in November 2007, Jeremy Keith <a href="https://domscripting.com/blog/display/110">wrote that evening</a> that "the Ajaxians are missing the core attributes that make the Web so appealing—things like hypertext and markup, to which technologies like JavaScript and Ajax should be subservient." It is the argument about how much of a page should be JavaScript, and the industry is still having it. In 2007 it was being had between two blogs, in public, with permalinks.</p>
-
-<h2>Google Reader: the inbox</h2>
-
-<p>All of this needed somewhere to land. For most developers, from late 2006 on, that was one browser tab.</p>
-
-<p>The Verge's history has the origin. In late 2004 Jason Shellen, a product manager at Google, asked Wetherell for "just a little thing that would parse Atom" as a demo. Wetherell built a JavaScript app in a night, called it Fusion, and then caught himself using it to read. It grew in 20 percent time. The name was taken away at the last minute, and the replacement was one Wetherell says "none of us liked."</p>
-
-<p>Google Reader launched on October 7, 2005. Wetherell's <a href="https://googleblog.blogspot.com/2005/10/feed-world.html">announcement</a> said the team often got asked "how anyone's supposed to keep up with the firehose of stuff launched from the web's spigot." Then, in Wetherell's words to The Verge: "it bombed. It was terrible." The site fell over on the first day and the interface confused people.</p>
-
-<p>The version you used was the second one. On September 28, 2006, Ben Darnell <a href="https://googlereader.blogspot.com/2006/09/something-looks-different.html">announced a rebuild</a> with "a clean interface and some JavaScript wizardry," and two features that still define a feed reader: "unread counts and 'mark all as read.'" The same release offered a "shared" icon that put an item on a public page "for your friends to see." Mihai Parparita, one of the engineers, told The Verge that people spent "like an hour a day in Reader." At its peak, the article says, Reader had "just north of 30 million users."</p>
-
-<p>For a working developer the effect was a newspaper that assembled itself. QuirksBlog, Ajaxian, Resig, Willison, Keith and a hundred others arrived in one list, newest first, with a number beside each. The number was the catch. An inbox you did not ask for is still an inbox, and "mark all as read" got used a great deal.</p>
-
-<h2>Why a few blogs could run a field</h2>
-
-<p><strong>The documentation was missing.</strong> Browser makers documented their own browser, when they documented anything, and nobody documented the differences. The differences were the job. Whoever tested them and published the table became the reference by default, and Koch's About page is right to call the result MDN and caniuse in one.</p>
-
-<p><strong>Publishing got cheap and addressable at the same moment.</strong> Blog software gave every entry a permanent URL, a comment form and a feed for free. A permanent URL can be cited, and a comment form on it is where the corrections arrive. Add the feed and each correction reaches every subscriber by morning. I'd argue that is most of what peer review is, and it came bundled with the software.</p>
-
-<p><strong>Fame was a real currency.</strong> Koch's prize of "eternal and undying fame" was a joke with a business model inside it. Nobody was paid per entry. What a good entry bought was a book contract, a conference invitation or a job. Koch's first book came out in 2007, and by 2008 "Ajaxians" were joining Mozilla. This is my reading of the incentives.</p>
-
-<h2>Why the blogs went quiet</h2>
-
-<p><strong>Google wanted a social network, and Reader was in the way.</strong> The Verge's account is that Reader was put into "maintenance mode" by early 2011 while its engineers were pulled into Google Plus. On October 20, 2011, the Reader team <a href="https://googlereader.blogspot.com/2011/10/upcoming-changes-to-reader-new-look-new.html">announced</a> that "we'll be retiring things like friending, following and shared link blogs inside of Reader," since those would "soon be available via Google+." On March 13, 2013, the end came as one paragraph in a list of housekeeping items <a href="https://blog.google/topics/inside-google/a-second-spring-of-cleaning/">signed by Urs Hölzle</a>: "While the product has a loyal following, over the years usage has declined. So, on July 1, 2013, we will retire Google Reader." The Verge points out that it went up on the day a new pope was elected, and Parparita, who had left Google by then, described the thinking inside the company as: "Okay, the Pope will be the big story of the day. It'll be fine." It was not fine. The Next Web <a href="https://thenextweb.com/news/feedly-an-alternative-to-google-reader-has-picked-up-500000-new-users-since-googles-decision-to-can-reader">reported</a> Feedly, a rival reader, announcing 500,000 new users in 48 hours.</p>
-
-<p><strong>The blog's jobs were split up among better tools.</strong> A 2005 blog entry was a question-and-answer thread, a code host and a link feed all at once. In April 2008 Jeff Atwood <a href="https://blog.codinghorror.com/introducing-stackoverflow-com/">announced Stack Overflow</a>, on a blog, with this reasoning: "Blogs are fantastic resources, but as much as I might encourage my fellow programmers to blog, not everyone has the time or inclination to start a blog." GitHub <a href="https://en.wikipedia.org/wiki/GitHub">launched the same month</a>, and code that would once have been pasted into an entry went into a repository with an issue tracker. The links, by my reading, went to Twitter, Reddit and Hacker News. Resig's 2009 traffic list already has two of those three sitting beside Ajaxian.</p>
-
-<p><strong>The work was unpaid, and people got tired.</strong> Koch's About page is blunt about it: "I ceased working on this site because it was mostly unpaid and I was getting burned out after 15 years." That sentence covers more of the era than one site. A reference library maintained by one person for fifteen years is impressive, and it is also a staffing plan nobody would have signed off on.</p>
-
-<p>It is fair to say Google's stated reason was not false. Feed reading had always been a habit of the people who read a lot, and The Verge notes that the Reader team "struggled to find ways to bring in more casual users." Everyone else was getting their links from a timeline by 2013. Firefox finished the retreat on December 11, 2018, when <a href="https://www.mozilla.org/en-US/firefox/64.0/releasenotes/">version 64</a> noted that "RSS feed preview and live bookmarks are available only via add-ons." The browser that had drawn the orange square no longer read feeds on its own.</p>
-
-<h2>Where the readers went</h2>
-
-<p><strong>RSS won a different market.</strong> The RSS 2.0 specification has an element called <code>&lt;enclosure&gt;</code> that attaches a media file to an item. Its example is an MP3:</p>
-
-<pre tabindex="0"><code>&lt;enclosure url="http://www.scripting.com/mp3s/weatherReportSuite.mp3" length="12216320" type="audio/mpeg" /&gt;</code></pre>
-
-<p>That one element is the podcast industry. Apple's current <a href="https://podcasters.apple.com/support/823-podcast-requirements">requirements for podcasters</a> say feed URLs "must adhere to RSS 2.0 specifications." The format that supposedly died in 2013 is the distribution layer for a whole medium. It just stopped being called a feed.</p>
-
-<p><strong>The newsletter is a feed reader with an editor in it.</strong> <a href="https://cooperpress.com/publications">JavaScript Weekly</a> launched in November 2010, around the time Reader was being wound down to maintenance mode, and its site now counts more than 800 issues. It does Ajaxian's old job, reading everything and passing on what matters, and delivers the result to the one inbox nobody has managed to shut down. It also solves the unread count: one message a week, and no number in the sidebar accusing you of anything.</p>
-
-<p><strong>Reader was the social network Google was looking for.</strong> This is the connection I think gets missed. Follow a person, see what they share, comment on it: Reader had sharing in 2006, grew the rest in the years after, and Google retired it all in 2011 to promote a product that did the same thing with less to read. Shellen told The Verge, "I think we built a social product." The article also notes that Kevin Systrom, who had been a product marketing manager on Reader, went on to found Instagram. The feed of things from people you chose to follow did become the dominant interface of the next decade. It was just built elsewhere, and without the open format underneath.</p>
-
-<p><strong>The personal sites outlasted the front page.</strong> Every source in this essay had to be opened, and what loaded is its own finding. Willison's 2004 entry is still up, carrying a note that it was "previously hosted at" an older address, and a weblog that <a href="https://simonwillison.net/about/">has run since 2002</a> is still running. Koch's 2005 contest is still up. Ajaxian.com, when I tried it, either reset the connection or redirected to TechTarget's home page, and Dean Edwards's site returned a note that the server "is having a nice rest." The aggregator with the audience turned out to be the fragile part. The primary sources were on domains that individuals kept paying for.</p>
-
-<h2>The takeaway</h2>
-
-<p>From about 2004 to 2013, front-end development was run by correspondence. People published what they had found on their own sites, other people answered on theirs, a couple of aggregators picked the winners, and a feed reader delivered the whole exchange to your desk each morning. Functions like <code>addLoadEvent</code> were specified, reviewed, patched and distributed that way, years before the standards bodies or the code hosts caught up. It worked because publishing was cheap, the browser makers had left the documentation to volunteers, and reputation paid well enough to keep the volunteers writing.</p>
-
-<p>It ended when each job found a better home and the main reading room was closed by a company that wanted its readers elsewhere. The lesson I'd take from it is about what lasts. The platform with thirty million users was gone in eight years. The open format is still carrying every podcast, and the entries written on personal domains are still there to be read. If you want something you write to be findable in twenty years, the evidence favors a plain page at an address you control, with a feed.</p>
-
-<section class="sources" aria-labelledby="sources-h">
-  <h2 id="sources-h">Sources and further reading</h2>
-  <ul>
-    <li><a href="https://www.rssboard.org/rss-autodiscovery">RSS Autodiscovery</a>, RSS Advisory Board, 2006 <a class="archived" href="https://web.archive.org/web/20261018011904/https://www.rssboard.org/rss-autodiscovery">(archived)</a></li>
-    <li><a href="https://www.rssboard.org/rss-specification">RSS 2.0 Specification</a>, RSS Advisory Board, version 2.0.11, 2009 <a class="archived" href="https://web.archive.org/web/20261024014750/https://www.rssboard.org/rss-specification">(archived)</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/RSS">RSS</a>, <a href="https://en.wikipedia.org/wiki/Web_feed">Web feed</a>, <a href="https://en.wikipedia.org/wiki/Bloglines">Bloglines</a> and <a href="https://en.wikipedia.org/wiki/GitHub">GitHub</a>, Wikipedia <a class="archived" href="https://web.archive.org/web/20261112030049/https://en.wikipedia.org/wiki/RSS">(archived)</a></li>
-    <li><a href="https://www.theverge.com/23778253/google-reader-death-2013-rss-social">Who killed Google Reader?</a>, David Pierce, The Verge, 2023 <a class="archived" href="https://web.archive.org/web/20261111012012/https://www.theverge.com/23778253/google-reader-death-2013-rss-social">(archived)</a></li>
-    <li><a href="https://www.quirksmode.org/about/">About QuirksMode.org and Peter-Paul Koch</a>, Peter-Paul Koch <a class="archived" href="https://web.archive.org/web/20261106204434/https://quirksmode.org/about/">(archived)</a></li>
-    <li><a href="https://www.quirksmode.org/blog/">Old QuirksBlog monthly archives</a> and <a href="https://www.quirksmode.org/blog/archives/2004/07/index.html">July 2004</a>, Peter-Paul Koch <a class="archived" href="https://web.archive.org/web/20261006140235/https://quirksmode.org/blog/">(archived)</a></li>
-    <li><a href="https://www.quirksmode.org/blog/archives/2005/09/addevent_recodi.html">addEvent() recoding contest</a> and <a href="https://www.quirksmode.org/blog/archives/2005/10/_and_the_winner_1.html">...and the winner is...</a>, Peter-Paul Koch, QuirksBlog, 2005 <a class="archived" href="https://web.archive.org/web/20260615052939/https://www.quirksmode.org/blog/archives/2005/09/addevent_recodi.html">(archived)</a></li>
-    <li><a href="https://simonwillison.net/2004/May/26/addLoadEvent/">Executing JavaScript on page load</a>, 2004, and <a href="https://simonwillison.net/about/">About</a>, Simon Willison <a class="archived" href="https://web.archive.org/web/20260920124255/https://simonwillison.net/2004/May/26/addLoadEvent/">(archived)</a></li>
-    <li><a href="https://designftw.mit.edu/lectures/apis/ajax_adaptive_path.pdf">Ajax: A New Approach to Web Applications</a>, Jesse James Garrett, 2005, as a PDF copy on an MIT course site <a class="archived" href="https://web.archive.org/web/20261103073801/https://designftw.mit.edu/lectures/apis/ajax_adaptive_path.pdf">(archived)</a></li>
-    <li><a href="https://almaer.com/blog/announcing-ajaxiancom">Announcing Ajaxian.com</a>, Dion Almaer, 2005 <a class="archived" href="https://web.archive.org/web/20260613182013/https://almaer.com/blog/announcing-ajaxiancom">(archived)</a></li>
-    <li><a href="https://frontenddogma.com/topics/ajaxian/">"ajaxian" news archive</a>, frontenddogma.com <a class="archived" href="https://web.archive.org/web/20260519095523/https://frontenddogma.com/topics/ajaxian/">(archived)</a></li>
-    <li><a href="https://nofluffjuststuff.com/archive/142/speaker/2">The Ajax Experience, May 10 to 12, 2006</a>, No Fluff Just Stuff</li>
-    <li><a href="https://johnresig.com/blog/jquery-13-aftermath/">jQuery 1.3 Aftermath</a>, John Resig, 2009 <a class="archived" href="https://web.archive.org/web/20260611232238/https://johnresig.com/blog/jquery-13-aftermath/">(archived)</a></li>
-    <li><a href="https://johnresig.com/?p=5658">MiniAjax.com For Sale</a>, John Resig, 2008</li>
-    <li><a href="https://domscripting.com/blog/display/110">@media Ajax, day 1</a>, Jeremy Keith, DOM Scripting, 2007 <a class="archived" href="https://web.archive.org/web/20260608163927/https://domscripting.com/blog/display/110">(archived)</a></li>
-    <li><a href="https://googleblog.blogspot.com/2005/10/feed-world.html">Feed the world</a>, Chris Wetherell, Official Google Blog, 2005 <a class="archived" href="https://web.archive.org/web/20260714092849/https://googleblog.blogspot.com/2005/10/feed-world.html">(archived)</a></li>
-    <li><a href="https://googlereader.blogspot.com/2006/09/something-looks-different.html">Something looks... different.</a>, Ben Darnell, Official Google Reader Blog, 2006 <a class="archived" href="https://web.archive.org/web/20260309165356/http://googlereader.blogspot.com/2006/09/something-looks-different.html">(archived)</a></li>
-    <li><a href="https://googlereader.blogspot.com/2011/10/upcoming-changes-to-reader-new-look-new.html">Upcoming changes to Reader: a new look, new Google+ features, and some clean-up</a>, Alan Green, Official Google Reader Blog, 2011 <a class="archived" href="https://web.archive.org/web/20261103081555/http://googlereader.blogspot.com/2011/10/upcoming-changes-to-reader-new-look-new.html">(archived)</a></li>
-    <li><a href="https://blog.google/topics/inside-google/a-second-spring-of-cleaning/">A second spring of cleaning</a>, Urs Hölzle, Google, 2013</li>
-    <li><a href="https://thenextweb.com/news/feedly-an-alternative-to-google-reader-has-picked-up-500000-new-users-since-googles-decision-to-can-reader">Feedly picks up 500,000 new users following Google's decision to can its Reader service</a>, The Next Web, 2013 <a class="archived" href="https://web.archive.org/web/20230128145019/https://thenextweb.com/news/feedly-an-alternative-to-google-reader-has-picked-up-500000-new-users-since-googles-decision-to-can-reader">(archived)</a></li>
-    <li><a href="https://blog.codinghorror.com/introducing-stackoverflow-com/">Introducing Stackoverflow.com</a>, Jeff Atwood, Coding Horror, 2008 <a class="archived" href="https://web.archive.org/web/20260926183031/https://blog.codinghorror.com/introducing-stackoverflow-com/">(archived)</a></li>
-    <li><a href="https://www.mozilla.org/en-US/firefox/64.0/releasenotes/">Firefox 64.0 release notes</a>, Mozilla, 2018 <a class="archived" href="https://web.archive.org/web/20260818090612/https://www.mozilla.org/en-US/firefox/64.0/releasenotes/">(archived)</a></li>
-    <li><a href="https://podcasters.apple.com/support/823-podcast-requirements">Podcast RSS feed requirements</a>, Apple Podcasts for Creators <a class="archived" href="https://web.archive.org/web/20261030021242/https://podcasters.apple.com/support/823-podcast-requirements">(archived)</a></li>
-    <li><a href="https://cooperpress.com/publications">Publications</a>, Cooper Press, and <a href="https://javascriptweekly.com/">JavaScript Weekly</a> <a class="archived" href="https://web.archive.org/web/20261106190556/https://cooperpress.com/publications/">(archived)</a></li>
   </ul>
 </section>]]></content:encoded>
   </item>
